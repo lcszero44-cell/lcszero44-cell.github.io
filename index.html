@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR" translate="yes" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -107,6 +107,14 @@
       box-shadow: 0 20px 44px -18px rgba(6, 182, 212, 0.25), 0 12px 28px -14px rgba(2, 6, 23, 0.9), inset 0 1px 0 rgba(34, 211, 238, 0.14);
     }
 
+    .glass-dropdown {
+      background: linear-gradient(165deg, rgba(9, 18, 36, 0.95) 0%, rgba(5, 10, 22, 0.98) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(34, 211, 238, 0.24);
+      box-shadow: 0 20px 48px -14px rgba(2, 6, 23, 0.95), 0 0 0 1px rgba(59, 130, 246, 0.08);
+    }
+
     /* Gradient text accent */
     .text-gradient-cyan {
       background: linear-gradient(95deg, #F8FAFC 10%, #67E8F9 55%, #60A5FA 100%);
@@ -144,6 +152,22 @@
     .project-card.animate-in {
       animation: fadeInCard 0.24s ease-out forwards;
     }
+
+    /* Subtle styling if universal Google Translate fallback is activated on demand */
+    .goog-te-gadget {
+      color: #94A3B8 !important;
+      font-family: Inter, sans-serif !important;
+      font-size: 12px !important;
+    }
+    .goog-te-combo {
+      background-color: #0B1426 !important;
+      color: #E2E8F0 !important;
+      border: 1px solid rgba(34, 211, 238, 0.35) !important;
+      border-radius: 8px !important;
+      padding: 6px 10px !important;
+      font-size: 12px !important;
+      outline: none !important;
+    }
   </style>
 </head>
 
@@ -151,39 +175,105 @@
 
   <!-- Sticky Glassmorphic Navbar -->
   <header class="sticky top-0 z-50 border-b border-cyan-500/15 bg-[#050A14]/75 backdrop-blur-xl">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-      <a href="#inicio" class="flex items-center gap-3 group">
-        <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-400/40 bg-cyan-500/10 font-mono text-sm font-bold text-cyan-300 shadow-inner shadow-cyan-400/10 transition group-hover:border-cyan-300 group-hover:bg-cyan-400/15">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="#inicio" class="flex items-center gap-3 group shrink-0">
+        <span class="notranslate flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-400/40 bg-cyan-500/10 font-mono text-sm font-bold text-cyan-300 shadow-inner shadow-cyan-400/10 transition group-hover:border-cyan-300 group-hover:bg-cyan-400/15">
           LR
         </span>
         <div class="leading-tight">
-          <span class="block text-sm font-bold tracking-tight text-white">Lucas Rocha</span>
-          <span class="block font-mono text-[10px] uppercase tracking-widest text-cyan-400/90">Full-Stack • IA • Dados</span>
+          <span class="notranslate block text-sm font-bold tracking-tight text-white">Lucas Rocha</span>
+          <span data-i18n="nav.subtitle" class="block font-mono text-[10px] uppercase tracking-widest text-cyan-400/90">Full-Stack • IA • Dados</span>
         </div>
       </a>
 
       <!-- Desktop Nav -->
-      <nav class="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex" aria-label="Navegação Principal">
-        <a href="#sobre" class="transition hover:text-cyan-300">Sobre Mim</a>
-        <a href="#especialidades" class="transition hover:text-cyan-300">Especialidades</a>
-        <a href="#projetos" class="transition hover:text-cyan-300">Projetos</a>
-        <a href="#contato" class="transition hover:text-cyan-300">Contato</a>
+      <nav class="hidden items-center gap-6 text-sm font-medium text-slate-300 md:flex" aria-label="Navegação Principal">
+        <a href="#sobre" data-i18n="nav.about" class="transition hover:text-cyan-300">Sobre Mim</a>
+        <a href="#especialidades" data-i18n="nav.skills" class="transition hover:text-cyan-300">Especialidades</a>
+        <a href="#projetos" data-i18n="nav.projects" class="transition hover:text-cyan-300">Projetos</a>
+        <a href="#contato" data-i18n="nav.contact" class="transition hover:text-cyan-300">Contato</a>
       </nav>
 
-      <!-- Desktop Actions & Mobile Menu Button -->
-      <div class="flex items-center gap-2.5">
+      <!-- Desktop Actions, Discreet Language Switcher & Mobile Menu -->
+      <div class="flex items-center gap-2">
         <a href="https://github.com/lcszero44-cell" target="_blank" rel="noopener noreferrer"
-           class="hidden items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900/60 px-3 py-2 text-xs font-medium text-slate-200 transition hover:border-cyan-400/50 hover:text-cyan-200 sm:inline-flex">
+           class="notranslate hidden items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900/60 px-3 py-2 text-xs font-medium text-slate-200 transition hover:border-cyan-400/50 hover:text-cyan-200 lg:inline-flex">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
           </svg>
           GitHub
         </a>
-        <a href="#contato"
-           class="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-cyan-400 to-blue-500 px-3.5 py-2 text-xs font-bold text-slate-950 shadow-md shadow-cyan-500/20 transition hover:brightness-110">
+
+        <a href="#contato" data-i18n="nav.cta"
+           class="hidden items-center gap-1.5 rounded-lg bg-gradient-to-r from-cyan-400 to-blue-500 px-3.5 py-2 text-xs font-bold text-slate-950 shadow-md shadow-cyan-500/20 transition hover:brightness-110 sm:inline-flex">
           Falar Comigo
         </a>
-        <button id="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false"
+
+        <!-- Discreet Glassmorphism Language Switcher -->
+        <div class="notranslate relative">
+          <button id="lang-switcher-btn" type="button" aria-haspopup="menu" aria-expanded="false" data-i18n-aria="nav.langAria" aria-label="Selecionar idioma"
+                  class="inline-flex items-center gap-1.5 rounded-lg border border-cyan-400/30 bg-[#0B162C]/75 px-2.5 py-2 text-xs font-semibold text-cyan-200 backdrop-blur-md transition hover:border-cyan-300/70 hover:bg-cyan-500/15 hover:text-white">
+            <svg class="h-3.5 w-3.5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span id="lang-current-code" class="font-mono text-[11px] tracking-wider">PT</span>
+            <svg class="h-3 w-3 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <!-- Language Dropdown -->
+          <div id="lang-dropdown" role="menu" aria-labelledby="lang-switcher-btn"
+               class="glass-dropdown hidden absolute right-0 mt-2 w-52 rounded-xl p-1.5 z-50">
+            <button type="button" role="menuitemradio" aria-checked="true" data-lang="pt"
+                    class="lang-option flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-medium text-slate-200 transition hover:bg-cyan-500/15 hover:text-white">
+              <span class="flex items-center gap-2.5"><span class="font-mono text-[10px] font-bold text-cyan-400 w-6">PT</span> Português (BR)</span>
+              <span class="lang-check text-cyan-400 opacity-100">✓</span>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-lang="en"
+                    class="lang-option flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-medium text-slate-200 transition hover:bg-cyan-500/15 hover:text-white">
+              <span class="flex items-center gap-2.5"><span class="font-mono text-[10px] font-bold text-cyan-400 w-6">EN</span> English</span>
+              <span class="lang-check text-cyan-400 opacity-0">✓</span>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-lang="zh"
+                    class="lang-option flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-medium text-slate-200 transition hover:bg-cyan-500/15 hover:text-white">
+              <span class="flex items-center gap-2.5"><span class="font-mono text-[10px] font-bold text-cyan-400 w-6">中文</span> 简体中文</span>
+              <span class="lang-check text-cyan-400 opacity-0">✓</span>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-lang="es"
+                    class="lang-option flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-medium text-slate-200 transition hover:bg-cyan-500/15 hover:text-white">
+              <span class="flex items-center gap-2.5"><span class="font-mono text-[10px] font-bold text-cyan-400 w-6">ES</span> Español</span>
+              <span class="lang-check text-cyan-400 opacity-0">✓</span>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-lang="it"
+                    class="lang-option flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-medium text-slate-200 transition hover:bg-cyan-500/15 hover:text-white">
+              <span class="flex items-center gap-2.5"><span class="font-mono text-[10px] font-bold text-cyan-400 w-6">IT</span> Italiano</span>
+              <span class="lang-check text-cyan-400 opacity-0">✓</span>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-lang="fr"
+                    class="lang-option flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-medium text-slate-200 transition hover:bg-cyan-500/15 hover:text-white">
+              <span class="flex items-center gap-2.5"><span class="font-mono text-[10px] font-bold text-cyan-400 w-6">FR</span> Français</span>
+              <span class="lang-check text-cyan-400 opacity-0">✓</span>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-lang="de"
+                    class="lang-option flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-medium text-slate-200 transition hover:bg-cyan-500/15 hover:text-white">
+              <span class="flex items-center gap-2.5"><span class="font-mono text-[10px] font-bold text-cyan-400 w-6">DE</span> Deutsch</span>
+              <span class="lang-check text-cyan-400 opacity-0">✓</span>
+            </button>
+
+            <div class="my-1.5 border-t border-cyan-500/15"></div>
+
+            <button id="lang-auto-translate-btn" type="button" role="menuitem"
+                    class="flex w-full flex-col rounded-lg px-3 py-2 text-left transition hover:bg-blue-500/15">
+              <span data-i18n="nav.autoTranslate" class="text-[11px] font-semibold text-blue-300">Outro idioma (Traduzir)</span>
+              <span data-i18n="nav.autoTranslateHint" class="text-[10px] text-slate-400">Tradutor instantâneo do navegador</span>
+            </button>
+          </div>
+        </div>
+
+        <button id="mobile-menu-btn" type="button" data-i18n-aria="nav.menuAria" aria-label="Abrir menu" aria-expanded="false"
                 class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700/80 bg-slate-900/70 text-slate-200 transition hover:border-cyan-400/60 hover:text-cyan-300 md:hidden">
           <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="4" y1="7" x2="20" y2="7"></line>
@@ -194,13 +284,26 @@
       </div>
     </div>
 
+    <!-- Optional On-Demand Universal Translate Bar (only shown if user clicks "Other language") -->
+    <div id="universal-translate-host" class="notranslate hidden border-t border-cyan-500/20 bg-[#071124]/95 px-4 py-2.5 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-300">Global Auto-Translate:</span>
+          <div id="google_translate_element"></div>
+        </div>
+        <button id="close-translate-host" type="button" class="rounded-md border border-slate-700 px-2.5 py-1 text-xs text-slate-300 hover:border-cyan-400 hover:text-white">
+          ✕
+        </button>
+      </div>
+    </div>
+
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-menu" class="hidden border-t border-cyan-500/15 bg-[#060C1A]/95 px-4 py-4 backdrop-blur-xl md:hidden">
       <nav class="flex flex-col gap-2 text-sm font-medium text-slate-200">
-        <a href="#sobre" class="mobile-nav-link rounded-lg px-3 py-2.5 transition hover:bg-cyan-500/10 hover:text-cyan-300">Sobre Mim &amp; Transparência</a>
-        <a href="#especialidades" class="mobile-nav-link rounded-lg px-3 py-2.5 transition hover:bg-cyan-500/10 hover:text-cyan-300">Especialidades &amp; Stack</a>
-        <a href="#projetos" class="mobile-nav-link rounded-lg px-3 py-2.5 transition hover:bg-cyan-500/10 hover:text-cyan-300">Projetos em Destaque</a>
-        <a href="#contato" class="mobile-nav-link rounded-lg px-3 py-2.5 transition hover:bg-cyan-500/10 hover:text-cyan-300">Contato</a>
+        <a href="#sobre" data-i18n="nav.mobileAbout" class="mobile-nav-link rounded-lg px-3 py-2.5 transition hover:bg-cyan-500/10 hover:text-cyan-300">Sobre Mim &amp; Transparência</a>
+        <a href="#especialidades" data-i18n="nav.mobileSkills" class="mobile-nav-link rounded-lg px-3 py-2.5 transition hover:bg-cyan-500/10 hover:text-cyan-300">Especialidades &amp; Stack</a>
+        <a href="#projetos" data-i18n="nav.mobileProjects" class="mobile-nav-link rounded-lg px-3 py-2.5 transition hover:bg-cyan-500/10 hover:text-cyan-300">Projetos em Destaque</a>
+        <a href="#contato" data-i18n="nav.mobileContact" class="mobile-nav-link rounded-lg px-3 py-2.5 transition hover:bg-cyan-500/10 hover:text-cyan-300">Contato</a>
       </nav>
     </div>
   </header>
@@ -216,20 +319,20 @@
           <div class="lg:col-span-7">
             <div class="mb-5 inline-flex items-center gap-2.5 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-4 py-1.5 backdrop-blur-md">
               <span class="pulse-cyan h-2 w-2 rounded-full bg-cyan-400"></span>
-              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-cyan-300">
+              <span data-i18n="hero.badge" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-cyan-300">
                 Disponível para Trabalho 100% Remoto
               </span>
             </div>
 
-            <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
+            <h1 class="notranslate text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
               <span class="text-gradient-cyan">Lucas Rocha</span>
             </h1>
 
-            <p class="mt-4 text-base font-semibold leading-snug text-cyan-200 sm:text-lg lg:text-[1.2rem]">
+            <p data-i18n="hero.headline" class="mt-4 text-base font-semibold leading-snug text-cyan-200 sm:text-lg lg:text-[1.2rem]">
               Desenvolvedor de Software Full-Stack &bull; Inteligência Artificial &amp; Agentes &bull; Back-end Python &bull; Análise de Dados &amp; Automação
             </p>
 
-            <p class="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+            <p data-i18n="hero.summary" class="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
               Construo soluções completas de ponta a ponta: APIs assíncronas de alta performance, agentes de IA, automações comerciais para WhatsApp, dashboards analíticos e sistemas web/desktop. Disponível para trabalho 100% remoto.
             </p>
 
@@ -243,7 +346,7 @@
                   <rect x="14" y="14" width="7" height="7" rx="1"></rect>
                   <rect x="3" y="14" width="7" height="7" rx="1"></rect>
                 </svg>
-                Ver Projetos
+                <span data-i18n="hero.ctaProjects">Ver Projetos</span>
               </a>
 
               <a href="https://github.com/lcszero44-cell" target="_blank" rel="noopener noreferrer"
@@ -251,7 +354,7 @@
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
                 </svg>
-                GitHub (39+ Repositórios)
+                <span data-i18n="hero.ctaGithub">GitHub (39+ Repositórios)</span>
               </a>
 
               <a href="https://www.linkedin.com/in/lucas-rocha-2857921b4/" target="_blank" rel="noopener noreferrer"
@@ -259,7 +362,7 @@
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
                 </svg>
-                LinkedIn
+                <span data-i18n="hero.ctaLinkedin">LinkedIn</span>
               </a>
             </div>
           </div>
@@ -273,8 +376,8 @@
                   <span class="h-2.5 w-2.5 rounded-full bg-blue-500/80"></span>
                   <span class="h-2.5 w-2.5 rounded-full bg-slate-600"></span>
                 </div>
-                <span class="font-mono text-[11px] text-slate-400">lucas_rocha.profile.json</span>
-                <span class="rounded-md border border-cyan-400/30 bg-cyan-400/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-cyan-300">
+                <span class="notranslate font-mono text-[11px] text-slate-400">lucas_rocha.profile.json</span>
+                <span data-i18n="hero.statusOnline" class="rounded-md border border-cyan-400/30 bg-cyan-400/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-cyan-300">
                   ONLINE
                 </span>
               </div>
@@ -282,31 +385,31 @@
               <!-- Key Metrics Grid -->
               <div class="mt-4 grid grid-cols-2 gap-3">
                 <div class="rounded-xl border border-cyan-500/15 bg-[#060D1C]/80 p-3.5">
-                  <div class="font-mono text-2xl font-extrabold text-cyan-300">39+</div>
-                  <div class="mt-0.5 text-xs font-medium text-slate-300">Repositórios Públicos</div>
-                  <div class="mt-1 font-mono text-[10px] text-slate-500">Código real no GitHub</div>
+                  <div class="notranslate font-mono text-2xl font-extrabold text-cyan-300">39+</div>
+                  <div data-i18n="hero.statReposLabel" class="mt-0.5 text-xs font-medium text-slate-300">Repositórios Públicos</div>
+                  <div data-i18n="hero.statReposSub" class="mt-1 font-mono text-[10px] text-slate-500">Código real no GitHub</div>
                 </div>
                 <div class="rounded-xl border border-blue-500/20 bg-[#060D1C]/80 p-3.5">
-                  <div class="font-mono text-2xl font-extrabold text-blue-400">90+</div>
-                  <div class="mt-0.5 text-xs font-medium text-slate-300">Certificações</div>
-                  <div class="mt-1 font-mono text-[10px] text-slate-500">IA, Python, Cloud &amp; Sec</div>
+                  <div class="notranslate font-mono text-2xl font-extrabold text-blue-400">90+</div>
+                  <div data-i18n="hero.statCertsLabel" class="mt-0.5 text-xs font-medium text-slate-300">Certificações</div>
+                  <div data-i18n="hero.statCertsSub" class="mt-1 font-mono text-[10px] text-slate-500">IA, Python, Cloud &amp; Sec</div>
                 </div>
               </div>
 
               <!-- Structured Stack Snapshot -->
               <div class="mt-3.5 rounded-xl border border-slate-800/90 bg-[#040914]/85 p-4 font-mono text-xs leading-relaxed">
-                <div class="text-slate-500">// Arquitetura &amp; Entrega Ponta a Ponta</div>
-                <div class="mt-1.5 text-slate-300">
+                <div data-i18n="hero.codeComment" class="text-slate-500">// Arquitetura &amp; Entrega Ponta a Ponta</div>
+                <div class="notranslate mt-1.5 text-slate-300">
                   <span class="text-cyan-400">"core"</span>: [<span class="text-blue-300">"Python 3.12+"</span>, <span class="text-blue-300">"FastAPI"</span>, <span class="text-blue-300">"React/TS"</span>],
                 </div>
-                <div class="text-slate-300">
+                <div class="notranslate text-slate-300">
                   <span class="text-cyan-400">"ai_ops"</span>: [<span class="text-cyan-200">"Gemini API"</span>, <span class="text-cyan-200">"Ollama"</span>, <span class="text-cyan-200">"MCP"</span>, <span class="text-cyan-200">"n8n"</span>],
                 </div>
                 <div class="text-slate-300">
-                  <span class="text-cyan-400">"dados"</span>: [<span class="text-blue-300">"PostgreSQL"</span>, <span class="text-blue-300">"MongoDB"</span>, <span class="text-blue-300">"BI/ML"</span>],
+                  <span data-i18n="hero.codeDataKey" class="text-cyan-400">"dados"</span>: <span class="notranslate">[<span class="text-blue-300">"PostgreSQL"</span>, <span class="text-blue-300">"MongoDB"</span>, <span class="text-blue-300">"BI/ML"</span>]</span>,
                 </div>
                 <div class="text-slate-300">
-                  <span class="text-cyan-400">"modelo"</span>: <span class="text-emerald-300">"100% Remoto"</span>
+                  <span data-i18n="hero.codeModelKey" class="text-cyan-400">"modelo"</span>: <span data-i18n="hero.codeModelVal" class="text-emerald-300">"100% Remoto"</span>
                 </div>
               </div>
             </div>
@@ -319,10 +422,10 @@
     <section id="sobre" class="border-b border-cyan-500/10 py-16 sm:py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl">
-          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-400">
+          <span data-i18n="about.eyebrow" class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-400">
             01 // Sobre Mim &amp; Transparência Profissional
           </span>
-          <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <h2 data-i18n="about.title" class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
             Construção na Prática, Maturidade e Evolução Contínua
           </h2>
         </div>
@@ -331,32 +434,32 @@
           <!-- Trajetória Prática -->
           <div class="glass-panel flex flex-col justify-between rounded-2xl p-6 sm:p-7 lg:col-span-6">
             <div>
-              <div class="inline-flex items-center gap-2 rounded-lg border border-cyan-400/25 bg-cyan-500/10 px-3 py-1 font-mono text-xs font-semibold text-cyan-300">
+              <div data-i18n="about.badgePath" class="inline-flex items-center gap-2 rounded-lg border border-cyan-400/25 bg-cyan-500/10 px-3 py-1 font-mono text-xs font-semibold text-cyan-300">
                 Trajetória Prática
               </div>
-              <h3 class="mt-4 text-xl font-bold text-white">
+              <h3 data-i18n="about.pathTitle" class="mt-4 text-xl font-bold text-white">
                 Transição acelerada por código real e estudo intensivo
               </h3>
-              <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+              <p data-i18n-html="about.pathP1" class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
                 Minha transição para a área de tecnologia foi construída com foco total em execução prática: concluí <strong class="font-semibold text-white">mais de 90 certificações</strong> — incluindo bootcamps completos em <span class="text-cyan-300">Inteligência Artificial, Back-end Python, Cloud e Segurança da Informação</span> — e transformei esse conhecimento em <strong class="font-semibold text-white">mais de 39 repositórios públicos</strong> funcionais no GitHub.
               </p>
-              <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+              <p data-i18n="about.pathP2" class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
                 Em vez de ficar apenas na teoria, foco em entregar sistemas completos de ponta a ponta: APIs assíncronas testadas com TDD, agentes de IA integrados a protocolos modernos (MCP), automações comerciais reais para WhatsApp, dashboards analíticos e utilitários desktop.
               </p>
             </div>
 
             <div class="mt-6 grid grid-cols-3 gap-3 border-t border-cyan-500/15 pt-5 text-center">
               <div class="rounded-xl bg-[#050C1B]/80 px-2 py-3">
-                <div class="font-mono text-lg font-bold text-cyan-300">90+</div>
-                <div class="text-[11px] text-slate-400">Certificações</div>
+                <div class="notranslate font-mono text-lg font-bold text-cyan-300">90+</div>
+                <div data-i18n="about.metricCerts" class="text-[11px] text-slate-400">Certificações</div>
               </div>
               <div class="rounded-xl bg-[#050C1B]/80 px-2 py-3">
-                <div class="font-mono text-lg font-bold text-blue-400">39+</div>
-                <div class="text-[11px] text-slate-400">Repos Públicos</div>
+                <div class="notranslate font-mono text-lg font-bold text-blue-400">39+</div>
+                <div data-i18n="about.metricRepos" class="text-[11px] text-slate-400">Repos Públicos</div>
               </div>
               <div class="rounded-xl bg-[#050C1B]/80 px-2 py-3">
-                <div class="font-mono text-lg font-bold text-cyan-200">End-to-End</div>
-                <div class="text-[11px] text-slate-400">Entrega Real</div>
+                <div class="notranslate font-mono text-lg font-bold text-cyan-200">End-to-End</div>
+                <div data-i18n="about.metricDelivery" class="text-[11px] text-slate-400">Entrega Real</div>
               </div>
             </div>
           </div>
@@ -364,13 +467,13 @@
           <!-- Bloco de Transparência & Cultura de Aprendizado -->
           <div class="glass-panel rounded-2xl p-6 sm:p-7 lg:col-span-6">
             <div class="flex items-center justify-between gap-2">
-              <div class="inline-flex items-center gap-2 rounded-lg border border-blue-400/30 bg-blue-500/10 px-3 py-1 font-mono text-xs font-semibold text-blue-300">
+              <div data-i18n="about.badgeTransparency" class="inline-flex items-center gap-2 rounded-lg border border-blue-400/30 bg-blue-500/10 px-3 py-1 font-mono text-xs font-semibold text-blue-300">
                 Transparência &amp; Cultura de Aprendizado
               </div>
-              <span class="font-mono text-[11px] text-slate-400">Alinhamento Claro</span>
+              <span data-i18n="about.transparencyTag" class="font-mono text-[11px] text-slate-400">Alinhamento Claro</span>
             </div>
 
-            <p class="mt-4 text-sm leading-relaxed text-slate-300">
+            <p data-i18n="about.transparencyIntro" class="mt-4 text-sm leading-relaxed text-slate-300">
               Acredito que confiança técnica começa com comunicação honesta sobre onde gero valor imediato e o que estou evoluindo ativamente:
             </p>
 
@@ -384,9 +487,9 @@
                       <circle cx="12" cy="12" r="3"></circle>
                     </svg>
                   </span>
-                  <h4 class="text-sm font-bold text-white">Foco Atual</h4>
+                  <h4 data-i18n="about.focusTitle" class="text-sm font-bold text-white">Foco Atual</h4>
                 </div>
-                <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                <p data-i18n-html="about.focusBody" class="mt-2 text-sm leading-relaxed text-slate-300">
                   Desenvolvimento em <strong class="text-cyan-200">português</strong>, resolução rápida de problemas reais de negócio, prototipagem ágil e aprendizado contínuo com entrega orientada a resultado.
                 </p>
               </div>
@@ -400,9 +503,9 @@
                       <polyline points="17 6 23 6 23 12"></polyline>
                     </svg>
                   </span>
-                  <h4 class="text-sm font-bold text-white">Em Evolução</h4>
+                  <h4 data-i18n="about.growthTitle" class="text-sm font-bold text-white">Em Evolução</h4>
                 </div>
-                <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                <p data-i18n-html="about.growthBody" class="mt-2 text-sm leading-relaxed text-slate-300">
                   Aprimoramento constante em <strong class="text-blue-200">inglês técnico</strong> (atualmente utilizo IA como apoio para leitura de documentação) e busca pela <strong class="text-white">primeira oportunidade corporativa formal</strong> em equipe remota de tecnologia.
                 </p>
               </div>
@@ -416,13 +519,13 @@
     <section id="especialidades" class="border-b border-cyan-500/10 bg-[#070E1D]/65 py-16 sm:py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl">
-          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-400">
+          <span data-i18n="skills.eyebrow" class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-400">
             02 // Especialidades &amp; Stack Técnica
           </span>
-          <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <h2 data-i18n="skills.title" class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
             Domínio Multidisciplinar para Resolver Problemas Reais
           </h2>
-          <p class="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
+          <p data-i18n="skills.subtitle" class="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
             Combinação de engenharia de back-end, IA aplicada, front-end moderno, inteligência de dados e segurança ofensiva/defensiva.
           </p>
         </div>
@@ -438,11 +541,11 @@
                 <line x1="6" y1="17.5" x2="6.01" y2="17.5"></line>
               </svg>
             </div>
-            <h3 class="mt-4 text-lg font-bold text-white">Back-end &amp; APIs</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            <h3 data-i18n="skills.backendTitle" class="mt-4 text-lg font-bold text-white">Back-end &amp; APIs</h3>
+            <p data-i18n="skills.backendDesc" class="mt-2 text-sm leading-relaxed text-slate-300">
               Python 3.12+, FastAPI, APIs Assíncronas, Arquitetura POO, TDD, CI/CD, PostgreSQL, MongoDB e Firebase/Firestore.
             </p>
-            <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <div class="notranslate mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
               <span class="rounded-md border border-cyan-500/20 bg-cyan-500/10 px-2 py-0.5 text-cyan-200">Python 3.12+</span>
               <span class="rounded-md border border-slate-700/80 bg-slate-900/70 px-2 py-0.5 text-slate-300">FastAPI</span>
               <span class="rounded-md border border-slate-700/80 bg-slate-900/70 px-2 py-0.5 text-slate-300">TDD &amp; CI/CD</span>
@@ -461,11 +564,11 @@
                 <circle cx="14.5" cy="12" r="1"></circle>
               </svg>
             </div>
-            <h3 class="mt-4 text-lg font-bold text-white">Inteligência Artificial &amp; Engenharia de Prompt</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            <h3 data-i18n="skills.aiTitle" class="mt-4 text-lg font-bold text-white">Inteligência Artificial &amp; Engenharia de Prompt</h3>
+            <p data-i18n="skills.aiDesc" class="mt-2 text-sm leading-relaxed text-slate-300">
               Orquestração de LLMs (Gemini API, modelos locais via Ollama/Qwen), Model Context Protocol (MCP), Machine Learning (detecção de fraudes), análise de voz/texto e automação com n8n.
             </p>
-            <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <div class="notranslate mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
               <span class="rounded-md border border-cyan-500/20 bg-cyan-500/10 px-2 py-0.5 text-cyan-200">Gemini API</span>
               <span class="rounded-md border border-blue-400/25 bg-blue-500/10 px-2 py-0.5 text-blue-200">Ollama / Qwen</span>
               <span class="rounded-md border border-slate-700/80 bg-slate-900/70 px-2 py-0.5 text-slate-300">MCP</span>
@@ -483,11 +586,11 @@
                 <line x1="12" y1="18" x2="12" y2="21"></line>
               </svg>
             </div>
-            <h3 class="mt-4 text-lg font-bold text-white">Front-end &amp; Aplicativos Web</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            <h3 data-i18n="skills.frontendTitle" class="mt-4 text-lg font-bold text-white">Front-end &amp; Aplicativos Web</h3>
+            <p data-i18n="skills.frontendDesc" class="mt-2 text-sm leading-relaxed text-slate-300">
               React, TypeScript, Vite, Tailwind CSS, interfaces responsivas e integração de pagamentos (Pix, Mercado Pago e Stripe).
             </p>
-            <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <div class="notranslate mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
               <span class="rounded-md border border-cyan-500/20 bg-cyan-500/10 px-2 py-0.5 text-cyan-200">React</span>
               <span class="rounded-md border border-blue-400/25 bg-blue-500/10 px-2 py-0.5 text-blue-200">TypeScript</span>
               <span class="rounded-md border border-slate-700/80 bg-slate-900/70 px-2 py-0.5 text-slate-300">Vite</span>
@@ -505,15 +608,15 @@
                 <line x1="6" y1="20" x2="6" y2="14"></line>
               </svg>
             </div>
-            <h3 class="mt-4 text-lg font-bold text-white">Análise de Dados &amp; BI</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            <h3 data-i18n="skills.dataTitle" class="mt-4 text-lg font-bold text-white">Análise de Dados &amp; BI</h3>
+            <p data-i18n="skills.dataDesc" class="mt-2 text-sm leading-relaxed text-slate-300">
               Transformação de planilhas brutas em dashboards interativos, métricas executivas e relatórios automatizados prontos para tomada de decisão.
             </p>
             <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
-              <span class="rounded-md border border-cyan-500/20 bg-cyan-500/10 px-2 py-0.5 text-cyan-200">Dashboards Interativos</span>
-              <span class="rounded-md border border-slate-700/80 bg-slate-900/70 px-2 py-0.5 text-slate-300">ETL &amp; CSV/Excel</span>
-              <span class="rounded-md border border-slate-700/80 bg-slate-900/70 px-2 py-0.5 text-slate-300">KPIs Executivos</span>
-              <span class="rounded-md border border-slate-700/80 bg-slate-900/70 px-2 py-0.5 text-slate-300">Relatórios Automatizados</span>
+              <span data-i18n="skills.dataTag1" class="rounded-md border border-cyan-500/20 bg-cyan-500/10 px-2 py-0.5 text-cyan-200">Dashboards Interativos</span>
+              <span class="notranslate rounded-md border border-slate-700/80 bg-slate-900/70 px-2 py-0.5 text-slate-300">ETL &amp; CSV/Excel</span>
+              <span data-i18n="skills.dataTag3" class="rounded-md border border-slate-700/80 bg-slate-900/70 px-2 py-0.5 text-slate-300">KPIs Executivos</span>
+              <span data-i18n="skills.dataTag4" class="rounded-md border border-slate-700/80 bg-slate-900/70 px-2 py-0.5 text-slate-300">Relatórios Automatizados</span>
             </div>
           </article>
 
@@ -525,15 +628,15 @@
                 <path d="m9 12 2 2 4-4"></path>
               </svg>
             </div>
-            <h3 class="mt-4 text-lg font-bold text-white">Engenharia Reversa, AppSec &amp; Desktop</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            <h3 data-i18n="skills.secTitle" class="mt-4 text-lg font-bold text-white">Engenharia Reversa, AppSec &amp; Desktop</h3>
+            <p data-i18n="skills.secDesc" class="mt-2 text-sm leading-relaxed text-slate-300">
               Análise de comportamento de aplicações, integridade de dados em Python, hardening Linux e utilitários desktop para Windows.
             </p>
             <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
-              <span class="rounded-md border border-cyan-500/20 bg-cyan-500/10 px-2 py-0.5 text-cyan-200">AppSec &amp; Integridade</span>
-              <span class="rounded-md border border-blue-400/25 bg-blue-500/10 px-2 py-0.5 text-blue-200">Engenharia Reversa</span>
-              <span class="rounded-md border border-slate-700/80 bg-slate-900/70 px-2 py-0.5 text-slate-300">Linux Hardening</span>
-              <span class="rounded-md border border-slate-700/80 bg-slate-900/70 px-2 py-0.5 text-slate-300">Windows Desktop</span>
+              <span data-i18n="skills.secTag1" class="rounded-md border border-cyan-500/20 bg-cyan-500/10 px-2 py-0.5 text-cyan-200">AppSec &amp; Integridade</span>
+              <span data-i18n="skills.secTag2" class="rounded-md border border-blue-400/25 bg-blue-500/10 px-2 py-0.5 text-blue-200">Engenharia Reversa</span>
+              <span class="notranslate rounded-md border border-slate-700/80 bg-slate-900/70 px-2 py-0.5 text-slate-300">Linux Hardening</span>
+              <span class="notranslate rounded-md border border-slate-700/80 bg-slate-900/70 px-2 py-0.5 text-slate-300">Windows Desktop</span>
             </div>
           </article>
         </div>
@@ -545,13 +648,13 @@
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div class="max-w-2xl">
-            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-400">
+            <span data-i18n="projects.eyebrow" class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-400">
               03 // Projetos em Destaque
             </span>
-            <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            <h2 data-i18n="projects.title" class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
               Soluções Desenvolvidas &amp; Código Aberto
             </h2>
-            <p class="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
+            <p data-i18n="projects.subtitle" class="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
               Filtre por área para explorar sistemas de IA, APIs Python com TDD, pipelines de dados, segurança e aplicações web/desktop.
             </p>
           </div>
@@ -560,19 +663,19 @@
           <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar projetos por categoria">
             <button type="button" data-filter="all" role="tab" aria-selected="true"
                     class="filter-btn active rounded-xl border border-slate-700/80 bg-slate-900/60 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:border-cyan-400/50 hover:text-white">
-              Todos <span class="ml-1 font-mono opacity-80">(9)</span>
+              <span data-i18n="projects.filterAll">Todos</span> <span class="notranslate ml-1 font-mono opacity-80">(9)</span>
             </button>
             <button type="button" data-filter="ia" role="tab" aria-selected="false"
                     class="filter-btn rounded-xl border border-slate-700/80 bg-slate-900/60 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:border-cyan-400/50 hover:text-white">
-              IA &amp; Automação
+              <span data-i18n="projects.filterAI">IA &amp; Automação</span>
             </button>
             <button type="button" data-filter="backend-dados" role="tab" aria-selected="false"
                     class="filter-btn rounded-xl border border-slate-700/80 bg-slate-900/60 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:border-cyan-400/50 hover:text-white">
-              Back-end &amp; Dados
+              <span data-i18n="projects.filterBackend">Back-end &amp; Dados</span>
             </button>
             <button type="button" data-filter="web-desktop" role="tab" aria-selected="false"
                     class="filter-btn rounded-xl border border-slate-700/80 bg-slate-900/60 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:border-cyan-400/50 hover:text-white">
-              Web &amp; Desktop
+              <span data-i18n="projects.filterWeb">Web &amp; Desktop</span>
             </button>
           </div>
         </div>
@@ -584,28 +687,29 @@
           <article class="project-card glass-card flex flex-col justify-between rounded-2xl p-6" data-categories="ia web-desktop">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-cyan-400">IA &amp; Web</span>
-                <span class="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-cyan-300">Live App</span>
+                <span data-i18n="projects.p1.cat" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-cyan-400">IA &amp; Web</span>
+                <span data-i18n="projects.p1.badge" class="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-cyan-300">Live App</span>
               </div>
-              <h3 class="mt-3 text-lg font-bold text-white">
+              <h3 data-i18n="projects.p1.title" class="mt-3 text-lg font-bold text-white">
                 Intérprete Simultâneo por Voz (PT ⇄ Mandarim)
               </h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              <p data-i18n="projects.p1.desc" class="mt-2.5 text-sm leading-relaxed text-slate-300">
                 Aplicação web de tradução de voz em tempo real voltada para comércio exterior e importação Brasil–China, com planos multi-moeda (Pix/Stripe).
               </p>
               <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
-                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-cyan-200">IA de Voz</span>
-                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-blue-200">Tempo Real</span>
-                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">Pix / Stripe</span>
-                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">Comércio Exterior</span>
+                <span data-i18n="projects.p1.tag1" class="rounded-md bg-slate-800/90 px-2 py-0.5 text-cyan-200">IA de Voz</span>
+                <span data-i18n="projects.p1.tag2" class="rounded-md bg-slate-800/90 px-2 py-0.5 text-blue-200">Tempo Real</span>
+                <span class="notranslate rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">Pix / Stripe</span>
+                <span data-i18n="projects.p1.tag4" class="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">Comércio Exterior</span>
               </div>
             </div>
             <div class="mt-5 flex flex-wrap items-center gap-2 border-t border-cyan-500/15 pt-4">
-              <a href="https://simultaneous-translator.vercel.app" target="_blank" rel="noopener noreferrer"
+              <a href="https://simultaneous-translator.vercel.app" target="_blank" rel="noopener noreferrer" data-i18n="projects.btnLiveApp"
                  class="inline-flex items-center gap-1.5 rounded-lg border border-cyan-400/35 bg-cyan-400/15 px-3 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-400/25 hover:text-white">
                 Acessar Aplicação ao Vivo ↗
               </a>
-              <span class="inline-flex items-center gap-1 rounded-lg border border-slate-700/80 bg-slate-900/60 px-2.5 py-2 font-mono text-[10px] text-slate-400" title="Código-fonte privado (produto comercial)">
+              <span data-i18n="projects.btnPrivate" data-i18n-title="projects.btnPrivateTitle" title="Código-fonte privado (produto comercial)"
+                    class="inline-flex items-center gap-1 rounded-lg border border-slate-700/80 bg-slate-900/60 px-2.5 py-2 font-mono text-[10px] text-slate-400">
                 Repo Privado
               </span>
             </div>
@@ -615,24 +719,24 @@
           <article class="project-card glass-card flex flex-col justify-between rounded-2xl p-6" data-categories="backend-dados web-desktop">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-400">Dados &amp; BI</span>
-                <span class="rounded-full border border-blue-400/30 bg-blue-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-blue-300">Plug-and-Play</span>
+                <span data-i18n="projects.p2.cat" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-400">Dados &amp; BI</span>
+                <span data-i18n="projects.p2.badge" class="rounded-full border border-blue-400/30 bg-blue-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-blue-300">Plug-and-Play</span>
               </div>
-              <h3 class="mt-3 text-lg font-bold text-white">
+              <h3 data-i18n="projects.p2.title" class="mt-3 text-lg font-bold text-white">
                 PulseBI Dashboard Universal
               </h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              <p data-i18n="projects.p2.desc" class="mt-2.5 text-sm leading-relaxed text-slate-300">
                 Sistema plug-and-play que converte planilhas empresariais em painéis visuais interativos e resumos executivos prontos para WhatsApp.
               </p>
               <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
-                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-cyan-200">BI &amp; Analytics</span>
-                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-blue-200">CSV / Excel</span>
-                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">React / Vite</span>
-                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">Resumo WhatsApp</span>
+                <span class="notranslate rounded-md bg-slate-800/90 px-2 py-0.5 text-cyan-200">BI &amp; Analytics</span>
+                <span class="notranslate rounded-md bg-slate-800/90 px-2 py-0.5 text-blue-200">CSV / Excel</span>
+                <span class="notranslate rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">React / Vite</span>
+                <span data-i18n="projects.p2.tag4" class="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">Resumo WhatsApp</span>
               </div>
             </div>
             <div class="mt-5 flex flex-wrap gap-2 border-t border-cyan-500/15 pt-4">
-              <a href="https://github.com/lcszero44-cell/pulsebi-3-dashboard-universal" target="_blank" rel="noopener noreferrer"
+              <a href="https://github.com/lcszero44-cell/pulsebi-3-dashboard-universal" target="_blank" rel="noopener noreferrer" data-i18n="projects.btnRepo"
                  class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-xs font-semibold text-slate-100 transition hover:border-cyan-400 hover:text-cyan-300">
                 Repositório GitHub ↗
               </a>
@@ -643,23 +747,23 @@
           <article class="project-card glass-card flex flex-col justify-between rounded-2xl p-6" data-categories="ia">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-cyan-400">IA &amp; Automação</span>
-                <span class="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-cyan-300">Local / Híbrido</span>
+                <span data-i18n="projects.p3.cat" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-cyan-400">IA &amp; Automação</span>
+                <span data-i18n="projects.p3.badge" class="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-cyan-300">Local / Híbrido</span>
               </div>
-              <h3 class="mt-3 text-lg font-bold text-white">
+              <h3 data-i18n="projects.p3.title" class="mt-3 text-lg font-bold text-white">
                 NexusZap Pro &amp; Automação WhatsApp
               </h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              <p data-i18n="projects.p3.desc" class="mt-2.5 text-sm leading-relaxed text-slate-300">
                 Arquitetura de agentes inteligentes e atendimento automatizado local/híbrido para empresas e clínicas, com guardrails e proteção LGPD.
               </p>
               <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
-                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-cyan-200">Agentes de IA</span>
-                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-blue-200">WhatsApp</span>
-                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">Guardrails</span>
-                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">LGPD</span>
+                <span data-i18n="projects.p3.tag1" class="rounded-md bg-slate-800/90 px-2 py-0.5 text-cyan-200">Agentes de IA</span>
+                <span class="notranslate rounded-md bg-slate-800/90 px-2 py-0.5 text-blue-200">WhatsApp</span>
+                <span class="notranslate rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">Guardrails</span>
+                <span class="notranslate rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">LGPD</span>
               </div>
             </div>
-            <div class="mt-5 flex flex-wrap gap-2 border-t border-cyan-500/15 pt-4">
+            <div class="notranslate mt-5 flex flex-wrap gap-2 border-t border-cyan-500/15 pt-4">
               <a href="https://github.com/lcszero44-cell/nexuszap-pro-local" target="_blank" rel="noopener noreferrer"
                  class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-xs font-semibold text-slate-100 transition hover:border-cyan-400 hover:text-cyan-300">
                 NexusZap Pro ↗
@@ -675,23 +779,23 @@
           <article class="project-card glass-card flex flex-col justify-between rounded-2xl p-6" data-categories="backend-dados">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-400">Back-end Python</span>
-                <span class="rounded-full border border-blue-400/30 bg-blue-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-blue-300">TDD &amp; Async</span>
+                <span data-i18n="projects.p4.cat" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-400">Back-end Python</span>
+                <span data-i18n="projects.p4.badge" class="rounded-full border border-blue-400/30 bg-blue-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-blue-300">TDD &amp; Async</span>
               </div>
-              <h3 class="mt-3 text-lg font-bold text-white">
+              <h3 data-i18n="projects.p4.title" class="mt-3 text-lg font-bold text-white">
                 Store API Enterprise &amp; Core Banking
               </h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              <p data-i18n="projects.p4.desc" class="mt-2.5 text-sm leading-relaxed text-slate-300">
                 Sistemas back-end robustos desenvolvidos em Python com FastAPI, Programação Orientada a Objetos, testes automatizados (TDD) e alta concorrência.
               </p>
-              <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <div class="notranslate mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
                 <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-cyan-200">FastAPI</span>
                 <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-blue-200">POO / DDD</span>
                 <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">TDD</span>
                 <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">MongoDB / Async</span>
               </div>
             </div>
-            <div class="mt-5 flex flex-wrap gap-2 border-t border-cyan-500/15 pt-4">
+            <div class="notranslate mt-5 flex flex-wrap gap-2 border-t border-cyan-500/15 pt-4">
               <a href="https://github.com/lcszero44-cell/store-api-tdd-enterprise" target="_blank" rel="noopener noreferrer"
                  class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-xs font-semibold text-slate-100 transition hover:border-cyan-400 hover:text-cyan-300">
                 Store API ↗
@@ -707,24 +811,24 @@
           <article class="project-card glass-card flex flex-col justify-between rounded-2xl p-6" data-categories="ia backend-dados">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-cyan-400">ML &amp; Dados</span>
-                <span class="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-cyan-300">SHAP XAI</span>
+                <span data-i18n="projects.p5.cat" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-cyan-400">ML &amp; Dados</span>
+                <span data-i18n="projects.p5.badge" class="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-cyan-300">SHAP XAI</span>
               </div>
-              <h3 class="mt-3 text-lg font-bold text-white">
+              <h3 data-i18n="projects.p5.title" class="mt-3 text-lg font-bold text-white">
                 Detecção de Fraude com Machine Learning
               </h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              <p data-i18n="projects.p5.desc" class="mt-2.5 text-sm leading-relaxed text-slate-300">
                 Modelo preditivo e pipeline de análise de dados para identificação de transações suspeitas com ajuste de threshold e explicabilidade.
               </p>
               <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
-                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-cyan-200">Machine Learning</span>
-                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-blue-200">Python</span>
-                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">Pipeline de Dados</span>
-                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">GridSearchCV</span>
+                <span class="notranslate rounded-md bg-slate-800/90 px-2 py-0.5 text-cyan-200">Machine Learning</span>
+                <span class="notranslate rounded-md bg-slate-800/90 px-2 py-0.5 text-blue-200">Python</span>
+                <span data-i18n="projects.p5.tag3" class="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">Pipeline de Dados</span>
+                <span class="notranslate rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">GridSearchCV</span>
               </div>
             </div>
             <div class="mt-5 flex flex-wrap gap-2 border-t border-cyan-500/15 pt-4">
-              <a href="https://github.com/lcszero44-cell/credit-card-fraud-detection-ml" target="_blank" rel="noopener noreferrer"
+              <a href="https://github.com/lcszero44-cell/credit-card-fraud-detection-ml" target="_blank" rel="noopener noreferrer" data-i18n="projects.btnRepo"
                  class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-xs font-semibold text-slate-100 transition hover:border-cyan-400 hover:text-cyan-300">
                 Repositório GitHub ↗
               </a>
@@ -735,16 +839,16 @@
           <article class="project-card glass-card flex flex-col justify-between rounded-2xl p-6" data-categories="ia backend-dados">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-cyan-400">Agentes &amp; MCP</span>
-                <span class="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-cyan-300">Live Demo</span>
+                <span data-i18n="projects.p6.cat" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-cyan-400">Agentes &amp; MCP</span>
+                <span data-i18n="projects.p6.badge" class="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-cyan-300">Live Demo</span>
               </div>
-              <h3 class="mt-3 text-lg font-bold text-white">
+              <h3 data-i18n="projects.p6.title" class="mt-3 text-lg font-bold text-white">
                 MCP Embedded Finance Agent
               </h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              <p data-i18n="projects.p6.desc" class="mt-2.5 text-sm leading-relaxed text-slate-300">
                 Agente financeiro inteligente construído com Model Context Protocol (MCP) para assistência em compras e viagens com payloads estruturados.
               </p>
-              <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <div class="notranslate mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
                 <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-cyan-200">MCP</span>
                 <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-blue-200">Embedded Finance</span>
                 <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">JSON / APIs</span>
@@ -752,10 +856,10 @@
             </div>
             <div class="mt-5 flex flex-wrap gap-2 border-t border-cyan-500/15 pt-4">
               <a href="https://github.com/lcszero44-cell/mcp-embedded-finance-agent" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-xs font-semibold text-slate-100 transition hover:border-cyan-400 hover:text-cyan-300">
+                 class="notranslate inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-xs font-semibold text-slate-100 transition hover:border-cyan-400 hover:text-cyan-300">
                 GitHub ↗
               </a>
-              <a href="https://lcszero44-cell.github.io/mcp-embedded-finance-agent/" target="_blank" rel="noopener noreferrer"
+              <a href="https://lcszero44-cell.github.io/mcp-embedded-finance-agent/" target="_blank" rel="noopener noreferrer" data-i18n="projects.btnLiveDemo"
                  class="inline-flex items-center gap-1.5 rounded-lg bg-cyan-400/15 border border-cyan-400/35 px-3 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-400/25">
                 Demo ao Vivo ↗
               </a>
@@ -766,23 +870,23 @@
           <article class="project-card glass-card flex flex-col justify-between rounded-2xl p-6" data-categories="ia backend-dados">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-400">AppSec &amp; Integridade</span>
-                <span class="rounded-full border border-blue-400/30 bg-blue-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-blue-300">3 Repos</span>
+                <span data-i18n="projects.p7.cat" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-400">AppSec &amp; Integridade</span>
+                <span data-i18n="projects.p7.badge" class="rounded-full border border-blue-400/30 bg-blue-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-blue-300">3 Repos</span>
               </div>
-              <h3 class="mt-3 text-lg font-bold text-white">
+              <h3 data-i18n="projects.p7.title" class="mt-3 text-lg font-bold text-white">
                 GuardAI &amp; Data Integrity Lab
               </h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              <p data-i18n="projects.p7.desc" class="mt-2.5 text-sm leading-relaxed text-slate-300">
                 Ferramentas de AppSec, análise de vulnerabilidades, monitoramento de integridade de arquivos (SHA-256) e playbooks de resposta a incidentes.
               </p>
-              <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <div class="notranslate mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
                 <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-cyan-200">AppSec</span>
                 <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-blue-200">SHA-256</span>
                 <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">AWS GuardDuty</span>
                 <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">Python</span>
               </div>
             </div>
-            <div class="mt-5 flex flex-wrap gap-2 border-t border-cyan-500/15 pt-4">
+            <div class="notranslate mt-5 flex flex-wrap gap-2 border-t border-cyan-500/15 pt-4">
               <a href="https://github.com/lcszero44-cell/guardai-security-agent" target="_blank" rel="noopener noreferrer"
                  class="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900/80 px-2.5 py-1.5 text-[11px] font-semibold text-slate-100 transition hover:border-cyan-400 hover:text-cyan-300">
                 GuardAI ↗
@@ -802,23 +906,23 @@
           <article class="project-card glass-card flex flex-col justify-between rounded-2xl p-6" data-categories="web-desktop ia">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-cyan-400">Desktop Windows</span>
-                <span class="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-cyan-300">Local-First</span>
+                <span data-i18n="projects.p8.cat" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-cyan-400">Desktop Windows</span>
+                <span data-i18n="projects.p8.badge" class="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-cyan-300">Local-First</span>
               </div>
-              <h3 class="mt-3 text-lg font-bold text-white">
+              <h3 data-i18n="projects.p8.title" class="mt-3 text-lg font-bold text-white">
                 AeroDisk Radar &amp; ClipRush Studio Pro
               </h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              <p data-i18n="projects.p8.desc" class="mt-2.5 text-sm leading-relaxed text-slate-300">
                 Utilitários desktop para Windows focados em otimização de armazenamento/RAM e produção automatizada de mídia com IA local e FFmpeg.
               </p>
-              <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <div class="notranslate mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
                 <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-cyan-200">Windows Desktop</span>
                 <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-blue-200">OpenCV / FFmpeg</span>
                 <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">Qwen Vision</span>
                 <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">Performance</span>
               </div>
             </div>
-            <div class="mt-5 flex flex-wrap gap-2 border-t border-cyan-500/15 pt-4">
+            <div class="notranslate mt-5 flex flex-wrap gap-2 border-t border-cyan-500/15 pt-4">
               <a href="https://github.com/lcszero44-cell/AeroDisk-Radar" target="_blank" rel="noopener noreferrer"
                  class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-xs font-semibold text-slate-100 transition hover:border-cyan-400 hover:text-cyan-300">
                 AeroDisk Radar ↗
@@ -834,23 +938,23 @@
           <article class="project-card glass-card flex flex-col justify-between rounded-2xl p-6" data-categories="web-desktop">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-400">Aplicações Web</span>
-                <span class="rounded-full border border-blue-400/30 bg-blue-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-blue-300">Full-Stack</span>
+                <span data-i18n="projects.p9.cat" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-400">Aplicações Web</span>
+                <span data-i18n="projects.p9.badge" class="rounded-full border border-blue-400/30 bg-blue-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-blue-300">Full-Stack</span>
               </div>
-              <h3 class="mt-3 text-lg font-bold text-white">
+              <h3 data-i18n="projects.p9.title" class="mt-3 text-lg font-bold text-white">
                 Agendou Sistema &amp; Burger Prime Delivery
               </h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              <p data-i18n="projects.p9.desc" class="mt-2.5 text-sm leading-relaxed text-slate-300">
                 Plataformas completas de agendamento online e delivery comercial com cardápio digital, fluxo de comandas e painel administrativo.
               </p>
               <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
-                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-cyan-200">React / TypeScript</span>
-                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-blue-200">Painel Admin</span>
-                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">Agendamento</span>
-                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">Delivery</span>
+                <span class="notranslate rounded-md bg-slate-800/90 px-2 py-0.5 text-cyan-200">React / TypeScript</span>
+                <span data-i18n="projects.p9.tag2" class="rounded-md bg-slate-800/90 px-2 py-0.5 text-blue-200">Painel Admin</span>
+                <span data-i18n="projects.p9.tag3" class="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">Agendamento</span>
+                <span data-i18n="projects.p9.tag4" class="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">Delivery</span>
               </div>
             </div>
-            <div class="mt-5 flex flex-wrap gap-2 border-t border-cyan-500/15 pt-4">
+            <div class="notranslate mt-5 flex flex-wrap gap-2 border-t border-cyan-500/15 pt-4">
               <a href="https://github.com/lcszero44-cell/agendou-sistema" target="_blank" rel="noopener noreferrer"
                  class="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900/80 px-2.5 py-1.5 text-[11px] font-semibold text-slate-100 transition hover:border-cyan-400 hover:text-cyan-300">
                 Agendou Repo ↗
@@ -868,7 +972,7 @@
         <div class="mt-10 text-center">
           <a href="https://github.com/lcszero44-cell?tab=repositories" target="_blank" rel="noopener noreferrer"
              class="inline-flex items-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-5 py-3 text-sm font-semibold text-cyan-200 transition hover:border-cyan-300 hover:bg-cyan-500/20 hover:text-white">
-            Explorar todos os 39+ repositórios no GitHub
+            <span data-i18n="projects.exploreAll">Explorar todos os 39+ repositórios no GitHub</span>
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14"></path>
               <path d="m12 5 7 7-7 7"></path>
@@ -886,27 +990,27 @@
         <div class="glass-panel rounded-3xl p-7 sm:p-11">
           <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
             <div class="lg:col-span-7">
-              <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-400">
+              <span data-i18n="contact.eyebrow" class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-400">
                 04 // Vamos Conversar
               </span>
-              <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              <h2 data-i18n="contact.title" class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
                 Pronto para somar no seu time remoto de tecnologia
               </h2>
-              <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+              <p data-i18n-html="contact.body" class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
                 Se você é recrutador(a) ou lidera uma equipe que busca um desenvolvedor comprometido, transparente e com entregas reais em <strong class="text-white">Full-Stack, IA, Back-end Python, Dados e Automação</strong>, será um prazer conversar sobre uma oportunidade <strong class="text-cyan-300">100% remota</strong>.
               </p>
               <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-slate-400">
-                <span class="inline-flex items-center gap-1.5">
+                <span class="notranslate inline-flex items-center gap-1.5">
                   <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>
                   lcszero44@gmail.com
                 </span>
-                <span class="inline-flex items-center gap-1.5">
+                <span class="notranslate inline-flex items-center gap-1.5">
                   <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
                   +55 34 99102-9433
                 </span>
                 <span class="inline-flex items-center gap-1.5">
                   <span class="h-1.5 w-1.5 rounded-full bg-slate-500"></span>
-                  Brasil (UTC-3) &bull; Remoto
+                  <span data-i18n="contact.location">Brasil (UTC-3) &bull; Remoto</span>
                 </span>
               </div>
             </div>
@@ -918,9 +1022,9 @@
                   <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
                   </svg>
-                  Conectar no LinkedIn
+                  <span data-i18n="contact.linkedinBtn">Conectar no LinkedIn</span>
                 </span>
-                <span class="font-mono text-xs">Abrir ↗</span>
+                <span data-i18n="contact.openAction" class="font-mono text-xs">Abrir ↗</span>
               </a>
 
               <a href="https://github.com/lcszero44-cell" target="_blank" rel="noopener noreferrer"
@@ -929,25 +1033,26 @@
                   <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
                   </svg>
-                  GitHub (39+ Repositórios)
+                  <span data-i18n="contact.githubBtn">GitHub (39+ Repositórios)</span>
                 </span>
-                <span class="font-mono text-xs">Ver ↗</span>
+                <span data-i18n="contact.viewAction" class="font-mono text-xs">Ver ↗</span>
               </a>
 
               <div class="grid grid-cols-2 gap-2.5">
                 <button id="copy-email-btn" type="button"
                         class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-3 text-xs font-semibold text-slate-200 transition hover:border-cyan-400 hover:text-cyan-300">
-                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
                     <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
                   </svg>
-                  <span id="copy-email-label">Copiar E-mail</span>
+                  <span id="copy-email-label" data-i18n="contact.copyEmail">Copiar E-mail</span>
                 </button>
 
-                <a href="https://wa.me/5534991029433?text=Ol%C3%A1%20Lucas%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20uma%20oportunidade%20remota."
+                <a id="whatsapp-contact-link"
+                   href="https://wa.me/5534991029433?text=Ol%C3%A1%20Lucas%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20uma%20oportunidade%20remota."
                    target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center justify-center gap-2 rounded-xl border border-blue-400/30 bg-blue-500/10 px-4 py-3 text-xs font-semibold text-blue-200 transition hover:border-blue-300 hover:bg-blue-500/20 hover:text-white">
-                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                   class="notranslate inline-flex items-center justify-center gap-2 rounded-xl border border-blue-400/30 bg-blue-500/10 px-4 py-3 text-xs font-semibold text-blue-200 transition hover:border-blue-300 hover:bg-blue-500/20 hover:text-white">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
                   </svg>
                   WhatsApp
@@ -964,16 +1069,20 @@
   <footer class="border-t border-cyan-500/10 bg-[#030711] py-8">
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
       <p>
-        &copy; <span id="year">2026</span> <strong class="font-medium text-slate-300">Lucas Rocha</strong> — Desenvolvedor Full-Stack, IA &amp; Dados.
+        &copy; <span id="year">2026</span> <strong class="notranslate font-medium text-slate-300">Lucas Rocha</strong> — <span data-i18n="footer.role">Desenvolvedor Full-Stack, IA &amp; Dados.</span>
       </p>
       <div class="flex flex-wrap items-center gap-5 font-mono">
-        <a href="#sobre" class="transition hover:text-cyan-300">Sobre</a>
-        <a href="#especialidades" class="transition hover:text-cyan-300">Stack</a>
-        <a href="#projetos" class="transition hover:text-cyan-300">Projetos</a>
-        <a href="mailto:lcszero44@gmail.com" class="transition hover:text-cyan-300">lcszero44@gmail.com</a>
+        <a href="#sobre" data-i18n="footer.about" class="transition hover:text-cyan-300">Sobre</a>
+        <a href="#especialidades" data-i18n="footer.stack" class="transition hover:text-cyan-300">Stack</a>
+        <a href="#projetos" data-i18n="footer.projects" class="transition hover:text-cyan-300">Projetos</a>
+        <a href="mailto:lcszero44@gmail.com" class="notranslate transition hover:text-cyan-300">lcszero44@gmail.com</a>
       </div>
     </div>
   </footer>
+
+  <!-- Modular i18n Dictionaries & Auto-Detect Engine (Zero-Delay Synchronous Init) -->
+  <script src="translations.js"></script>
+  <script src="i18n.js"></script>
 
   <script>
     // Dynamic copyright year
@@ -1026,17 +1135,20 @@
       });
     });
 
-    // One-click email copy with visual feedback
+    // One-click email copy with localized visual feedback
     const copyBtn = document.getElementById('copy-email-btn');
     const copyLabel = document.getElementById('copy-email-label');
     if (copyBtn && copyLabel) {
       copyBtn.addEventListener('click', async () => {
+        const i18n = window.__PORTFOLIO_I18N__;
+        const copiedText = (i18n && i18n.t('contact.copiedEmail')) || 'E-mail Copiado!';
         try {
           await navigator.clipboard.writeText('lcszero44@gmail.com');
-          copyLabel.textContent = 'E-mail Copiado!';
+          copyLabel.textContent = copiedText;
           copyBtn.classList.add('border-cyan-400', 'text-cyan-300');
           setTimeout(() => {
-            copyLabel.textContent = 'Copiar E-mail';
+            const latestDefault = (window.__PORTFOLIO_I18N__ && window.__PORTFOLIO_I18N__.t('contact.copyEmail')) || 'Copiar E-mail';
+            copyLabel.textContent = latestDefault;
             copyBtn.classList.remove('border-cyan-400', 'text-cyan-300');
           }, 2200);
         } catch {
