@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucas Henrique Abreu da Rocha — Data Operations &amp; SQL Analyst Portfolio</title>
+  <meta name="description" content="Executive portfolio of Lucas Henrique Abreu da Rocha — Data Operations, SQL Integrity, ETL &amp; Data Cleaning, Python Automation, and Technical Runbooks." />
+  <meta name="author" content="Lucas Henrique Abreu da Rocha" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lcszero44-cell.github.io/" />
+  <meta property="og:title" content="Lucas Henrique Abreu da Rocha — Data Operations &amp; SQL Analyst" />
+  <meta property="og:description" content="Ensuring Data Accuracy, Reliable Migrations &amp; Automated Operational Workflows. Explore SQL validation, ETL cleaning, Python integrity automation, and operational runbooks." />
+
+  <!-- Inline Executive SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090D16'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2310B981' stroke-width='2.5' stroke-opacity='0.65'/%3E%3Cpath d='M18 22h10v20h10' fill='none' stroke='%2310B981' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='24' r='4.5' fill='%230EA5E9'/%3E%3C/svg%3E" />
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#090D16',
+              900: '#0D1322',
+              850: '#11182B',
+              800: '#162036',
+            },
+            emeraldOps: '#10B981',
+            cyanOps: '#0EA5E9',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #090D16;
+      color: #E2E8F0;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    /* Subtle architectural data grid */
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Soft executive glow */
+    .hero-glow {
+      background:
+        radial-gradient(ellipse 60% 45% at 20% 10%, rgba(16, 185, 129, 0.12), transparent 70%),
+        radial-gradient(ellipse 55% 40% at 85% 15%, rgba(14, 165, 233, 0.12), transparent 70%);
+    }
+
+    /* Card hover polish */
+    .exec-card {
+      background: linear-gradient(180deg, rgba(17, 24, 43, 0.88) 0%, rgba(13, 19, 34, 0.94) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .exec-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(16, 185, 129, 0.42);
+      box-shadow: 0 18px 42px -18px rgba(16, 185, 129, 0.22), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    .status-pulse {
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse-emerald 2.2s infinite;
+    }
+
+    @keyframes pulse-emerald {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-[#090D16]/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-6 lg:px-8">
+      <a href="#top" class="flex items-center gap-3 group">
+        <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-500/40 bg-emerald-500/10 font-mono text-sm font-semibold text-emerald-400 transition group-hover:border-emerald-400 group-hover:bg-emerald-500/15">
+          LR
+        </span>
+        <div class="leading-tight">
+          <span class="block text-sm font-semibold tracking-tight text-slate-100">Lucas Rocha</span>
+          <span class="block font-mono text-[11px] uppercase tracking-wider text-slate-400">Data Ops &amp; SQL</span>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex" aria-label="Primary Navigation">
+        <a href="#competencies" class="transition hover:text-emerald-400">Competencies</a>
+        <a href="#projects" class="transition hover:text-emerald-400">Projects</a>
+        <a href="#mindset" class="transition hover:text-emerald-400">Operational Mindset</a>
+        <a href="#contact" class="transition hover:text-emerald-400">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="https://github.com/lcszero44-cell" target="_blank" rel="noopener noreferrer"
+           class="hidden items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900/70 px-3 py-2 text-xs font-medium text-slate-200 transition hover:border-slate-500 hover:text-white sm:inline-flex">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          GitHub
+        </a>
+        <a href="#contact"
+           class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400">
+          Hire / Contact
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden border-b border-slate-800/80 bg-grid-pattern">
+      <div class="hero-glow pointer-events-none absolute inset-0"></div>
+
+      <div class="relative mx-auto max-w-6xl px-5 pb-20 pt-16 sm:px-6 sm:pb-24 sm:pt-20 lg:px-8 lg:pt-24">
+        <div class="grid items-center gap-12 lg:grid-cols-12">
+          <!-- Left Column: Executive Messaging -->
+          <div class="lg:col-span-7">
+            <!-- Status Badge -->
+            <div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-4 py-1.5">
+              <span class="status-pulse h-2 w-2 rounded-full bg-emerald-400"></span>
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
+                Available for Remote Data Operations &amp; SQL Analyst Roles
+              </span>
+            </div>
+
+            <p class="mb-2 font-mono text-sm font-medium tracking-wide text-sky-400">
+              Lucas Henrique Abreu da Rocha
+            </p>
+
+            <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[2.75rem] lg:leading-[1.14]">
+              Ensuring Data Accuracy, Reliable Migrations &amp; Automated Operational Workflows.
+            </h1>
+
+            <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              Hands-on specialist in <strong class="font-semibold text-white">SQL validation &amp; reconciliation</strong>,
+              cleaning and mapping unstructured datasets (<span class="font-mono text-sm text-sky-300">CSV / JSON / Spreadsheets</span>),
+              <strong class="font-semibold text-white">Python automation</strong>, cryptographic file integrity monitoring,
+              and audit-ready technical documentation (<span class="font-mono text-sm text-emerald-300">SOPs &amp; Runbooks</span>).
+            </p>
+
+            <!-- Primary & Direct Action Buttons -->
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a href="#projects"
+                 class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                </svg>
+                View Featured Projects
+              </a>
+
+              <a href="https://wa.me/5534991029433?text=Hello%20Lucas%2C%20I%20reviewed%20your%20Data%20Operations%20%26%20SQL%20portfolio%20and%20would%20like%20to%20connect."
+                 target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-300 transition hover:border-emerald-400 hover:bg-emerald-500/20 hover:text-emerald-200">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                Contact via WhatsApp
+              </a>
+
+              <a href="mailto:lcszero44@gmail.com?subject=Data%20Operations%20%2F%20SQL%20Analyst%20Opportunity"
+                 class="inline-flex items-center gap-2 rounded-xl border border-sky-500/40 bg-sky-500/10 px-4 py-3 text-sm font-semibold text-sky-300 transition hover:border-sky-400 hover:bg-sky-500/20 hover:text-sky-200">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                Send E-mail
+              </a>
+
+              <a href="https://github.com/lcszero44-cell" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-3 text-sm font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-800 hover:text-white">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                GitHub Profile
+              </a>
+            </div>
+
+            <!-- Direct Contact Strip -->
+            <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-slate-400">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                lcszero44@gmail.com
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>
+                +55 34 99102-9433
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-slate-500"></span>
+                Remote &bull; Americas Timezone (UTC-3)
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Column: Live Operational Integrity Panel -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl border border-slate-800 bg-[#0D1322]/95 shadow-2xl shadow-black/60 overflow-hidden">
+              <!-- Window Chrome -->
+              <div class="flex items-center justify-between border-b border-slate-800/90 bg-slate-900/70 px-4 py-3">
+                <div class="flex items-center gap-2">
+                  <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-emerald-500/80"></span>
+                </div>
+                <span class="font-mono text-[11px] text-slate-400">data_ops_audit.log</span>
+                <span class="rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-400">
+                  VERIFIED
+                </span>
+              </div>
+
+              <!-- Audit Telemetry Body -->
+              <div class="p-5 font-mono text-xs leading-relaxed">
+                <div class="space-y-3">
+                  <div class="rounded-lg border border-slate-800/80 bg-[#090D16]/80 p-3.5">
+                    <div class="flex items-center justify-between text-[11px] text-slate-400">
+                      <span>[01] SQL_VALIDATION</span>
+                      <span class="text-emerald-400">PASS (5/5)</span>
+                    </div>
+                    <p class="mt-1.5 text-slate-200">
+                      <span class="text-sky-400">SELECT</span> account_id, status <span class="text-sky-400">FROM</span> payroll_stage<br />
+                      <span class="text-sky-400">WHERE</span> batch_id = <span class="text-emerald-300">?</span> <span class="text-slate-500">-- parameterized</span>
+                    </p>
+                  </div>
+
+                  <div class="rounded-lg border border-slate-800/80 bg-[#090D16]/80 p-3.5">
+                    <div class="flex items-center justify-between text-[11px] text-slate-400">
+                      <span>[02] ETL_RECONCILIATION</span>
+                      <span class="text-emerald-400">0 DRIFT</span>
+                    </div>
+                    <p class="mt-1.5 text-slate-300">
+                      Source CSV/JSON &rarr; Schema Mapped &amp; Deduplicated<br />
+                      <span class="text-slate-400">Null checks:</span> <span class="text-emerald-400">OK</span> &nbsp;|&nbsp; <span class="text-slate-400">Type cast:</span> <span class="text-emerald-400">STRICT</span>
+                    </p>
+                  </div>
+
+                  <div class="rounded-lg border border-slate-800/80 bg-[#090D16]/80 p-3.5">
+                    <div class="flex items-center justify-between text-[11px] text-slate-400">
+                      <span>[03] INTEGRITY_WATCHER</span>
+                      <span class="text-sky-400">SHA-256</span>
+                    </div>
+                    <p class="mt-1.5 text-slate-300">
+                      <span class="text-slate-400">Hash:</span> <span class="text-sky-300">8f4e2a9c...b71d0e</span><br />
+                      <span class="text-slate-400">Runbook:</span> <span class="text-emerald-400">SOP-DATA-OPS-v2.md</span>
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Summary Metrics Footer -->
+                <div class="mt-4 grid grid-cols-3 gap-2 border-t border-slate-800/80 pt-4 text-center">
+                  <div class="rounded-lg bg-slate-900/70 py-2 px-1">
+                    <div class="text-sm font-bold text-white">SQL</div>
+                    <div class="text-[10px] text-slate-400">Reconciliation</div>
+                  </div>
+                  <div class="rounded-lg bg-slate-900/70 py-2 px-1">
+                    <div class="text-sm font-bold text-emerald-400">ETL</div>
+                    <div class="text-[10px] text-slate-400">CSV / JSON</div>
+                  </div>
+                  <div class="rounded-lg bg-slate-900/70 py-2 px-1">
+                    <div class="text-sm font-bold text-sky-400">Python</div>
+                    <div class="text-[10px] text-slate-400">Automation</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Competencies Section -->
+    <section id="competencies" class="border-b border-slate-800/80 py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
+            Core Competencies
+          </span>
+          <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            Built for High-Reliability Data Operations
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
+            Focused on the exact technical pillars required to keep relational databases, client migrations, and operational pipelines clean, secure, and auditable.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 sm:grid-cols-2">
+          <!-- Competency 1 -->
+          <article class="exec-card rounded-2xl p-6 sm:p-7">
+            <div class="flex items-start gap-4">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sky-500/30 bg-sky-500/10 text-sky-400">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                  <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold text-white">SQL &amp; Relational Databases</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                  Query writing, troubleshooting, parameterized queries, data reconciliation, and schema validation across relational database environments (<span class="font-mono text-xs text-sky-300">SQLite</span> / <span class="font-mono text-xs text-sky-300">MySQL</span> / <span class="font-mono text-xs text-sky-300">SQL Server</span> concepts).
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">Parameterized SQL</span>
+                  <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">Reconciliation</span>
+                  <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">Schema Validation</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Competency 2 -->
+          <article class="exec-card rounded-2xl p-6 sm:p-7">
+            <div class="flex items-start gap-4">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v18"></path>
+                  <path d="m8 7 4-4 4 4"></path>
+                  <path d="m8 17 4 4 4-4"></path>
+                  <path d="M3 12h18"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold text-white">Data Migration &amp; Cleaning (ETL)</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                  Parsing, field mapping, auditing, deduplicating, and transforming raw <span class="font-mono text-xs text-emerald-300">CSV</span>, <span class="font-mono text-xs text-emerald-300">JSON</span>, and spreadsheet datasets into clean, standardized, production-ready structures.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">CSV / Excel</span>
+                  <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">JSON Mapping</span>
+                  <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">Data Auditing</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Competency 3 -->
+          <article class="exec-card rounded-2xl p-6 sm:p-7">
+            <div class="flex items-start gap-4">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold text-white">Python Automation &amp; Integrity</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                  Automated <span class="font-mono text-xs text-emerald-300">SHA-256</span> file integrity watchers, batch validation scripts, cryptographic protection workflows, and lightweight desktop/web operational utilities.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">Python 3</span>
+                  <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">SHA-256 Watchers</span>
+                  <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">Batch QA</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Competency 4 -->
+          <article class="exec-card rounded-2xl p-6 sm:p-7">
+            <div class="flex items-start gap-4">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sky-500/30 bg-sky-500/10 text-sky-400">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <line x1="10" y1="9" x2="8" y2="9"></line>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold text-white">Technical Documentation &amp; Runbooks</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                  Clear Standard Operating Procedures (<span class="font-mono text-xs text-sky-300">SOPs</span>), structured data mapping guides, cloud incident playbooks, and reproducible validation logs authored in clean Markdown.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">SOPs &amp; Runbooks</span>
+                  <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">Mapping Guides</span>
+                  <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-[11px] text-slate-300">Audit Logs</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="border-b border-slate-800/80 bg-[#0B101C] py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div class="max-w-2xl">
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">
+              Featured Work
+            </span>
+            <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Production-Minded Projects &amp; Operational Labs
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
+              Real repositories demonstrating SQL integrity validation, dataset cleaning, automated file auditing, structured JSON APIs, and standardized incident playbooks.
+            </p>
+          </div>
+          <a href="https://github.com/lcszero44-cell?tab=repositories" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-emerald-400 transition hover:text-emerald-300">
+            Browse all repositories
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+
+        <div class="mt-12 grid gap-6 lg:grid-cols-2">
+          <!-- Project 1: Business Analytics & Data Cleaning Dashboard -->
+          <article class="exec-card flex flex-col justify-between rounded-2xl p-6 sm:p-7">
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-mono text-xs font-semibold text-emerald-400">01 // ETL &amp; ANALYTICS</span>
+                <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] text-emerald-300">
+                  Spreadsheet Pipeline
+                </span>
+              </div>
+              <h3 class="mt-3 text-xl font-bold text-white">
+                Business Analytics &amp; Data Cleaning Dashboard
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                End-to-end ingestion, cleaning, and transformation of raw spreadsheets (<span class="font-mono text-xs text-sky-300">CSV / Excel</span>) into validated schemas, structured visual KPIs, and formatted executive reports ready for business stakeholders.
+              </p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="rounded-md bg-slate-800/90 px-2.5 py-1 font-mono text-[11px] text-emerald-300">Data Cleaning</span>
+                <span class="rounded-md bg-slate-800/90 px-2.5 py-1 font-mono text-[11px] text-sky-300">CSV / Spreadsheets</span>
+                <span class="rounded-md bg-slate-800/90 px-2.5 py-1 font-mono text-[11px] text-slate-300">Validation</span>
+                <span class="rounded-md bg-slate-800/90 px-2.5 py-1 font-mono text-[11px] text-slate-300">Analytics</span>
+              </div>
+            </div>
+            <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-800/90 pt-5">
+              <a href="https://github.com/lcszero44-cell/pulsebi-3-dashboard-universal" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/90 px-3.5 py-2 text-xs font-semibold text-slate-100 transition hover:border-emerald-400 hover:text-emerald-300">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                View Repository
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 2: GuardAI -->
+          <article class="exec-card flex flex-col justify-between rounded-2xl p-6 sm:p-7">
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-mono text-xs font-semibold text-sky-400">02 // SQL INTEGRITY &amp; TRIAGE</span>
+                <span class="rounded-full border border-sky-500/30 bg-sky-500/10 px-2.5 py-0.5 font-mono text-[11px] text-sky-300">
+                  5/5 Tests Passing
+                </span>
+              </div>
+              <h3 class="mt-3 text-xl font-bold text-white">
+                GuardAI — SQL Validation &amp; AppSec Triage Agent
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                Automated detection of unsafe SQL string concatenation versus safe parameterized queries (<span class="font-mono text-xs text-slate-200">app_vulnerable.py</span> vs. <span class="font-mono text-xs text-emerald-300">app_secure.py</span> verified by 5/5 automated validation tests), risk scoring, and structured remediation runbooks.
+              </p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="rounded-md bg-slate-800/90 px-2.5 py-1 font-mono text-[11px] text-emerald-300">SQL Integrity</span>
+                <span class="rounded-md bg-slate-800/90 px-2.5 py-1 font-mono text-[11px] text-sky-300">Parameterized Queries</span>
+                <span class="rounded-md bg-slate-800/90 px-2.5 py-1 font-mono text-[11px] text-slate-300">Python</span>
+                <span class="rounded-md bg-slate-800/90 px-2.5 py-1 font-mono text-[11px] text-slate-300">Runbooks</span>
+              </div>
+            </div>
+            <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-800/90 pt-5">
+              <a href="https://github.com/lcszero44-cell/guardai-security-agent" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/90 px-3.5 py-2 text-xs font-semibold text-slate-100 transition hover:border-emerald-400 hover:text-emerald-300">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                View Repository
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 3: Python Data Integrity & File Watcher Lab -->
+          <article class="exec-card flex flex-col justify-between rounded-2xl p-6 sm:p-7">
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-mono text-xs font-semibold text-emerald-400">03 // DATA INTEGRITY</span>
+                <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] text-emerald-300">
+                  SHA-256 &amp; Fernet
+                </span>
+              </div>
+              <h3 class="mt-3 text-xl font-bold text-white">
+                Python Data Integrity &amp; File Watcher Lab
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                Real-time <span class="font-mono text-xs text-emerald-300">SHA-256</span> hash auditing (<span class="font-mono text-xs text-slate-200">directory_watcher.py</span>) paired with controlled cryptographic transformation (<span class="font-mono text-xs text-sky-300">Fernet</span>) to detect unauthorized modifications and protect critical operational datasets.
+              </p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="rounded-md bg-slate-800/90 px-2.5 py-1 font-mono text-[11px] text-sky-300">Python</span>
+                <span class="rounded-md bg-slate-800/90 px-2.5 py-1 font-mono text-[11px] text-emerald-300">SHA-256 Auditing</span>
+                <span class="rounded-md bg-slate-800/90 px-2.5 py-1 font-mono text-[11px] text-slate-300">Data Protection</span>
+                <span class="rounded-md bg-slate-800/90 px-2.5 py-1 font-mono text-[11px] text-slate-300">Automation</span>
+              </div>
+            </div>
+            <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-800/90 pt-5">
+              <a href="https://github.com/lcszero44-cell/python-data-integrity-lab" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/90 px-3.5 py-2 text-xs font-semibold text-slate-100 transition hover:border-emerald-400 hover:text-emerald-300">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                View Repository
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 4: NovaPay Embedded Finance -->
+          <article class="exec-card flex flex-col justify-between rounded-2xl p-6 sm:p-7">
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-mono text-xs font-semibold text-sky-400">04 // STRUCTURED APIs &amp; MCP</span>
+                <span class="rounded-full border border-emerald-500/35 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-300">
+                  Live Demo
+                </span>
+              </div>
+              <h3 class="mt-3 text-xl font-bold text-white">
+                NovaPay Embedded Finance &amp; Structured API Assistant
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                Full-stack integration leveraging Model Context Protocol (<span class="font-mono text-xs text-sky-300">MCP</span>) and strictly mapped financial <span class="font-mono text-xs text-emerald-300">JSON</span> payloads, deployed live on GitHub Pages for interactive exploration.
+              </p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="rounded-md bg-slate-800/90 px-2.5 py-1 font-mono text-[11px] text-sky-300">JSON / APIs</span>
+                <span class="rounded-md bg-slate-800/90 px-2.5 py-1 font-mono text-[11px] text-emerald-300">MCP</span>
+                <span class="rounded-md bg-slate-800/90 px-2.5 py-1 font-mono text-[11px] text-slate-300">Data Mapping</span>
+                <span class="rounded-md bg-slate-800/90 px-2.5 py-1 font-mono text-[11px] text-slate-300">Live Demo</span>
+              </div>
+            </div>
+            <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-800/90 pt-5">
+              <a href="https://lcszero44-cell.github.io/mcp-embedded-finance-agent/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+                Open Live Demo
+              </a>
+              <a href="https://github.com/lcszero44-cell/mcp-embedded-finance-agent" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/90 px-3.5 py-2 text-xs font-semibold text-slate-100 transition hover:border-sky-400 hover:text-sky-300">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                Source Code
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 5: Cloud & Infrastructure Incident Playbooks (Full Width Feature Card) -->
+          <article class="exec-card flex flex-col justify-between rounded-2xl p-6 sm:p-7 lg:col-span-2">
+            <div class="grid gap-6 lg:grid-cols-12 lg:items-center">
+              <div class="lg:col-span-8">
+                <div class="flex flex-wrap items-center gap-3">
+                  <span class="font-mono text-xs font-semibold text-emerald-400">05 // RUNBOOKS &amp; COMPLIANCE</span>
+                  <span class="rounded-full border border-sky-500/30 bg-sky-500/10 px-2.5 py-0.5 font-mono text-[11px] text-sky-300">
+                    AWS GuardDuty &amp; Linux Hardening
+                  </span>
+                </div>
+                <h3 class="mt-3 text-xl font-bold text-white">
+                  Cloud &amp; Infrastructure Incident Playbooks
+                </h3>
+                <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                  Standardized operational runbooks, evidence-bound audit procedures, and preventive system configuration guides designed to minimize response variance during cloud security events and infrastructure hardening reviews.
+                </p>
+                <div class="mt-5 flex flex-wrap gap-2">
+                  <span class="rounded-md bg-slate-800/90 px-2.5 py-1 font-mono text-[11px] text-emerald-300">SOP Documentation</span>
+                  <span class="rounded-md bg-slate-800/90 px-2.5 py-1 font-mono text-[11px] text-sky-300">System Config</span>
+                  <span class="rounded-md bg-slate-800/90 px-2.5 py-1 font-mono text-[11px] text-slate-300">Cloud Auditing</span>
+                  <span class="rounded-md bg-slate-800/90 px-2.5 py-1 font-mono text-[11px] text-slate-300">Incident Playbooks</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-3 border-t border-slate-800/90 pt-5 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+                <a href="https://github.com/lcszero44-cell/aws-guardduty-incident-playbook" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center justify-between gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-3 text-xs font-semibold text-slate-100 transition hover:border-emerald-400 hover:text-emerald-300">
+                  <span>AWS GuardDuty Playbook</span>
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+                <a href="https://github.com/lcszero44-cell/linux-auth-hardening-lab" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center justify-between gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-3 text-xs font-semibold text-slate-100 transition hover:border-sky-400 hover:text-sky-300">
+                  <span>Linux Auth Hardening Lab</span>
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Operational Mindset / Why Hire Me Section -->
+    <section id="mindset" class="border-b border-slate-800/80 py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
+            Operational Mindset &bull; Why Hire Me
+          </span>
+          <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            How I Protect Data Integrity Every Day
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
+            Reliable Data Operations is not about quick patches—it is about repeatable controls, deterministic scripts, and transparent handoffs.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          <!-- Pillar 1: Zero-Defect Validation -->
+          <div class="exec-card rounded-2xl p-6 sm:p-7">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-500/35 bg-emerald-500/10 text-emerald-400">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </div>
+            <h3 class="mt-5 text-lg font-semibold text-white">Zero-Defect Validation</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              Every SQL query, migration batch, and spreadsheet transformation is cross-checked against row counts, schema constraints, and automated verification checks before reaching production.
+            </p>
+          </div>
+
+          <!-- Pillar 2: Automation-First Execution -->
+          <div class="exec-card rounded-2xl p-6 sm:p-7">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-sky-500/35 bg-sky-500/10 text-sky-400">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3 class="mt-5 text-lg font-semibold text-white">Automation-First Execution</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              Manual, error-prone file audits and repetitive data normalization tasks are replaced with clean Python scripts and integrity watchers—improving speed, accuracy, and operational scalability.
+            </p>
+          </div>
+
+          <!-- Pillar 3: Audit-Ready Documentation -->
+          <div class="exec-card rounded-2xl p-6 sm:p-7">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-500/35 bg-emerald-500/10 text-emerald-400">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+                <path d="M8 7h6"></path>
+                <path d="M8 11h8"></path>
+              </svg>
+            </div>
+            <h3 class="mt-5 text-lg font-semibold text-white">Audit-Ready Documentation</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              Clear SOPs, field-mapping specifications, and timestamped validation logs ensure seamless collaboration with engineering, analysts, and compliance stakeholders across remote teams.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Executive Contact CTA Section -->
+    <section id="contact" class="relative overflow-hidden py-20 sm:py-24">
+      <div class="hero-glow pointer-events-none absolute inset-0 opacity-70"></div>
+
+      <div class="relative mx-auto max-w-5xl px-5 sm:px-6 lg:px-8">
+        <div class="rounded-3xl border border-slate-800 bg-[#0D1322]/95 p-8 shadow-2xl sm:p-12">
+          <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div class="lg:col-span-7">
+              <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
+                Let&rsquo;s Connect
+              </span>
+              <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                Ready to Support Your Data Operations &amp; SQL Workflows
+              </h2>
+              <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                Available for remote <strong class="text-white">Data Operations Analyst</strong>, <strong class="text-white">SQL Support / Data Migration</strong>, and <strong class="text-white">Python Automation</strong> opportunities. Reach out directly for interviews, technical assessments, or project walkthroughs.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-3 lg:col-span-5">
+              <a href="mailto:lcszero44@gmail.com?subject=Data%20Operations%20%2F%20SQL%20Analyst%20Role"
+                 class="inline-flex items-center justify-between rounded-xl bg-emerald-500 px-5 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400">
+                <span class="flex items-center gap-2.5">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                  lcszero44@gmail.com
+                </span>
+                <span class="font-mono text-xs">E-mail &rarr;</span>
+              </a>
+
+              <a href="https://wa.me/5534991029433?text=Hello%20Lucas%2C%20I%20visited%20your%20Data%20Operations%20portfolio%20and%20would%20like%20to%20talk."
+                 target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-between rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-5 py-3.5 text-sm font-semibold text-emerald-300 transition hover:border-emerald-400 hover:bg-emerald-500/20">
+                <span class="flex items-center gap-2.5">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                  </svg>
+                  +55 34 99102-9433
+                </span>
+                <span class="font-mono text-xs">WhatsApp &rarr;</span>
+              </a>
+
+              <div class="grid grid-cols-2 gap-3">
+                <a href="https://github.com/lcszero44-cell" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-3 text-xs font-semibold text-slate-200 transition hover:border-sky-400 hover:text-sky-300">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                  </svg>
+                  GitHub Profile
+                </a>
+
+                <button id="copy-email-btn" type="button"
+                        class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-3 text-xs font-semibold text-slate-200 transition hover:border-emerald-400 hover:text-emerald-300">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                  </svg>
+                  <span id="copy-email-label">Copy E-mail</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Executive Footer -->
+  <footer class="border-t border-slate-800/80 bg-[#070A12] py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
+      <p>
+        &copy; <span id="year">2026</span> <strong class="font-medium text-slate-300">Lucas Henrique Abreu da Rocha</strong>. Built for speed, clarity &amp; data accuracy.
+      </p>
+      <div class="flex items-center gap-5 font-mono">
+        <a href="#competencies" class="transition hover:text-slate-300">Competencies</a>
+        <a href="#projects" class="transition hover:text-slate-300">Projects</a>
+        <a href="https://github.com/lcszero44-cell/lcszero44-cell.github.io" target="_blank" rel="noopener noreferrer" class="transition hover:text-emerald-400">Source</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Dynamic copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // One-click email copy with clean visual feedback
+    const copyBtn = document.getElementById('copy-email-btn');
+    const copyLabel = document.getElementById('copy-email-label');
+    if (copyBtn && copyLabel) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('lcszero44@gmail.com');
+          copyLabel.textContent = 'Copied!';
+          copyBtn.classList.add('border-emerald-400', 'text-emerald-300');
+          setTimeout(() => {
+            copyLabel.textContent = 'Copy E-mail';
+            copyBtn.classList.remove('border-emerald-400', 'text-emerald-300');
+          }, 2000);
+        } catch {
+          window.location.href = 'mailto:lcszero44@gmail.com';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
