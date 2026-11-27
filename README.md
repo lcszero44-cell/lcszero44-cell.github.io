@@ -1,26 +1,30 @@
-# Lucas Henrique Abreu da Rocha — Data Operations & SQL Analyst Portfolio
+# Lucas Rocha — Desenvolvedor Full-Stack, IA & Dados
 
-Live Executive Portfolio: **https://lcszero44-cell.github.io**
+Portfólio online: **https://lcszero44-cell.github.io/**
 
-## Overview
+## Posicionamento
 
-A zero-build, ultra-fast executive portfolio hosted on GitHub Pages highlighting hands-on expertise in:
+**Desenvolvedor de Software Full-Stack • Inteligência Artificial & Agentes • Back-end Python • Análise de Dados & Automação** — disponível para oportunidades **100% remotas**.
 
-- **SQL & Relational Databases** — Parameterized queries, troubleshooting, data reconciliation, and schema validation.
-- **Data Migration & Cleaning (ETL)** — Parsing, mapping, auditing, and transforming raw CSV, JSON, and spreadsheet datasets into production-ready structures.
-- **Python Automation & Integrity** — Real-time SHA-256 hash watchers, batch validation scripts, and cryptographic data protection utilities.
-- **Technical Documentation & Runbooks** — Standardized SOPs, data mapping specifications, and incident response playbooks.
+- **39+ repositórios públicos** desenvolvidos na prática
+- **90+ certificações concluídas** (IA, Python, Cloud e Segurança)
+- Arquitetura leve, mobile-first, dark-mode minimalista com glassmorphism (sem etapa de build)
 
-## Featured Projects
+## Projetos em Destaque
 
-1. [Business Analytics & Data Cleaning Dashboard](https://github.com/lcszero44-cell/pulsebi-3-dashboard-universal)
-2. [GuardAI — SQL Validation & AppSec Triage Agent](https://github.com/lcszero44-cell/guardai-security-agent)
-3. [Python Data Integrity & File Watcher Lab](https://github.com/lcszero44-cell/python-data-integrity-lab)
-4. [NovaPay Embedded Finance & Structured API Assistant](https://github.com/lcszero44-cell/mcp-embedded-finance-agent) ([Live Demo](https://lcszero44-cell.github.io/mcp-embedded-finance-agent/))
-5. Cloud & Infrastructure Incident Playbooks — [AWS GuardDuty Playbook](https://github.com/lcszero44-cell/aws-guardduty-incident-playbook) & [Linux Auth Hardening Lab](https://github.com/lcszero44-cell/linux-auth-hardening-lab)
+1. [Intérprete Simultâneo por Voz (PT ⇄ Mandarim)](https://simultaneous-translator.vercel.app) *(Aplicação ao vivo — repositório privado)*
+2. [PulseBI Dashboard Universal](https://github.com/lcszero44-cell/pulsebi-3-dashboard-universal)
+3. [NexusZap Pro](https://github.com/lcszero44-cell/nexuszap-pro-local) & [AI Customer Support Agent Architect](https://github.com/lcszero44-cell/ai-customer-support-agent-architect)
+4. [Store API TDD Enterprise](https://github.com/lcszero44-cell/store-api-tdd-enterprise) & [Core Banking v3 OOP Python](https://github.com/lcszero44-cell/core-banking-v3-oop-python)
+5. [Detecção de Fraude com Machine Learning](https://github.com/lcszero44-cell/credit-card-fraud-detection-ml)
+6. [MCP Embedded Finance Agent](https://github.com/lcszero44-cell/mcp-embedded-finance-agent) ([Demo](https://lcszero44-cell.github.io/mcp-embedded-finance-agent/))
+7. [GuardAI](https://github.com/lcszero44-cell/guardai-security-agent), [Python Data Integrity Lab](https://github.com/lcszero44-cell/python-data-integrity-lab) & [AWS GuardDuty Incident Playbook](https://github.com/lcszero44-cell/aws-guardduty-incident-playbook)
+8. [AeroDisk Radar](https://github.com/lcszero44-cell/AeroDisk-Radar) & [ClipRush Studio Pro](https://github.com/lcszero44-cell/ClipRush-Studio-Pro)
+9. [Agendou Sistema](https://github.com/lcszero44-cell/agendou-sistema) & [Burger Prime Delivery](https://github.com/lcszero44-cell/burger-prime-delivery)
 
-## Contact
+## Contato
 
+- **LinkedIn:** [linkedin.com/in/lucas-rocha-2857921b4](https://www.linkedin.com/in/lucas-rocha-2857921b4/)
+- **GitHub:** [github.com/lcszero44-cell](https://github.com/lcszero44-cell)
 - **E-mail:** [lcszero44@gmail.com](mailto:lcszero44@gmail.com)
 - **WhatsApp:** [+55 34 99102-9433](https://wa.me/5534991029433)
-- **GitHub:** [github.com/lcszero44-cell](https://github.com/lcszero44-cell)
