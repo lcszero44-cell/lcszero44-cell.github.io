@@ -24,4 +24,4 @@ Portfólio online: **https://lcszero44-cell.github.io/**
 - **LinkedIn:** [linkedin.com/in/lucas-rocha-2857921b4](https://www.linkedin.com/in/lucas-rocha-2857921b4/)
 - **GitHub:** [github.com/lcszero44-cell](https://github.com/lcszero44-cell)
 - **E-mail:** [lcszero44@gmail.com](mailto:lcszero44@gmail.com)
-- **WhatsApp:** [+55 34 99102-9433](https://wa.me/5534991029433)
+- **WhatsApp:** [+55 91 98163-3202](https://wa.me/5591981633202)

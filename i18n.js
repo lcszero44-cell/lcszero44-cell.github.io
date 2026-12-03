@@ -113,7 +113,7 @@
     // Localize WhatsApp pre-filled greeting
     const waLink = document.getElementById('whatsapp-contact-link');
     if (waLink && dict.waMessage) {
-      waLink.href = 'https://wa.me/5534991029433?text=' + encodeURIComponent(dict.waMessage);
+      waLink.href = 'https://wa.me/5591981633202?text=' + encodeURIComponent(dict.waMessage);
     }
 
     // Update switcher button label & active checkmarks
