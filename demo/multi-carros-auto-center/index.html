@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Multi Carros Auto Center — Site & Orçamento Rápido</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080C14;
+      --surface: #111827;
+      --surface-2: #192235;
+      --border: rgba(255,255,255,0.09);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --accent: #0F172A;
+      --accent-2: #2563EB;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top right, color-mix(in srgb, var(--accent) 18%, transparent), transparent 46%), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 112px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 780px; margin: 0 auto; padding: 18px 16px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 16px; border-radius: 16px;
+      background: rgba(17, 24, 39, 0.82); backdrop-filter: blur(14px);
+      border: 1px solid var(--border); position: sticky; top: 10px; z-index: 40;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; font-weight: 800; color: #080C14; font-size: 18px;
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 16px; font-weight: 800; line-height: 1.15; }
+    .brand small { color: var(--muted); font-size: 12px; display: block; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+      border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: rgba(16, 185, 129, 0.14); color: #34D399; border: 1px solid rgba(16,185,129,0.28);
+      white-space: nowrap;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #10B981; box-shadow: 0 0 8px #10B981; }
+    .hero {
+      margin-top: 18px; padding: 26px 22px; border-radius: 22px;
+      background: linear-gradient(145deg, rgba(25,34,53,0.94), rgba(11,17,30,0.96));
+      border: 1px solid var(--border); position: relative; overflow: hidden;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+      color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+      margin-bottom: 14px;
+    }
+    .hero h2 { font-size: clamp(23px, 4.8vw, 33px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+    .hero p { margin-top: 10px; color: var(--muted); font-size: 14.5px; line-height: 1.55; max-width: 580px; }
+    .metrics {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px;
+    }
+    .metric {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 14px; padding: 12px;
+    }
+    .metric strong { display: block; font-size: 16px; color: var(--text); font-weight: 800; }
+    .metric span { font-size: 11.5px; color: var(--muted); }
+    .cats {
+      display: flex; gap: 8px; overflow-x: auto; padding: 16px 0 8px; scrollbar-width: none;
+    }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 12.5px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; transition: all 0.18s ease;
+    }
+    .cat-btn.active {
+      background: var(--accent); color: #080C14; border-color: var(--accent);
+    }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 10px; }
+    @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .card h3 { font-size: 15.5px; font-weight: 700; line-height: 1.25; }
+    .tag {
+      font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent);
+      white-space: nowrap;
+    }
+    .card p { font-size: 13px; color: var(--muted); line-height: 1.45; margin-top: 6px; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .price { font-size: 17px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+    .qty-box { display: inline-flex; align-items: center; gap: 8px; }
+    .btn-add {
+      padding: 8px 14px; border-radius: 11px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #080C14; font-weight: 800; font-size: 12.5px; transition: opacity 0.15s;
+    }
+    .btn-add:hover { opacity: 0.92; }
+    .btn-qty {
+      width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-weight: 800; cursor: pointer;
+    }
+    .booking-box {
+      margin-top: 18px; padding: 18px; border-radius: 18px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .booking-box h3 { font-size: 15px; font-weight: 800; margin-bottom: 12px; }
+    .slots { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .slot {
+      padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .slot.active { background: var(--accent); color: #080C14; border-color: var(--accent); }
+    .inputs { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 560px) { .inputs { grid-template-columns: 1fr 1fr; } }
+    .input {
+      width: 100%; padding: 11px 13px; border-radius: 12px;
+      border: 1px solid var(--border); background: #0B111E; color: var(--text);
+      font-size: 13.5px; outline: none;
+    }
+    .input:focus { border-color: var(--accent); }
+    .dock {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      padding: 12px 16px; background: rgba(8, 12, 20, 0.94); backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+    }
+    .dock-inner {
+      max-width: 780px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .dock-total small { display: block; font-size: 11px; color: var(--muted); }
+    .dock-total strong { font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .btn-cta {
+      padding: 13px 20px; border-radius: 14px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #080C14; font-weight: 800; font-size: 14px; box-shadow: 0 10px 26px color-mix(in srgb, var(--accent) 28%, transparent);
+    }
+    .footer-credit {
+      margin-top: 26px; text-align: center; font-size: 12px; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="avatar">M</div>
+        <div>
+          <h1>Multi Carros Auto Center</h1>
+          <small>Oficina Mecânica · Uberlândia - MG</small>
+        </div>
+      </div>
+      <span class="status-pill"><span class="status-dot"></span> Aberto agora</span>
+    </header>
+
+    <section class="hero">
+      <div class="badge">🚀 Atendimento & Orçamento Digital</div>
+      <h2>Multi Carros Auto Center</h2>
+      <p>Oficina mecânica completa em Uberlândia-MG. Manutenção preventiva e corretiva com qualidade e transparência.</p>
+      <div class="metrics">
+        <div class="metric"><strong>15 seg</strong><span>Para concluir</span></div>
+        <div class="metric"><strong>Pix Direto</strong><span>Sem taxas de app</span></div>
+        <div class="metric"><strong>100% Mobile</strong><span>Pronto no celular</span></div>
+      </div>
+    </section>
+
+    <div id="cats" class="cats"></div>
+    <div id="grid" class="grid"></div>
+
+    <section class="booking-box">
+      <h3>📝 Dados para orçamento imediato</h3>
+      
+      <div class="inputs">
+        <input id="clientName" class="input" placeholder="Seu nome" />
+        <input id="clientNote" class="input" placeholder="Descreva rapidamente o que precisa" />
+      </div>
+    </section>
+
+    <p class="footer-credit">Prévia interativa criada sob medida para <strong>Multi Carros Auto Center</strong> · @mac.automacao29 · ApexCorp OS</p>
+  </div>
+
+  <div class="dock">
+    <div class="dock-inner">
+      <div class="dock-total">
+        <small id="countLabel">0 item(ns) selecionado(s)</small>
+        <strong id="totalLabel">R$ 0,00</strong>
+      </div>
+      <button id="sendBtn" class="btn-cta">Pedir Orçamento Agora →</button>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [{"name":"Revisão Completa 10 Pontos","desc":"Checagem de freios, suspensão, óleo, filtros, iluminação e fluidos para manter seu carro em dia.","price":189.9,"category":"Revisão","tag":"Mais Vendido"},{"name":"Troca de Óleo e Filtro","desc":"Troca de óleo lubrificante e filtro de óleo com produtos de primeira linha para maior vida útil do motor.","price":149,"category":"Manutenção","tag":"Express"},{"name":"Alinhamento e Balanceamento","desc":"Ajuste direcional e equilíbrio das rodas para evitar desgaste irregular dos pneus e garantir segurança.","price":120,"category":"Direção"},{"name":"Diagnóstico Eletrônico","desc":"Leitura de códigos de erro e análise de sensores com scanner profissional para identificar falhas rapidamente.","price":150,"category":"Eletrônica"},{"name":"Revisão de Freios","desc":"Inspeção e substituição de pastilhas, discos e líquido de freio para frenagem eficiente e segura.","price":220,"category":"Freios"},{"name":"Ar Condicionado Automotivo","desc":"Higienização, recarga de gás e revisão do sistema de climatização para conforto em qualquer estação.","price":280,"category":"Conforto"}];
+    const WA_DIGITS = "553432554000";
+    const COMPANY = "Multi Carros Auto Center";
+    const MODE = "institucional";
+    const cart = {};
+    let activeCat = 'Todos';
+    let selectedSlot = 'Hoje · 15:00';
+
+    const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    function renderCats() {
+      const cats = ['Todos', ...Array.from(new Set(ITEMS.map((i) => i.category)))];
+      const el = document.getElementById('cats');
+      el.innerHTML = cats.map((c) => '<button class="cat-btn ' + (c === activeCat ? 'active' : '') + '" data-cat="' + c + '">' + c + '</button>').join('');
+      el.querySelectorAll('.cat-btn').forEach((b) => {
+        b.onclick = () => { activeCat = b.dataset.cat; renderCats(); renderGrid(); };
+      });
+    }
+
+    function renderGrid() {
+      const list = activeCat === 'Todos' ? ITEMS : ITEMS.filter((i) => i.category === activeCat);
+      const el = document.getElementById('grid');
+      el.innerHTML = list.map((item) => {
+        const idx = ITEMS.indexOf(item);
+        const qty = cart[idx] || 0;
+        return '<div class="card">' +
+          '<div><div class="card-top"><h3>' + item.name + '</h3>' + (item.tag ? '<span class="tag">' + item.tag + '</span>' : '') + '</div><p>' + item.desc + '</p></div>' +
+          '<div class="card-foot"><span class="price">' + brl(item.price) + '</span>' +
+          (qty > 0
+            ? '<div class="qty-box"><button class="btn-qty" onclick="chg(' + idx + ',-1)">−</button><strong>' + qty + '</strong><button class="btn-qty" onclick="chg(' + idx + ',1)">+</button></div>'
+            : '<button class="btn-add" onclick="chg(' + idx + ',1)">+ Selecionar</button>') +
+          '</div></div>';
+      }).join('');
+      updateDock();
+    }
+
+    window.chg = function(idx, delta) {
+      cart[idx] = Math.max(0, (cart[idx] || 0) + delta);
+      if (cart[idx] === 0) delete cart[idx];
+      renderGrid();
+    };
+
+    function updateDock() {
+      let count = 0; let total = 0;
+      Object.entries(cart).forEach(([idx, q]) => { count += q; total += ITEMS[Number(idx)].price * q; });
+      document.getElementById('countLabel').textContent = count + ' item(ns) selecionado(s)';
+      document.getElementById('totalLabel').textContent = brl(total);
+    }
+
+    document.querySelectorAll('.slot').forEach((s) => {
+      s.onclick = () => {
+        document.querySelectorAll('.slot').forEach((x) => x.classList.remove('active'));
+        s.classList.add('active');
+        selectedSlot = s.dataset.slot;
+      };
+    });
+
+    document.getElementById('sendBtn').onclick = () => {
+      const name = (document.getElementById('clientName').value || '').trim() || 'Cliente';
+      const note = (document.getElementById('clientNote').value || '').trim();
+      const lines = [];
+      let total = 0;
+      Object.entries(cart).forEach(([idx, q]) => {
+        const it = ITEMS[Number(idx)];
+        total += it.price * q;
+        lines.push('• ' + q + 'x ' + it.name + ' (' + brl(it.price * q) + ')');
+      });
+      const header = MODE === 'agendamento'
+        ? 'Olá ' + COMPANY + '! Quero confirmar um agendamento pelo link digital:'
+        : MODE === 'cardapio'
+          ? 'Olá ' + COMPANY + '! Gostaria de fazer este pedido pelo Cardápio Digital:'
+          : 'Olá ' + COMPANY + '! Gostaria de solicitar este orçamento pelo site digital:';
+      const msg = [
+        header,
+        '👤 Nome: ' + name,
+        MODE === 'agendamento' ? '📅 Horário escolhido: ' + selectedSlot : '',
+        lines.length ? '
+📋 Itens:
+' + lines.join('
+') + '
+💰 Total estimado: ' + brl(total) : '
+💬 Gostaria de falar sobre os serviços disponíveis.',
+        note ? '📝 Obs/Endereço: ' + note : ''
+      ].filter(Boolean).join('
+');
+      window.open('https://wa.me/' + WA_DIGITS + '?text=' + encodeURIComponent(msg), '_blank');
+    };
+
+    renderCats();
+    renderGrid();
+  </script>
+</body>
+</html>
