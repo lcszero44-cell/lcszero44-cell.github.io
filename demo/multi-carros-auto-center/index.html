@@ -3,42 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Multi Carros Auto Center — CENTRO AUTOMOTIVO PREMIUM · ORÇAMENTO EXPRESS</title>
+  <title>Multi Carros Auto Center — CENTRO AUTOMOTIVO COMPLETO · ORÇAMENTO INTELIGENTE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070B12;
+      --bg: #060911;
       --surface: #0F172A;
-      --surface-2: #162033;
+      --surface-2: #162136;
       --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.16);
+      --border-strong: rgba(255, 255, 255, 0.17);
       --text: #F8FAFC;
       --muted: #94A3B8;
       --accent: #2563EB;
       --accent-2: #0EA5E9;
-      --emerald: #10B981;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background:
-        radial-gradient(900px circle at 90% -10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 55%),
-        radial-gradient(700px circle at 10% 10%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 50%),
+        radial-gradient(960px circle at 92% -10%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 55%),
+        radial-gradient(720px circle at 8% 12%, color-mix(in srgb, var(--accent-2) 16%, transparent), transparent 50%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 120px;
+      padding-bottom: 132px;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 16px; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 16px; }
     .topbar {
       position: sticky; top: 12px; z-index: 40;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
       padding: 12px 16px; border-radius: 18px;
-      background: rgba(15, 23, 42, 0.84); backdrop-filter: blur(18px);
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      background: rgba(15, 23, 42, 0.86); backdrop-filter: blur(18px);
+      border: 1px solid var(--border-strong); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.36);
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .logo {
@@ -51,7 +49,7 @@
     .brand small { display: block; font-size: 12px; color: var(--muted); }
     .mode-switch {
       display: inline-flex; padding: 4px; border-radius: 12px;
-      background: rgba(7, 11, 18, 0.85); border: 1px solid var(--border);
+      background: rgba(6, 9, 17, 0.9); border: 1px solid var(--border);
     }
     .mode-btn {
       padding: 7px 13px; border-radius: 9px; border: none; background: transparent;
@@ -63,9 +61,8 @@
     }
     .hero {
       margin-top: 20px; padding: 28px 24px; border-radius: 24px;
-      background: linear-gradient(155deg, rgba(22, 32, 51, 0.94), rgba(11, 17, 30, 0.96));
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+      background: linear-gradient(155deg, rgba(22, 33, 54, 0.94), rgba(11, 17, 30, 0.96));
+      border: 1px solid var(--border-strong); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     }
     .hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
     .badge {
@@ -79,26 +76,35 @@
       font-size: 11.5px; font-weight: 700; background: rgba(16, 185, 129, 0.14); color: #34D399;
       border: 1px solid rgba(16, 185, 129, 0.28);
     }
-    .hero h2 { font-size: clamp(24px, 4.5vw, 36px); font-weight: 800; line-height: 1.12; letter-spacing: -0.03em; max-width: 720px; }
-    .hero p { margin-top: 12px; color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 660px; }
+    .hero h2 { font-size: clamp(24px, 4.4vw, 36px); font-weight: 800; line-height: 1.12; letter-spacing: -0.03em; max-width: 740px; }
+    .hero p { margin-top: 12px; color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 680px; }
     .info-strip {
       display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 18px; padding-top: 16px;
       border-top: 1px solid var(--border); font-size: 12.5px; color: #CBD5E1;
     }
     .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
-    .trust-card {
-      padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
-    }
+    .trust-card { padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); }
     .trust-card strong { display: block; font-size: 15px; font-weight: 800; color: #FFF; }
     .trust-card span { font-size: 11.5px; color: var(--muted); }
+    .panel-box {
+      margin-top: 20px; padding: 20px; border-radius: 22px;
+      background: var(--surface); border: 1px solid var(--border-strong);
+    }
+    .panel-box h3 { font-size: 16px; font-weight: 800; margin-bottom: 10px; }
+    .vehicle-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) { .vehicle-grid { grid-template-columns: repeat(3, 1fr); } }
+    .input, .select {
+      width: 100%; padding: 11px 13px; border-radius: 12px;
+      border: 1px solid var(--border-strong); background: #060911; color: #FFF; font-size: 13.5px; outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--accent); }
     .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 24px; }
-    .section-head h3 { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+    .section-head h3 { font-size: 17px; font-weight: 800; }
     .cats { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 6px; scrollbar-width: none; }
     .cats::-webkit-scrollbar { display: none; }
     .cat-btn {
       padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--muted); font-size: 12.5px; font-weight: 700;
-      cursor: pointer; white-space: nowrap; transition: all 0.16s ease;
+      background: var(--surface); color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .cat-btn.active { background: var(--accent); color: #FFF; border-color: var(--accent); }
     .grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 10px; }
@@ -125,33 +131,26 @@
     .price { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; color: #FFF; }
     .btn-add {
       padding: 9px 15px; border-radius: 12px; border: none; cursor: pointer;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #FFF;
-      font-weight: 800; font-size: 12.5px; transition: opacity 0.15s, transform 0.12s;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #FFF; font-weight: 800; font-size: 12.5px;
     }
-    .btn-add:active { transform: scale(0.97); }
     .qty-box { display: inline-flex; align-items: center; gap: 9px; }
     .btn-qty {
       width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--border-strong);
       background: var(--surface-2); color: #FFF; font-weight: 800; font-size: 15px; cursor: pointer;
     }
-    .form-panel {
-      margin-top: 22px; padding: 20px; border-radius: 22px;
-      background: var(--surface); border: 1px solid var(--border-strong);
+    .custom-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .custom-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .custom-chip {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.36); color: #FDE68A; font-size: 12px; font-weight: 700;
     }
-    .form-panel h3 { font-size: 16px; font-weight: 800; margin-bottom: 12px; }
+    .custom-chip button { background: none; border: none; color: #FCA5A5; cursor: pointer; font-weight: 800; }
     .slots { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .slot {
       padding: 8px 13px; border-radius: 10px; border: 1px solid var(--border);
       background: var(--surface-2); color: #E2E8F0; font-size: 12.5px; font-weight: 700; cursor: pointer;
     }
     .slot.active { background: var(--accent); color: #FFF; border-color: var(--accent); }
-    .inputs { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 640px) { .inputs { grid-template-columns: 1fr 1fr; } }
-    .input {
-      width: 100%; padding: 12px 14px; border-radius: 12px;
-      border: 1px solid var(--border-strong); background: #070B12; color: #FFF; font-size: 13.5px; outline: none;
-    }
-    .input:focus { border-color: var(--accent); }
     .admin-section { display: none; margin-top: 20px; }
     .admin-section.visible { display: block; }
     .client-section.hidden { display: none; }
@@ -170,40 +169,37 @@
     }
     .dock {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-      padding: 13px 16px; background: rgba(7, 11, 18, 0.94); backdrop-filter: blur(18px);
+      padding: 13px 16px; background: rgba(6, 9, 17, 0.95); backdrop-filter: blur(18px);
       border-top: 1px solid var(--border-strong);
     }
-    .dock-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .dock-inner { max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
     .dock-total small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; }
-    .dock-total strong { font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .dock-total strong { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
     .btn-cta {
       padding: 13px 22px; border-radius: 14px; border: none; cursor: pointer;
       background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #FFF;
       font-weight: 800; font-size: 14px; box-shadow: 0 10px 28px color-mix(in srgb, var(--accent) 34%, transparent);
     }
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 80; background: rgba(2, 6, 23, 0.8); backdrop-filter: blur(10px);
+      position: fixed; inset: 0; z-index: 80; background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(10px);
       display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      width: 100%; max-width: 520px; border-radius: 24px; padding: 24px;
+      width: 100%; max-width: 540px; border-radius: 24px; padding: 24px;
       background: #0F172A; border: 1px solid var(--border-strong); box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
     }
     .modal h3 { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
     .summary-pre {
       white-space: pre-wrap; font-family: inherit; font-size: 13px; line-height: 1.55;
-      background: #070B12; border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+      background: #060911; border: 1px solid var(--border); border-radius: 14px; padding: 14px;
       max-height: 220px; overflow-y: auto; color: #E2E8F0;
     }
     .pix-box {
       margin-top: 14px; padding: 12px; border-radius: 14px;
       background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.28);
     }
-    .pix-code {
-      font-family: monospace; font-size: 11px; word-break: break-all; color: #A7F3D0;
-      margin: 6px 0 8px; display: block;
-    }
+    .pix-code { font-family: monospace; font-size: 11px; word-break: break-all; color: #A7F3D0; margin: 6px 0 8px; display: block; }
     .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
     .btn-wa-primary {
       flex: 1; text-align: center; padding: 13px 18px; border-radius: 13px;
@@ -235,32 +231,68 @@
     <div id="clientView" class="client-section">
       <section class="hero">
         <div class="hero-top">
-          <span class="badge">CENTRO AUTOMOTIVO PREMIUM · ORÇAMENTO EXPRESS</span>
+          <span class="badge">CENTRO AUTOMOTIVO COMPLETO · ORÇAMENTO INTELIGENTE</span>
           <span class="rating-pill">4.9 ★ · 240+ motoristas atendidos em Uberlândia</span>
         </div>
-        <h2>Orçamento transparente e revisão agendada em 15 segundos.</h2>
-        <p>Escolha os serviços do seu veículo, veja o valor na hora e envie direto para o WhatsApp da oficina — com garantia de peças e aviso automático da próxima revisão.</p>
+        <h2>Orçamento inteligente, troca de peças e revisão em 15 segundos.</h2>
+        <p>Selecione marca, modelo e ano do seu carro, escolha os serviços ou digite qualquer peça/problema fora da tabela e receba o orçamento completo direto no WhatsApp da oficina.</p>
         <div class="trust-grid">
           <div class="trust-card"><strong>15 segundos</strong><span>Orçamento e envio rápido</span></div>
-          <div class="trust-card"><strong>Pix Direto</strong><span>Zero taxas extras de app</span></div>
-          <div class="trust-card"><strong>Garantia Real</strong><span>Atendimento em Uberl�ndia - MG</span></div>
+          <div class="trust-card"><strong>Pix ou Presencial</strong><span>Sem taxas extras de app</span></div>
+          <div class="trust-card"><strong>Atendimento Local</strong><span>Uberl�ndia - MG</span></div>
         </div>
         <div class="info-strip">
           <span>📍 Av. Getúlio Vargas, 1356 · Bairro Martins · Uberlândia-MG</span>
           <span>🕒 Seg–Sex 08h00–18h00 · Sáb 08h00–12h00</span>
-          <span>📱 WhatsApp Direto Integrado</span>
+          <span>📱 WhatsApp Real Integrado</span>
         </div>
       </section>
 
+      <section class="panel-box">
+              <h3>🚗 1. Informe seu Veículo (para orçamento técnico preciso)</h3>
+              <div class="vehicle-grid">
+                <select id="vehicleBrand" class="select">
+                  <option value="">Marca do veículo</option>
+                  <option value="Fiat">Fiat</option>
+                  <option value="Volkswagen">Volkswagen</option>
+                  <option value="Chevrolet">Chevrolet</option>
+                  <option value="Toyota">Toyota</option>
+                  <option value="Honda">Honda</option>
+                  <option value="Hyundai">Hyundai</option>
+                  <option value="Jeep">Jeep</option>
+                  <option value="Ford">Ford</option>
+                  <option value="Renault">Renault</option>
+                  <option value="Nissan">Nissan</option>
+                  <option value="Outra">Outra marca</option>
+                </select>
+                <input id="vehicleModel" class="input" placeholder="Modelo (ex: Gol, Civic, Onix, Corolla)" />
+                <input id="vehicleYear" class="input" placeholder="Ano (ex: 2018, 2022)" />
+                <input id="vehiclePlate" class="input" placeholder="Placa (opcional · ex: ABC-1D23)" />
+                <input id="vehicleKm" class="input" placeholder="Quilometragem (ex: 68.000 km)" />
+                <input id="serviceSearchInput" class="input" placeholder="🔍 Filtrar serviços abaixo..." />
+              </div>
+            </section>
+
       <div class="section-head">
-        <h3>🔧 Selecione os serviços do seu veículo</h3>
-        <span style="font-size:12px;color:var(--muted)">Clique para adicionar e calcular na hora</span>
+        <h3>🔧 2. Catálogo Completo da Oficina</h3>
+        <span style="font-size:12px;color:var(--muted)">Clique em quantos itens quiser — o total soma na hora</span>
       </div>
       <div id="cats" class="cats"></div>
       <div id="grid" class="grid"></div>
 
-      <section class="form-panel">
-        <h3>🚗 Dados do veículo e preferência de horário</h3>
+      <!-- BUSCA & ORÇAMENTO INTELIGENTE ("NÃO ACHOU O SERVIÇO / PEÇA?") -->
+      <section class="panel-box" style="border-color: rgba(245, 158, 11, 0.36);">
+        <h3>🧠 Não achou o serviço, peça ou pedido específico?</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.5;">Não achou o serviço ou peça? Digite abaixo que já entra como &quot;Orçamento Técnico Sob Consulta&quot; com os dados do seu carro!</p>
+        <div class="custom-row">
+          <input id="customPartInput" class="input" style="flex:1;min-width:220px;" placeholder="Ex: correia dentada Gol 2018, barulho na suspensão, embreagem..." />
+          <button type="button" id="addCustomPartBtn" class="btn-add" style="padding:11px 18px;">+ Adicionar ao Orçamento</button>
+        </div>
+        <div id="customChips" class="custom-chips"></div>
+      </section>
+
+      <section class="panel-box">
+        <h3>📅 3. Agendamento, Pagamento e seus dados</h3>
         <div class="slots" id="slots">
           <button type="button" class="slot active" data-slot="Hoje · 15:00">Hoje · 15:00</button>
                  <button type="button" class="slot" data-slot="Hoje · 16:30">Hoje · 16:30</button>
@@ -268,10 +300,13 @@
                  <button type="button" class="slot" data-slot="Amanhã · 10:30">Amanhã · 10:30</button>
                  <button type="button" class="slot" data-slot="Amanhã · 14:30">Amanhã · 14:30</button>
         </div>
-        <div class="inputs">
+        <div class="vehicle-grid">
           <input id="clientName" class="input" placeholder="Seu nome completo" />
-          <input id="vehicleModel" class="input" placeholder="Veículo, ano e placa (ex: Civic 2022 · ABC-1D23)" />
-          <input id="clientNote" class="input" style="grid-column: 1 / -1;" placeholder="Algum sintoma ou observação? (ex: barulho no freio, km atual)" />
+          <select id="paymentChoice" class="select">
+                  <option value="Pagar na oficina após serviço">💳 Pagar na oficina após serviço</option>
+                  <option value="Reservar horário / sinal via Pix">⚡ Reservar horário via Pix Copia e Cola</option>
+                </select>
+          <input id="clientNote" class="input" placeholder="Sintoma ou observação (opcional)" />
         </div>
       </section>
     </div>
@@ -281,13 +316,13 @@
         <span class="badge" style="margin-bottom:10px;">⚡ PAINEL DO GESTOR · AUTOMAÇÃO DE RETORNO</span>
         <h2 style="font-size:22px;font-weight:800;margin-bottom:6px;">Dispare avisos automáticos de Troca de Óleo &amp; Revisão no WhatsApp em 1 clique</h2>
         <p style="font-size:13.5px;color:#CBD5E1;line-height:1.5;">
-          Veja na prática como a equipe da <strong>Multi Carros Auto Center</strong> acompanha clientes recorrentes e dispara lembretes personalizados no WhatsApp com apenas 1 clique — trazendo faturamento recorrente toda semana.
+          Veja como a equipe da <strong>Multi Carros Auto Center</strong> acompanha clientes recorrentes e dispara lembretes personalizados no WhatsApp com 1 clique.
         </p>
       </div>
       <div id="adminRemindersList"></div>
     </div>
 
-    <p class="footer-note">Aplicação interativa sob medida criada para <strong>Multi Carros Auto Center</strong> · @mac.automacao29 · Tecnologia ApexCorp OS</p>
+    <p class="footer-note">Aplicação interativa sob medida para <strong>Multi Carros Auto Center</strong> · @mac.automacao29 · Tecnologia ApexCorp OS</p>
   </div>
 
   <div class="dock">
@@ -303,18 +338,18 @@
   <div id="checkoutModal" class="modal-backdrop">
     <div class="modal">
       <h3>✅ Resumo Pronto para WhatsApp</h3>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Confira o orçamento montado abaixo e clique para abrir diretamente no WhatsApp da <strong>Multi Carros Auto Center</strong>:</p>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Confira o orçamento completo abaixo e clique para enviar direto no WhatsApp da <strong>Multi Carros Auto Center</strong>:</p>
       <pre id="modalSummaryText" class="summary-pre"></pre>
       <div class="pix-box">
         <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:#34D399;">
-          <span>⚡ Pix Copia e Cola (EMVCo/BACEN)</span>
+          <span>⚡ Pix Copia e Cola (Reserva/Sinal EMVCo)</span>
           <span>Chave: 03039213237</span>
         </div>
         <code id="pixCopyCode" class="pix-code">00020126610014br.gov.bcb.pix0111030392132370224MULTI CARROS AUTO CENTER5204000053039865406189.005802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOMULTICAR63048896</code>
         <button type="button" id="copyPixBtn" class="btn-secondary" style="padding:7px 12px;font-size:12px;">Copiar Código Pix</button>
       </div>
       <div class="modal-actions">
-        <a id="waDirectLink" href="https://wa.me/553432554000" target="_blank" rel="noopener noreferrer" class="btn-wa-primary">Abrir no WhatsApp Agora →</a>
+        <a id="waDirectLink" href="https://wa.me/553432554000" target="_blank" rel="noopener noreferrer" class="btn-wa-primary">Abrir no WhatsApp da Empresa →</a>
         <button type="button" id="closeModalBtn" class="btn-secondary">Voltar</button>
       </div>
     </div>
@@ -323,13 +358,15 @@
   <script>
     (function() {
       var NL = String.fromCharCode(10);
-      var ITEMS = [{"name":"Troca de Óleo Sintético + Filtro","desc":"Óleo 100% sintético homologado + filtro de óleo novo + conferência gratuita de fluidos.","price":189,"duration":"40 min","category":"Manutenção","tag":"MAIS PEDIDO"},{"name":"Revisão Preventiva 30 Itens","desc":"Check-up completo de freios, suspensão, correias, bateria, arrefecimento e iluminação.","price":290,"duration":"1h30","category":"Revisão","tag":"RECOMENDADO"},{"name":"Alinhamento + Balanceamento 3D","desc":"Alinhamento computadorizado 3D nas 4 rodas + balanceamento de precisão sem vibração.","price":110,"duration":"50 min","category":"Direção & Pneus"},{"name":"Troca de Pastilhas de Freio","desc":"Substituição do jogo dianteiro com limpeza de pinças e inspeção completa dos discos.","price":220,"duration":"1h","category":"Freios","tag":"SEGURANÇA"},{"name":"Diagnóstico Computadorizado Scanner","desc":"Leitura eletrônica completa de injeção, ABS, airbag e sensores com relatório técnico.","price":90,"duration":"30 min","category":"Eletrônica","tag":"EXPRESS"},{"name":"Higienização Ar-Condicionado","desc":"Limpeza antibacteriana dos dutos + troca do filtro de cabine para ar puro e gelado.","price":85,"duration":"40 min","category":"Conforto"},{"name":"Revisão de Suspensão & Amortecedores","desc":"Inspeção de buchas, pivôs, bieletas e amortecedores com laudo detalhado de estabilidade.","price":140,"duration":"1h","category":"Direção & Pneus"},{"name":"Troca de Correia Dentada + Tensor","desc":"Kit completo original com sincronismo técnico a laser e garantia estendida de oficina.","price":390,"duration":"2h","category":"Motor"}];
-      var REMINDERS = [{"client":"Rafael Oliveira · Honda Civic 2022","detail":"Última troca de óleo há 6 meses (9.800 km)","phone":"5534991029433","due":"Vence esta semana","message":"Olá Rafael! Aqui é da Multi Carros Auto Center. Passando pra lembrar que completou 6 meses da sua última Troca de Óleo Sintético no Civic — quer já reservar um horário rápido essa semana sem fila?"},{"client":"Camila Mendes · VW T-Cross 2023","detail":"Revisão Preventiva 30 Itens + Alinhamento 3D","phone":"5534991029433","due":"Retorno programado","message":"Oi Camila! Aqui é a equipe da Multi Carros Auto Center. Já está na hora do check-up preventivo e alinhamento 3D do seu T-Cross — consigo encaixar hoje às 15h ou amanhã de manhã, o que fica melhor?"},{"client":"Eduardo Santos · Toyota Corolla 2021","detail":"Verificação de Pastilhas de Freio + Higienização Ar","phone":"5534991029433","due":"Lembrete automático","message":"Fala Eduardo! Tudo certo? Aqui é da Multi Carros Auto Center. Seu Corolla entrou na janela de revisão de freios e higienização do ar-condicionado — quer garantir o desconto de cliente recorrente?"}];
+      var ITEMS = [{"name":"Troca de Óleo Sintético & Filtros","desc":"Óleo 100% sintético homologado + filtro de óleo e ar + conferência gratuita de fluidos.","price":189,"duration":"40 min","category":"Manutenção","tag":"MAIS PEDIDO"},{"name":"Troca de Peças & Componentes","desc":"Substituição técnica de peças mecânicas originais ou linha premium com garantia de oficina.","price":260,"duration":"1h30","category":"Peças & Motor","tag":"COMPLETO"},{"name":"Revisão Preventiva Completa (30 Itens)","desc":"Check-up de freios, suspensão, correias, bateria, arrefecimento, luzes e fluidos.","price":290,"duration":"1h30","category":"Revisão","tag":"RECOMENDADO"},{"name":"Suspensão & Amortecedores","desc":"Inspeção e troca de amortecedores, buchas, pivôs e bieletas com laudo de estabilidade.","price":190,"duration":"1h20","category":"Suspensão"},{"name":"Freios, Pastilhas & Discos","desc":"Troca de pastilhas, limpeza das pinças, sangria de fluido e avaliação técnica dos discos.","price":220,"duration":"1h","category":"Freios","tag":"SEGURANÇA"},{"name":"Alinhamento & Balanceamento 3D","desc":"Alinhamento computadorizado 3D nas 4 rodas + balanceamento de precisão sem trepidação.","price":110,"duration":"50 min","category":"Direção & Pneus"},{"name":"Injeção Eletrônica & Scanner","desc":"Diagnóstico computadorizado completo de injeção, ABS, airbag e sensores com relatório.","price":95,"duration":"35 min","category":"Eletrônica","tag":"EXPRESS"},{"name":"Ar-Condicionado Automotivo","desc":"Higienização antibacteriana, troca do filtro de cabine e verificação/carga de gás.","price":130,"duration":"50 min","category":"Conforto"},{"name":"Elétrica Geral, Bateria & Alternador","desc":"Teste de carga, partida, alternador, chicote elétrico e iluminação completa.","price":120,"duration":"45 min","category":"Elétrica"}];
+      var REMINDERS = [{"client":"Rafael Oliveira · Honda Civic 2022","detail":"Última troca de óleo há 6 meses (9.800 km)","due":"Vence esta semana","message":"Olá Rafael! Aqui é da Multi Carros Auto Center. Passando pra lembrar que completou 6 meses da sua última Troca de Óleo Sintético no Civic — quer já reservar um horário rápido essa semana sem fila?"},{"client":"Camila Mendes · VW T-Cross 2023","detail":"Revisão Preventiva 30 Itens + Alinhamento 3D","due":"Retorno programado","message":"Oi Camila! Aqui é a equipe da Multi Carros Auto Center. Já está na hora do check-up preventivo e alinhamento 3D do seu T-Cross — consigo encaixar hoje às 15h ou amanhã de manhã, o que fica melhor?"},{"client":"Eduardo Santos · Toyota Corolla 2021","detail":"Troca de Pastilhas de Freio + Higienização Ar","due":"Lembrete automático","message":"Fala Eduardo! Tudo certo? Aqui é da Multi Carros Auto Center. Seu Corolla entrou na janela de revisão de freios e ar-condicionado — quer garantir o horário com condição de cliente recorrente?"}];
       var WA_DIGITS = "553432554000";
       var COMPANY = "Multi Carros Auto Center";
       var MODE = "oficina";
       var cart = {};
+      var customRequests = [];
       var activeCat = 'Todos';
+      var searchTerm = '';
       var selectedSlot = "Hoje · 15:00";
 
       function brl(v) {
@@ -345,18 +382,19 @@
             cats.push(ITEMS[i].category);
           }
         }
-        var el = document.getElementById('cats');
-        el.innerHTML = cats.map(function(c) {
+        document.getElementById('cats').innerHTML = cats.map(function(c) {
           return '<button type="button" class="cat-btn ' + (c === activeCat ? 'active' : '') + '" data-cat="' + c.replace(/"/g, '&quot;') + '">' + c + '</button>';
         }).join('');
       }
 
       function renderGrid() {
         var el = document.getElementById('grid');
+        var q = (searchTerm || '').toLowerCase().trim();
         var html = [];
         for (var i = 0; i < ITEMS.length; i++) {
           var item = ITEMS[i];
           if (activeCat !== 'Todos' && item.category !== activeCat) continue;
+          if (q && (item.name + ' ' + item.desc + ' ' + item.category).toLowerCase().indexOf(q) === -1) continue;
           var qty = cart[i] || 0;
           var actionHtml = qty > 0
             ? '<div class="qty-box">' +
@@ -370,7 +408,7 @@
               '<div>' +
                 '<div class="card-top"><h4>' + item.name + '</h4>' + (item.tag ? '<span class="tag">' + item.tag + '</span>' : '') + '</div>' +
                 '<p>' + item.desc + '</p>' +
-                '<div class="meta-line">⏱ Tempo estimado: ' + item.duration + ' · ' + item.category + '</div>' +
+                '<div class="meta-line">⏱ ' + item.duration + ' · ' + item.category + '</div>' +
               '</div>' +
               '<div class="card-foot">' +
                 '<span class="price">' + brl(item.price) + '</span>' +
@@ -379,7 +417,18 @@
             '</div>'
           );
         }
+        if (html.length === 0) {
+          html.push('<div class="card" style="grid-column:1/-1;"><p>Nenhum item fixo com "' + q.replace(/</g, '') + '". Use o campo <strong>Não achou o serviço/peça?</strong> logo abaixo para adicionar como Orçamento Técnico Sob Consulta!</p></div>');
+        }
         el.innerHTML = html.join('');
+        updateDock();
+      }
+
+      function renderCustomChips() {
+        var el = document.getElementById('customChips');
+        el.innerHTML = customRequests.map(function(c, idx) {
+          return '<span class="custom-chip">🛠️ ' + c.replace(/</g, '') + ' (Sob Consulta) <button type="button" data-rm-custom="' + idx + '">×</button></span>';
+        }).join('');
         updateDock();
       }
 
@@ -403,35 +452,55 @@
           total += it.price * q;
           lines.push('• ' + q + 'x ' + it.name + ' (' + brl(it.price * q) + ')');
         });
-        return { count: count, total: total, lines: lines };
+        for (var j = 0; j < customRequests.length; j++) {
+          count += 1;
+          lines.push('• [ORÇAMENTO TÉCNICO SOB CONSULTA] ' + customRequests[j]);
+        }
+        return { count: count, total: total, lines: lines, hasCustom: customRequests.length > 0 };
       }
 
       function updateDock() {
         var s = computeCartSummary();
-        document.getElementById('countLabel').textContent = s.count + ' item(ns) selecionado(s)';
-        document.getElementById('totalLabel').textContent = brl(s.total);
+        document.getElementById('countLabel').textContent = s.count + ' item(ns) selecionado(s)' + (s.hasCustom ? ' · inclui Sob Consulta' : '');
+        document.getElementById('totalLabel').textContent = brl(s.total) + (s.hasCustom ? ' + Sob Consulta' : '');
+      }
+
+      function val(id) {
+        var el = document.getElementById(id);
+        return el ? String(el.value || '').trim() : '';
       }
 
       function buildWhatsappPayload() {
         var s = computeCartSummary();
-        var name = (document.getElementById('clientName').value || '').trim() || 'Cliente';
-        var detail = (document.getElementById('vehicleModel').value || '').trim();
-        var note = (document.getElementById('clientNote').value || '').trim();
+        var name = val('clientName') || 'Cliente';
+        var brand = val('vehicleBrand');
+        var model = val('vehicleModel');
+        var year = val('vehicleYear');
+        var plate = val('vehiclePlate');
+        var km = val('vehicleKm');
+        var pay = val('paymentChoice');
+        var note = val('clientNote');
 
+        var vehicleLine = [brand, model, year ? '(' + year + ')' : '', plate ? 'Placa ' + plate : '', km ? 'KM ' + km : ''].filter(Boolean).join(' ');
         var header = MODE === 'oficina'
-          ? 'Olá equipe da ' + COMPANY + '! Montei este orçamento pelo site interativo:'
+          ? 'Olá equipe da ' + COMPANY + '! Montei este orçamento pelo sistema interativo:'
           : MODE === 'cardapio'
             ? 'Olá ' + COMPANY + '! Gostaria de fazer este pedido pelo Cardápio Digital:'
-            : 'Olá ' + COMPANY + '! Quero confirmar este agendamento/orçamento pelo link digital:';
+            : 'Olá ' + COMPANY + '! Quero confirmar este agendamento/orçamento:';
+
+        var rangeText = s.total > 0
+          ? brl(s.total) + ' (faixa estimada ' + brl(s.total * 0.95) + ' a ' + brl(s.total * 1.1) + ')' + (s.hasCustom ? ' + itens Sob Consulta' : '')
+          : 'Orçamento Técnico Sob Consulta';
 
         var parts = [
           header,
           '👤 Cliente: ' + name,
-          detail ? (MODE === 'oficina' ? '🚗 Veículo/Placa: ' : MODE === 'cardapio' ? '📍 Endereço: ' : '✨ Preferência: ') + detail : '',
+          vehicleLine ? (MODE === 'oficina' ? '🚗 Veículo: ' : MODE === 'cardapio' ? '📍 Endereço: ' : '✨ Preferência: ') + vehicleLine : '',
           '🕒 Opção/Horário: ' + selectedSlot,
+          pay ? '💳 Pagamento: ' + pay : '',
           s.lines.length > 0
-            ? NL + '📋 Itens escolhidos:' + NL + s.lines.join(NL) + NL + '💰 Total estimado: ' + brl(s.total)
-            : NL + '💬 Gostaria de consultar disponibilidade e orçamento personalizado.',
+            ? NL + '📋 Itens & Peças:' + NL + s.lines.join(NL) + NL + '💰 Estimativa: ' + rangeText
+            : NL + '💬 Gostaria de consultar disponibilidade e orçamento técnico.',
           note ? '📝 Observação: ' + note : ''
         ].filter(Boolean);
 
@@ -441,8 +510,7 @@
       }
 
       function renderAdminReminders() {
-        var el = document.getElementById('adminRemindersList');
-        el.innerHTML = REMINDERS.map(function(r) {
+        document.getElementById('adminRemindersList').innerHTML = REMINDERS.map(function(r) {
           var waUrl = 'https://wa.me/' + WA_DIGITS + '?text=' + encodeURIComponent(r.message);
           return '<div class="admin-card">' +
             '<div>' +
@@ -462,6 +530,14 @@
         renderGrid();
       });
 
+      var searchEl = document.getElementById('serviceSearchInput');
+      if (searchEl) {
+        searchEl.addEventListener('input', function() {
+          searchTerm = this.value || '';
+          renderGrid();
+        });
+      }
+
       document.getElementById('grid').addEventListener('click', function(ev) {
         var add = ev.target.closest('[data-qa="add-item-btn"]');
         if (add) { changeQty(Number(add.getAttribute('data-idx')), 1); return; }
@@ -469,6 +545,22 @@
         if (inc) { changeQty(Number(inc.getAttribute('data-idx')), 1); return; }
         var dec = ev.target.closest('[data-qa="dec-item-btn"]');
         if (dec) { changeQty(Number(dec.getAttribute('data-idx')), -1); return; }
+      });
+
+      document.getElementById('addCustomPartBtn').addEventListener('click', function() {
+        var inp = document.getElementById('customPartInput');
+        var txt = (inp.value || '').trim();
+        if (!txt) return;
+        customRequests.push(txt);
+        inp.value = '';
+        renderCustomChips();
+      });
+
+      document.getElementById('customChips').addEventListener('click', function(ev) {
+        var rm = ev.target.closest('[data-rm-custom]');
+        if (!rm) return;
+        customRequests.splice(Number(rm.getAttribute('data-rm-custom')), 1);
+        renderCustomChips();
       });
 
       document.getElementById('slots').addEventListener('click', function(ev) {
