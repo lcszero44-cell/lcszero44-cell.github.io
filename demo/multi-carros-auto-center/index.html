@@ -2,193 +2,292 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Multi Carros Auto Center — Site & Orçamento Rápido</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi Carros Auto Center — CENTRO AUTOMOTIVO PREMIUM · ORÇAMENTO EXPRESS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #080C14;
-      --surface: #111827;
-      --surface-2: #192235;
-      --border: rgba(255,255,255,0.09);
+      --bg: #070B12;
+      --surface: #0F172A;
+      --surface-2: #162033;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
       --text: #F8FAFC;
       --muted: #94A3B8;
-      --accent: #0F172A;
-      --accent-2: #2563EB;
+      --accent: #2563EB;
+      --accent-2: #0EA5E9;
+      --emerald: #10B981;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: radial-gradient(circle at top right, color-mix(in srgb, var(--accent) 18%, transparent), transparent 46%), var(--bg);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background:
+        radial-gradient(900px circle at 90% -10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 55%),
+        radial-gradient(700px circle at 10% 10%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 50%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 112px;
+      padding-bottom: 120px;
       -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 780px; margin: 0 auto; padding: 18px 16px; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 16px; }
     .topbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 12px 16px; border-radius: 16px;
-      background: rgba(17, 24, 39, 0.82); backdrop-filter: blur(14px);
-      border: 1px solid var(--border); position: sticky; top: 10px; z-index: 40;
+      position: sticky; top: 12px; z-index: 40;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 16px; border-radius: 18px;
+      background: rgba(15, 23, 42, 0.84); backdrop-filter: blur(18px);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .avatar {
-      width: 40px; height: 40px; border-radius: 12px;
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid; place-items: center; font-weight: 800; color: #080C14; font-size: 18px;
-      flex-shrink: 0;
+      display: grid; place-items: center; font-weight: 800; font-size: 18px; color: #FFF;
+      box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 36%, transparent);
     }
-    .brand h1 { font-size: 16px; font-weight: 800; line-height: 1.15; }
-    .brand small { color: var(--muted); font-size: 12px; display: block; }
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
-      border-radius: 999px; font-size: 11px; font-weight: 700;
-      background: rgba(16, 185, 129, 0.14); color: #34D399; border: 1px solid rgba(16,185,129,0.28);
-      white-space: nowrap;
+    .brand h1 { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand small { display: block; font-size: 12px; color: var(--muted); }
+    .mode-switch {
+      display: inline-flex; padding: 4px; border-radius: 12px;
+      background: rgba(7, 11, 18, 0.85); border: 1px solid var(--border);
     }
-    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #10B981; box-shadow: 0 0 8px #10B981; }
+    .mode-btn {
+      padding: 7px 13px; border-radius: 9px; border: none; background: transparent;
+      color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s;
+    }
+    .mode-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #FFF;
+      box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 32%, transparent);
+    }
     .hero {
-      margin-top: 18px; padding: 26px 22px; border-radius: 22px;
-      background: linear-gradient(145deg, rgba(25,34,53,0.94), rgba(11,17,30,0.96));
-      border: 1px solid var(--border); position: relative; overflow: hidden;
+      margin-top: 20px; padding: 28px 24px; border-radius: 24px;
+      background: linear-gradient(155deg, rgba(22, 32, 51, 0.94), rgba(11, 17, 30, 0.96));
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
     }
+    .hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
     .badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 800;
-      letter-spacing: 0.04em; text-transform: uppercase;
-      background: color-mix(in srgb, var(--accent) 16%, transparent);
-      color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
-      margin-bottom: 14px;
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
+      background: color-mix(in srgb, var(--accent) 16%, transparent); color: #E0F2FE;
+      border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
     }
-    .hero h2 { font-size: clamp(23px, 4.8vw, 33px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
-    .hero p { margin-top: 10px; color: var(--muted); font-size: 14.5px; line-height: 1.55; max-width: 580px; }
-    .metrics {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px;
+    .rating-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; background: rgba(16, 185, 129, 0.14); color: #34D399;
+      border: 1px solid rgba(16, 185, 129, 0.28);
     }
-    .metric {
-      background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 14px; padding: 12px;
+    .hero h2 { font-size: clamp(24px, 4.5vw, 36px); font-weight: 800; line-height: 1.12; letter-spacing: -0.03em; max-width: 720px; }
+    .hero p { margin-top: 12px; color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 660px; }
+    .info-strip {
+      display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 18px; padding-top: 16px;
+      border-top: 1px solid var(--border); font-size: 12.5px; color: #CBD5E1;
     }
-    .metric strong { display: block; font-size: 16px; color: var(--text); font-weight: 800; }
-    .metric span { font-size: 11.5px; color: var(--muted); }
-    .cats {
-      display: flex; gap: 8px; overflow-x: auto; padding: 16px 0 8px; scrollbar-width: none;
+    .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+    .trust-card {
+      padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
     }
+    .trust-card strong { display: block; font-size: 15px; font-weight: 800; color: #FFF; }
+    .trust-card span { font-size: 11.5px; color: var(--muted); }
+    .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 24px; }
+    .section-head h3 { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 6px; scrollbar-width: none; }
     .cats::-webkit-scrollbar { display: none; }
     .cat-btn {
       padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
       background: var(--surface); color: var(--muted); font-size: 12.5px; font-weight: 700;
-      cursor: pointer; white-space: nowrap; transition: all 0.18s ease;
+      cursor: pointer; white-space: nowrap; transition: all 0.16s ease;
     }
-    .cat-btn.active {
-      background: var(--accent); color: #080C14; border-color: var(--accent);
-    }
-    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 10px; }
-    @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+    .cat-btn.active { background: var(--accent); color: #FFF; border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 10px; }
+    @media (min-width: 680px) { .grid { grid-template-columns: 1fr 1fr; } }
     .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+    .card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 14px 34px rgba(0, 0, 0, 0.35);
+    }
+    .card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .card h3 { font-size: 15.5px; font-weight: 700; line-height: 1.25; }
+    .card h4 { font-size: 15.5px; font-weight: 800; line-height: 1.25; }
     .tag {
-      font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
-      background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent);
-      white-space: nowrap;
+      font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+      background: color-mix(in srgb, var(--accent) 18%, transparent); color: #BAE6FD;
     }
-    .card p { font-size: 13px; color: var(--muted); line-height: 1.45; margin-top: 6px; }
-    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .price { font-size: 17px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
-    .qty-box { display: inline-flex; align-items: center; gap: 8px; }
+    .card p { font-size: 13px; color: var(--muted); line-height: 1.5; margin-top: 6px; }
+    .meta-line { margin-top: 8px; font-size: 11.5px; color: #94A3B8; font-weight: 600; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .price { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; color: #FFF; }
     .btn-add {
-      padding: 8px 14px; border-radius: 11px; border: none; cursor: pointer;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #080C14; font-weight: 800; font-size: 12.5px; transition: opacity 0.15s;
+      padding: 9px 15px; border-radius: 12px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #FFF;
+      font-weight: 800; font-size: 12.5px; transition: opacity 0.15s, transform 0.12s;
     }
-    .btn-add:hover { opacity: 0.92; }
+    .btn-add:active { transform: scale(0.97); }
+    .qty-box { display: inline-flex; align-items: center; gap: 9px; }
     .btn-qty {
-      width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--text); font-weight: 800; cursor: pointer;
+      width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--border-strong);
+      background: var(--surface-2); color: #FFF; font-weight: 800; font-size: 15px; cursor: pointer;
     }
-    .booking-box {
-      margin-top: 18px; padding: 18px; border-radius: 18px;
-      background: var(--surface); border: 1px solid var(--border);
+    .form-panel {
+      margin-top: 22px; padding: 20px; border-radius: 22px;
+      background: var(--surface); border: 1px solid var(--border-strong);
     }
-    .booking-box h3 { font-size: 15px; font-weight: 800; margin-bottom: 12px; }
+    .form-panel h3 { font-size: 16px; font-weight: 800; margin-bottom: 12px; }
     .slots { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .slot {
-      padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--text); font-size: 12.5px; font-weight: 700; cursor: pointer;
+      padding: 8px 13px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: #E2E8F0; font-size: 12.5px; font-weight: 700; cursor: pointer;
     }
-    .slot.active { background: var(--accent); color: #080C14; border-color: var(--accent); }
+    .slot.active { background: var(--accent); color: #FFF; border-color: var(--accent); }
     .inputs { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 560px) { .inputs { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 640px) { .inputs { grid-template-columns: 1fr 1fr; } }
     .input {
-      width: 100%; padding: 11px 13px; border-radius: 12px;
-      border: 1px solid var(--border); background: #0B111E; color: var(--text);
-      font-size: 13.5px; outline: none;
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border-strong); background: #070B12; color: #FFF; font-size: 13.5px; outline: none;
     }
     .input:focus { border-color: var(--accent); }
+    .admin-section { display: none; margin-top: 20px; }
+    .admin-section.visible { display: block; }
+    .client-section.hidden { display: none; }
+    .admin-banner {
+      padding: 22px; border-radius: 22px;
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.14), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(16, 185, 129, 0.34); margin-bottom: 16px;
+    }
+    .admin-card {
+      padding: 16px 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 12px;
+    }
+    .btn-wa-mini {
+      display: inline-flex; align-items: center; gap: 7px; padding: 10px 15px; border-radius: 12px;
+      background: #10B981; color: #052E16; font-weight: 800; font-size: 12.5px; text-decoration: none;
+    }
     .dock {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-      padding: 12px 16px; background: rgba(8, 12, 20, 0.94); backdrop-filter: blur(16px);
-      border-top: 1px solid var(--border);
+      padding: 13px 16px; background: rgba(7, 11, 18, 0.94); backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border-strong);
     }
-    .dock-inner {
-      max-width: 780px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .dock-total small { display: block; font-size: 11px; color: var(--muted); }
-    .dock-total strong { font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .dock-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .dock-total small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .dock-total strong { font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; }
     .btn-cta {
-      padding: 13px 20px; border-radius: 14px; border: none; cursor: pointer;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #080C14; font-weight: 800; font-size: 14px; box-shadow: 0 10px 26px color-mix(in srgb, var(--accent) 28%, transparent);
+      padding: 13px 22px; border-radius: 14px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #FFF;
+      font-weight: 800; font-size: 14px; box-shadow: 0 10px 28px color-mix(in srgb, var(--accent) 34%, transparent);
     }
-    .footer-credit {
-      margin-top: 26px; text-align: center; font-size: 12px; color: var(--muted);
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80; background: rgba(2, 6, 23, 0.8); backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
     }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 520px; border-radius: 24px; padding: 24px;
+      background: #0F172A; border: 1px solid var(--border-strong); box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+    }
+    .modal h3 { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+    .summary-pre {
+      white-space: pre-wrap; font-family: inherit; font-size: 13px; line-height: 1.55;
+      background: #070B12; border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+      max-height: 220px; overflow-y: auto; color: #E2E8F0;
+    }
+    .pix-box {
+      margin-top: 14px; padding: 12px; border-radius: 14px;
+      background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+    .pix-code {
+      font-family: monospace; font-size: 11px; word-break: break-all; color: #A7F3D0;
+      margin: 6px 0 8px; display: block;
+    }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn-wa-primary {
+      flex: 1; text-align: center; padding: 13px 18px; border-radius: 13px;
+      background: #10B981; color: #052E16; font-weight: 800; font-size: 14px; text-decoration: none;
+    }
+    .btn-secondary {
+      padding: 12px 16px; border-radius: 13px; border: 1px solid var(--border-strong);
+      background: var(--surface-2); color: #FFF; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .footer-note { margin-top: 28px; text-align: center; font-size: 12px; color: var(--muted); }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="wrap">
     <header class="topbar">
       <div class="brand">
-        <div class="avatar">M</div>
+        <div class="logo">M</div>
         <div>
           <h1>Multi Carros Auto Center</h1>
-          <small>Oficina Mecânica · Uberlândia - MG</small>
+          <small>Oficina Mec�nica · Uberl�ndia - MG</small>
         </div>
       </div>
-      <span class="status-pill"><span class="status-dot"></span> Aberto agora</span>
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" data-qa="tab-client" id="tabClientBtn">Visão do Cliente</button>
+        <button type="button" class="mode-btn" data-qa="tab-admin" id="tabAdminBtn">Painel do Dono · Avisos de Revisão</button>
+      </div>
     </header>
 
-    <section class="hero">
-      <div class="badge">🚀 Atendimento & Orçamento Digital</div>
-      <h2>Multi Carros Auto Center</h2>
-      <p>Oficina mecânica completa em Uberlândia-MG. Manutenção preventiva e corretiva com qualidade e transparência.</p>
-      <div class="metrics">
-        <div class="metric"><strong>15 seg</strong><span>Para concluir</span></div>
-        <div class="metric"><strong>Pix Direto</strong><span>Sem taxas de app</span></div>
-        <div class="metric"><strong>100% Mobile</strong><span>Pronto no celular</span></div>
+    <div id="clientView" class="client-section">
+      <section class="hero">
+        <div class="hero-top">
+          <span class="badge">CENTRO AUTOMOTIVO PREMIUM · ORÇAMENTO EXPRESS</span>
+          <span class="rating-pill">4.9 ★ · 240+ motoristas atendidos em Uberlândia</span>
+        </div>
+        <h2>Orçamento transparente e revisão agendada em 15 segundos.</h2>
+        <p>Escolha os serviços do seu veículo, veja o valor na hora e envie direto para o WhatsApp da oficina — com garantia de peças e aviso automático da próxima revisão.</p>
+        <div class="trust-grid">
+          <div class="trust-card"><strong>15 segundos</strong><span>Orçamento e envio rápido</span></div>
+          <div class="trust-card"><strong>Pix Direto</strong><span>Zero taxas extras de app</span></div>
+          <div class="trust-card"><strong>Garantia Real</strong><span>Atendimento em Uberl�ndia - MG</span></div>
+        </div>
+        <div class="info-strip">
+          <span>📍 Av. Getúlio Vargas, 1356 · Bairro Martins · Uberlândia-MG</span>
+          <span>🕒 Seg–Sex 08h00–18h00 · Sáb 08h00–12h00</span>
+          <span>📱 WhatsApp Direto Integrado</span>
+        </div>
+      </section>
+
+      <div class="section-head">
+        <h3>🔧 Selecione os serviços do seu veículo</h3>
+        <span style="font-size:12px;color:var(--muted)">Clique para adicionar e calcular na hora</span>
       </div>
-    </section>
+      <div id="cats" class="cats"></div>
+      <div id="grid" class="grid"></div>
 
-    <div id="cats" class="cats"></div>
-    <div id="grid" class="grid"></div>
+      <section class="form-panel">
+        <h3>🚗 Dados do veículo e preferência de horário</h3>
+        <div class="slots" id="slots">
+          <button type="button" class="slot active" data-slot="Hoje · 15:00">Hoje · 15:00</button>
+                 <button type="button" class="slot" data-slot="Hoje · 16:30">Hoje · 16:30</button>
+                 <button type="button" class="slot" data-slot="Amanhã · 08:30">Amanhã · 08:30</button>
+                 <button type="button" class="slot" data-slot="Amanhã · 10:30">Amanhã · 10:30</button>
+                 <button type="button" class="slot" data-slot="Amanhã · 14:30">Amanhã · 14:30</button>
+        </div>
+        <div class="inputs">
+          <input id="clientName" class="input" placeholder="Seu nome completo" />
+          <input id="vehicleModel" class="input" placeholder="Veículo, ano e placa (ex: Civic 2022 · ABC-1D23)" />
+          <input id="clientNote" class="input" style="grid-column: 1 / -1;" placeholder="Algum sintoma ou observação? (ex: barulho no freio, km atual)" />
+        </div>
+      </section>
+    </div>
 
-    <section class="booking-box">
-      <h3>📝 Dados para orçamento imediato</h3>
-      
-      <div class="inputs">
-        <input id="clientName" class="input" placeholder="Seu nome" />
-        <input id="clientNote" class="input" placeholder="Descreva rapidamente o que precisa" />
+    <div id="adminView" class="admin-section">
+      <div class="admin-banner">
+        <span class="badge" style="margin-bottom:10px;">⚡ PAINEL DO GESTOR · AUTOMAÇÃO DE RETORNO</span>
+        <h2 style="font-size:22px;font-weight:800;margin-bottom:6px;">Dispare avisos automáticos de Troca de Óleo &amp; Revisão no WhatsApp em 1 clique</h2>
+        <p style="font-size:13.5px;color:#CBD5E1;line-height:1.5;">
+          Veja na prática como a equipe da <strong>Multi Carros Auto Center</strong> acompanha clientes recorrentes e dispara lembretes personalizados no WhatsApp com apenas 1 clique — trazendo faturamento recorrente toda semana.
+        </p>
       </div>
-    </section>
+      <div id="adminRemindersList"></div>
+    </div>
 
-    <p class="footer-credit">Prévia interativa criada sob medida para <strong>Multi Carros Auto Center</strong> · @mac.automacao29 · ApexCorp OS</p>
+    <p class="footer-note">Aplicação interativa sob medida criada para <strong>Multi Carros Auto Center</strong> · @mac.automacao29 · Tecnologia ApexCorp OS</p>
   </div>
 
   <div class="dock">
@@ -197,101 +296,226 @@
         <small id="countLabel">0 item(ns) selecionado(s)</small>
         <strong id="totalLabel">R$ 0,00</strong>
       </div>
-      <button id="sendBtn" class="btn-cta">Pedir Orçamento Agora →</button>
+      <button type="button" id="sendBtn" class="btn-cta">Enviar Orçamento no WhatsApp →</button>
+    </div>
+  </div>
+
+  <div id="checkoutModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>✅ Resumo Pronto para WhatsApp</h3>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Confira o orçamento montado abaixo e clique para abrir diretamente no WhatsApp da <strong>Multi Carros Auto Center</strong>:</p>
+      <pre id="modalSummaryText" class="summary-pre"></pre>
+      <div class="pix-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:#34D399;">
+          <span>⚡ Pix Copia e Cola (EMVCo/BACEN)</span>
+          <span>Chave: 03039213237</span>
+        </div>
+        <code id="pixCopyCode" class="pix-code">00020126610014br.gov.bcb.pix0111030392132370224MULTI CARROS AUTO CENTER5204000053039865406189.005802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOMULTICAR63048896</code>
+        <button type="button" id="copyPixBtn" class="btn-secondary" style="padding:7px 12px;font-size:12px;">Copiar Código Pix</button>
+      </div>
+      <div class="modal-actions">
+        <a id="waDirectLink" href="https://wa.me/553432554000" target="_blank" rel="noopener noreferrer" class="btn-wa-primary">Abrir no WhatsApp Agora →</a>
+        <button type="button" id="closeModalBtn" class="btn-secondary">Voltar</button>
+      </div>
     </div>
   </div>
 
   <script>
-    const ITEMS = [{"name":"Revisão Completa 10 Pontos","desc":"Checagem de freios, suspensão, óleo, filtros, iluminação e fluidos para manter seu carro em dia.","price":189.9,"category":"Revisão","tag":"Mais Vendido"},{"name":"Troca de Óleo e Filtro","desc":"Troca de óleo lubrificante e filtro de óleo com produtos de primeira linha para maior vida útil do motor.","price":149,"category":"Manutenção","tag":"Express"},{"name":"Alinhamento e Balanceamento","desc":"Ajuste direcional e equilíbrio das rodas para evitar desgaste irregular dos pneus e garantir segurança.","price":120,"category":"Direção"},{"name":"Diagnóstico Eletrônico","desc":"Leitura de códigos de erro e análise de sensores com scanner profissional para identificar falhas rapidamente.","price":150,"category":"Eletrônica"},{"name":"Revisão de Freios","desc":"Inspeção e substituição de pastilhas, discos e líquido de freio para frenagem eficiente e segura.","price":220,"category":"Freios"},{"name":"Ar Condicionado Automotivo","desc":"Higienização, recarga de gás e revisão do sistema de climatização para conforto em qualquer estação.","price":280,"category":"Conforto"}];
-    const WA_DIGITS = "553432554000";
-    const COMPANY = "Multi Carros Auto Center";
-    const MODE = "institucional";
-    const cart = {};
-    let activeCat = 'Todos';
-    let selectedSlot = 'Hoje · 15:00';
+    (function() {
+      var NL = String.fromCharCode(10);
+      var ITEMS = [{"name":"Troca de Óleo Sintético + Filtro","desc":"Óleo 100% sintético homologado + filtro de óleo novo + conferência gratuita de fluidos.","price":189,"duration":"40 min","category":"Manutenção","tag":"MAIS PEDIDO"},{"name":"Revisão Preventiva 30 Itens","desc":"Check-up completo de freios, suspensão, correias, bateria, arrefecimento e iluminação.","price":290,"duration":"1h30","category":"Revisão","tag":"RECOMENDADO"},{"name":"Alinhamento + Balanceamento 3D","desc":"Alinhamento computadorizado 3D nas 4 rodas + balanceamento de precisão sem vibração.","price":110,"duration":"50 min","category":"Direção & Pneus"},{"name":"Troca de Pastilhas de Freio","desc":"Substituição do jogo dianteiro com limpeza de pinças e inspeção completa dos discos.","price":220,"duration":"1h","category":"Freios","tag":"SEGURANÇA"},{"name":"Diagnóstico Computadorizado Scanner","desc":"Leitura eletrônica completa de injeção, ABS, airbag e sensores com relatório técnico.","price":90,"duration":"30 min","category":"Eletrônica","tag":"EXPRESS"},{"name":"Higienização Ar-Condicionado","desc":"Limpeza antibacteriana dos dutos + troca do filtro de cabine para ar puro e gelado.","price":85,"duration":"40 min","category":"Conforto"},{"name":"Revisão de Suspensão & Amortecedores","desc":"Inspeção de buchas, pivôs, bieletas e amortecedores com laudo detalhado de estabilidade.","price":140,"duration":"1h","category":"Direção & Pneus"},{"name":"Troca de Correia Dentada + Tensor","desc":"Kit completo original com sincronismo técnico a laser e garantia estendida de oficina.","price":390,"duration":"2h","category":"Motor"}];
+      var REMINDERS = [{"client":"Rafael Oliveira · Honda Civic 2022","detail":"Última troca de óleo há 6 meses (9.800 km)","phone":"5534991029433","due":"Vence esta semana","message":"Olá Rafael! Aqui é da Multi Carros Auto Center. Passando pra lembrar que completou 6 meses da sua última Troca de Óleo Sintético no Civic — quer já reservar um horário rápido essa semana sem fila?"},{"client":"Camila Mendes · VW T-Cross 2023","detail":"Revisão Preventiva 30 Itens + Alinhamento 3D","phone":"5534991029433","due":"Retorno programado","message":"Oi Camila! Aqui é a equipe da Multi Carros Auto Center. Já está na hora do check-up preventivo e alinhamento 3D do seu T-Cross — consigo encaixar hoje às 15h ou amanhã de manhã, o que fica melhor?"},{"client":"Eduardo Santos · Toyota Corolla 2021","detail":"Verificação de Pastilhas de Freio + Higienização Ar","phone":"5534991029433","due":"Lembrete automático","message":"Fala Eduardo! Tudo certo? Aqui é da Multi Carros Auto Center. Seu Corolla entrou na janela de revisão de freios e higienização do ar-condicionado — quer garantir o desconto de cliente recorrente?"}];
+      var WA_DIGITS = "553432554000";
+      var COMPANY = "Multi Carros Auto Center";
+      var MODE = "oficina";
+      var cart = {};
+      var activeCat = 'Todos';
+      var selectedSlot = "Hoje · 15:00";
 
-    const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      function brl(v) {
+        return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      }
 
-    function renderCats() {
-      const cats = ['Todos', ...Array.from(new Set(ITEMS.map((i) => i.category)))];
-      const el = document.getElementById('cats');
-      el.innerHTML = cats.map((c) => '<button class="cat-btn ' + (c === activeCat ? 'active' : '') + '" data-cat="' + c + '">' + c + '</button>').join('');
-      el.querySelectorAll('.cat-btn').forEach((b) => {
-        b.onclick = () => { activeCat = b.dataset.cat; renderCats(); renderGrid(); };
+      function renderCats() {
+        var seen = {};
+        var cats = ['Todos'];
+        for (var i = 0; i < ITEMS.length; i++) {
+          if (!seen[ITEMS[i].category]) {
+            seen[ITEMS[i].category] = true;
+            cats.push(ITEMS[i].category);
+          }
+        }
+        var el = document.getElementById('cats');
+        el.innerHTML = cats.map(function(c) {
+          return '<button type="button" class="cat-btn ' + (c === activeCat ? 'active' : '') + '" data-cat="' + c.replace(/"/g, '&quot;') + '">' + c + '</button>';
+        }).join('');
+      }
+
+      function renderGrid() {
+        var el = document.getElementById('grid');
+        var html = [];
+        for (var i = 0; i < ITEMS.length; i++) {
+          var item = ITEMS[i];
+          if (activeCat !== 'Todos' && item.category !== activeCat) continue;
+          var qty = cart[i] || 0;
+          var actionHtml = qty > 0
+            ? '<div class="qty-box">' +
+                '<button type="button" class="btn-qty" data-qa="dec-item-btn" data-idx="' + i + '">−</button>' +
+                '<strong>' + qty + '</strong>' +
+                '<button type="button" class="btn-qty" data-qa="inc-item-btn" data-idx="' + i + '">+</button>' +
+              '</div>'
+            : '<button type="button" class="btn-add" data-qa="add-item-btn" data-idx="' + i + '" data-item-name="' + item.name.replace(/"/g, '&quot;') + '">+ Adicionar</button>';
+          html.push(
+            '<div class="card ' + (qty > 0 ? 'selected' : '') + '" data-qa="service-card">' +
+              '<div>' +
+                '<div class="card-top"><h4>' + item.name + '</h4>' + (item.tag ? '<span class="tag">' + item.tag + '</span>' : '') + '</div>' +
+                '<p>' + item.desc + '</p>' +
+                '<div class="meta-line">⏱ Tempo estimado: ' + item.duration + ' · ' + item.category + '</div>' +
+              '</div>' +
+              '<div class="card-foot">' +
+                '<span class="price">' + brl(item.price) + '</span>' +
+                actionHtml +
+              '</div>' +
+            '</div>'
+          );
+        }
+        el.innerHTML = html.join('');
+        updateDock();
+      }
+
+      function changeQty(idx, delta) {
+        var next = Math.max(0, (cart[idx] || 0) + delta);
+        if (next === 0) delete cart[idx];
+        else cart[idx] = next;
+        renderGrid();
+      }
+
+      function computeCartSummary() {
+        var count = 0;
+        var total = 0;
+        var lines = [];
+        Object.keys(cart).forEach(function(k) {
+          var idx = Number(k);
+          var q = cart[k];
+          var it = ITEMS[idx];
+          if (!it || !q) return;
+          count += q;
+          total += it.price * q;
+          lines.push('• ' + q + 'x ' + it.name + ' (' + brl(it.price * q) + ')');
+        });
+        return { count: count, total: total, lines: lines };
+      }
+
+      function updateDock() {
+        var s = computeCartSummary();
+        document.getElementById('countLabel').textContent = s.count + ' item(ns) selecionado(s)';
+        document.getElementById('totalLabel').textContent = brl(s.total);
+      }
+
+      function buildWhatsappPayload() {
+        var s = computeCartSummary();
+        var name = (document.getElementById('clientName').value || '').trim() || 'Cliente';
+        var detail = (document.getElementById('vehicleModel').value || '').trim();
+        var note = (document.getElementById('clientNote').value || '').trim();
+
+        var header = MODE === 'oficina'
+          ? 'Olá equipe da ' + COMPANY + '! Montei este orçamento pelo site interativo:'
+          : MODE === 'cardapio'
+            ? 'Olá ' + COMPANY + '! Gostaria de fazer este pedido pelo Cardápio Digital:'
+            : 'Olá ' + COMPANY + '! Quero confirmar este agendamento/orçamento pelo link digital:';
+
+        var parts = [
+          header,
+          '👤 Cliente: ' + name,
+          detail ? (MODE === 'oficina' ? '🚗 Veículo/Placa: ' : MODE === 'cardapio' ? '📍 Endereço: ' : '✨ Preferência: ') + detail : '',
+          '🕒 Opção/Horário: ' + selectedSlot,
+          s.lines.length > 0
+            ? NL + '📋 Itens escolhidos:' + NL + s.lines.join(NL) + NL + '💰 Total estimado: ' + brl(s.total)
+            : NL + '💬 Gostaria de consultar disponibilidade e orçamento personalizado.',
+          note ? '📝 Observação: ' + note : ''
+        ].filter(Boolean);
+
+        var text = parts.join(NL);
+        var url = 'https://wa.me/' + WA_DIGITS + '?text=' + encodeURIComponent(text);
+        return { text: text, url: url };
+      }
+
+      function renderAdminReminders() {
+        var el = document.getElementById('adminRemindersList');
+        el.innerHTML = REMINDERS.map(function(r) {
+          var waUrl = 'https://wa.me/' + WA_DIGITS + '?text=' + encodeURIComponent(r.message);
+          return '<div class="admin-card">' +
+            '<div>' +
+              '<div style="font-size:14.5px;font-weight:800;">' + r.client + '</div>' +
+              '<div style="font-size:12.5px;color:#94A3B8;margin-top:3px;">' + r.detail + ' · <strong style="color:#34D399">' + r.due + '</strong></div>' +
+            '</div>' +
+            '<a class="btn-wa-mini" data-qa="admin-remind-btn" href="' + waUrl + '" target="_blank" rel="noopener noreferrer">📲 Disparar Aviso no WhatsApp →</a>' +
+          '</div>';
+        }).join('');
+      }
+
+      document.getElementById('cats').addEventListener('click', function(ev) {
+        var btn = ev.target.closest('[data-cat]');
+        if (!btn) return;
+        activeCat = btn.getAttribute('data-cat') || 'Todos';
+        renderCats();
+        renderGrid();
       });
-    }
 
-    function renderGrid() {
-      const list = activeCat === 'Todos' ? ITEMS : ITEMS.filter((i) => i.category === activeCat);
-      const el = document.getElementById('grid');
-      el.innerHTML = list.map((item) => {
-        const idx = ITEMS.indexOf(item);
-        const qty = cart[idx] || 0;
-        return '<div class="card">' +
-          '<div><div class="card-top"><h3>' + item.name + '</h3>' + (item.tag ? '<span class="tag">' + item.tag + '</span>' : '') + '</div><p>' + item.desc + '</p></div>' +
-          '<div class="card-foot"><span class="price">' + brl(item.price) + '</span>' +
-          (qty > 0
-            ? '<div class="qty-box"><button class="btn-qty" onclick="chg(' + idx + ',-1)">−</button><strong>' + qty + '</strong><button class="btn-qty" onclick="chg(' + idx + ',1)">+</button></div>'
-            : '<button class="btn-add" onclick="chg(' + idx + ',1)">+ Selecionar</button>') +
-          '</div></div>';
-      }).join('');
-      updateDock();
-    }
+      document.getElementById('grid').addEventListener('click', function(ev) {
+        var add = ev.target.closest('[data-qa="add-item-btn"]');
+        if (add) { changeQty(Number(add.getAttribute('data-idx')), 1); return; }
+        var inc = ev.target.closest('[data-qa="inc-item-btn"]');
+        if (inc) { changeQty(Number(inc.getAttribute('data-idx')), 1); return; }
+        var dec = ev.target.closest('[data-qa="dec-item-btn"]');
+        if (dec) { changeQty(Number(dec.getAttribute('data-idx')), -1); return; }
+      });
 
-    window.chg = function(idx, delta) {
-      cart[idx] = Math.max(0, (cart[idx] || 0) + delta);
-      if (cart[idx] === 0) delete cart[idx];
+      document.getElementById('slots').addEventListener('click', function(ev) {
+        var btn = ev.target.closest('[data-slot]');
+        if (!btn) return;
+        document.querySelectorAll('#slots .slot').forEach(function(x) { x.classList.remove('active'); });
+        btn.classList.add('active');
+        selectedSlot = btn.getAttribute('data-slot') || selectedSlot;
+      });
+
+      document.getElementById('sendBtn').addEventListener('click', function() {
+        var built = buildWhatsappPayload();
+        document.getElementById('modalSummaryText').textContent = built.text;
+        document.getElementById('waDirectLink').setAttribute('href', built.url);
+        document.getElementById('checkoutModal').classList.add('open');
+      });
+
+      document.getElementById('closeModalBtn').addEventListener('click', function() {
+        document.getElementById('checkoutModal').classList.remove('open');
+      });
+
+      document.getElementById('copyPixBtn').addEventListener('click', function() {
+        var code = document.getElementById('pixCopyCode').textContent || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).catch(function() {});
+        }
+        this.textContent = '✅ Código Pix Copiado!';
+      });
+
+      document.getElementById('tabClientBtn').addEventListener('click', function() {
+        this.classList.add('active');
+        document.getElementById('tabAdminBtn').classList.remove('active');
+        document.getElementById('clientView').classList.remove('hidden');
+        document.getElementById('adminView').classList.remove('visible');
+      });
+
+      document.getElementById('tabAdminBtn').addEventListener('click', function() {
+        this.classList.add('active');
+        document.getElementById('tabClientBtn').classList.remove('active');
+        document.getElementById('clientView').classList.add('hidden');
+        document.getElementById('adminView').classList.add('visible');
+      });
+
+      renderCats();
       renderGrid();
-    };
-
-    function updateDock() {
-      let count = 0; let total = 0;
-      Object.entries(cart).forEach(([idx, q]) => { count += q; total += ITEMS[Number(idx)].price * q; });
-      document.getElementById('countLabel').textContent = count + ' item(ns) selecionado(s)';
-      document.getElementById('totalLabel').textContent = brl(total);
-    }
-
-    document.querySelectorAll('.slot').forEach((s) => {
-      s.onclick = () => {
-        document.querySelectorAll('.slot').forEach((x) => x.classList.remove('active'));
-        s.classList.add('active');
-        selectedSlot = s.dataset.slot;
-      };
-    });
-
-    document.getElementById('sendBtn').onclick = () => {
-      const name = (document.getElementById('clientName').value || '').trim() || 'Cliente';
-      const note = (document.getElementById('clientNote').value || '').trim();
-      const lines = [];
-      let total = 0;
-      Object.entries(cart).forEach(([idx, q]) => {
-        const it = ITEMS[Number(idx)];
-        total += it.price * q;
-        lines.push('• ' + q + 'x ' + it.name + ' (' + brl(it.price * q) + ')');
-      });
-      const header = MODE === 'agendamento'
-        ? 'Olá ' + COMPANY + '! Quero confirmar um agendamento pelo link digital:'
-        : MODE === 'cardapio'
-          ? 'Olá ' + COMPANY + '! Gostaria de fazer este pedido pelo Cardápio Digital:'
-          : 'Olá ' + COMPANY + '! Gostaria de solicitar este orçamento pelo site digital:';
-      const msg = [
-        header,
-        '👤 Nome: ' + name,
-        MODE === 'agendamento' ? '📅 Horário escolhido: ' + selectedSlot : '',
-        lines.length ? '
-📋 Itens:
-' + lines.join('
-') + '
-💰 Total estimado: ' + brl(total) : '
-💬 Gostaria de falar sobre os serviços disponíveis.',
-        note ? '📝 Obs/Endereço: ' + note : ''
-      ].filter(Boolean).join('
-');
-      window.open('https://wa.me/' + WA_DIGITS + '?text=' + encodeURIComponent(msg), '_blank');
-    };
-
-    renderCats();
-    renderGrid();
+      renderAdminReminders();
+    })();
   </script>
 </body>
 </html>
