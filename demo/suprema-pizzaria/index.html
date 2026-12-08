@@ -8,37 +8,35 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070B12;
+      --bg: #060911;
       --surface: #0F172A;
-      --surface-2: #162033;
+      --surface-2: #162136;
       --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.16);
+      --border-strong: rgba(255, 255, 255, 0.17);
       --text: #F8FAFC;
       --muted: #94A3B8;
       --accent: #F59E0B;
       --accent-2: #EA580C;
-      --emerald: #10B981;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background:
-        radial-gradient(900px circle at 90% -10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 55%),
-        radial-gradient(700px circle at 10% 10%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 50%),
+        radial-gradient(960px circle at 92% -10%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 55%),
+        radial-gradient(720px circle at 8% 12%, color-mix(in srgb, var(--accent-2) 16%, transparent), transparent 50%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 120px;
+      padding-bottom: 132px;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 16px; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 16px; }
     .topbar {
       position: sticky; top: 12px; z-index: 40;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
       padding: 12px 16px; border-radius: 18px;
-      background: rgba(15, 23, 42, 0.84); backdrop-filter: blur(18px);
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      background: rgba(15, 23, 42, 0.86); backdrop-filter: blur(18px);
+      border: 1px solid var(--border-strong); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.36);
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .logo {
@@ -51,7 +49,7 @@
     .brand small { display: block; font-size: 12px; color: var(--muted); }
     .mode-switch {
       display: inline-flex; padding: 4px; border-radius: 12px;
-      background: rgba(7, 11, 18, 0.85); border: 1px solid var(--border);
+      background: rgba(6, 9, 17, 0.9); border: 1px solid var(--border);
     }
     .mode-btn {
       padding: 7px 13px; border-radius: 9px; border: none; background: transparent;
@@ -63,9 +61,8 @@
     }
     .hero {
       margin-top: 20px; padding: 28px 24px; border-radius: 24px;
-      background: linear-gradient(155deg, rgba(22, 32, 51, 0.94), rgba(11, 17, 30, 0.96));
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+      background: linear-gradient(155deg, rgba(22, 33, 54, 0.94), rgba(11, 17, 30, 0.96));
+      border: 1px solid var(--border-strong); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     }
     .hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
     .badge {
@@ -79,26 +76,35 @@
       font-size: 11.5px; font-weight: 700; background: rgba(16, 185, 129, 0.14); color: #34D399;
       border: 1px solid rgba(16, 185, 129, 0.28);
     }
-    .hero h2 { font-size: clamp(24px, 4.5vw, 36px); font-weight: 800; line-height: 1.12; letter-spacing: -0.03em; max-width: 720px; }
-    .hero p { margin-top: 12px; color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 660px; }
+    .hero h2 { font-size: clamp(24px, 4.4vw, 36px); font-weight: 800; line-height: 1.12; letter-spacing: -0.03em; max-width: 740px; }
+    .hero p { margin-top: 12px; color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 680px; }
     .info-strip {
       display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 18px; padding-top: 16px;
       border-top: 1px solid var(--border); font-size: 12.5px; color: #CBD5E1;
     }
     .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
-    .trust-card {
-      padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
-    }
+    .trust-card { padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); }
     .trust-card strong { display: block; font-size: 15px; font-weight: 800; color: #FFF; }
     .trust-card span { font-size: 11.5px; color: var(--muted); }
+    .panel-box {
+      margin-top: 20px; padding: 20px; border-radius: 22px;
+      background: var(--surface); border: 1px solid var(--border-strong);
+    }
+    .panel-box h3 { font-size: 16px; font-weight: 800; margin-bottom: 10px; }
+    .vehicle-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) { .vehicle-grid { grid-template-columns: repeat(3, 1fr); } }
+    .input, .select {
+      width: 100%; padding: 11px 13px; border-radius: 12px;
+      border: 1px solid var(--border-strong); background: #060911; color: #FFF; font-size: 13.5px; outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--accent); }
     .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 24px; }
-    .section-head h3 { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+    .section-head h3 { font-size: 17px; font-weight: 800; }
     .cats { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 6px; scrollbar-width: none; }
     .cats::-webkit-scrollbar { display: none; }
     .cat-btn {
       padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--muted); font-size: 12.5px; font-weight: 700;
-      cursor: pointer; white-space: nowrap; transition: all 0.16s ease;
+      background: var(--surface); color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .cat-btn.active { background: var(--accent); color: #FFF; border-color: var(--accent); }
     .grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 10px; }
@@ -125,33 +131,26 @@
     .price { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; color: #FFF; }
     .btn-add {
       padding: 9px 15px; border-radius: 12px; border: none; cursor: pointer;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #FFF;
-      font-weight: 800; font-size: 12.5px; transition: opacity 0.15s, transform 0.12s;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #FFF; font-weight: 800; font-size: 12.5px;
     }
-    .btn-add:active { transform: scale(0.97); }
     .qty-box { display: inline-flex; align-items: center; gap: 9px; }
     .btn-qty {
       width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--border-strong);
       background: var(--surface-2); color: #FFF; font-weight: 800; font-size: 15px; cursor: pointer;
     }
-    .form-panel {
-      margin-top: 22px; padding: 20px; border-radius: 22px;
-      background: var(--surface); border: 1px solid var(--border-strong);
+    .custom-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .custom-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .custom-chip {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.36); color: #FDE68A; font-size: 12px; font-weight: 700;
     }
-    .form-panel h3 { font-size: 16px; font-weight: 800; margin-bottom: 12px; }
+    .custom-chip button { background: none; border: none; color: #FCA5A5; cursor: pointer; font-weight: 800; }
     .slots { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .slot {
       padding: 8px 13px; border-radius: 10px; border: 1px solid var(--border);
       background: var(--surface-2); color: #E2E8F0; font-size: 12.5px; font-weight: 700; cursor: pointer;
     }
     .slot.active { background: var(--accent); color: #FFF; border-color: var(--accent); }
-    .inputs { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 640px) { .inputs { grid-template-columns: 1fr 1fr; } }
-    .input {
-      width: 100%; padding: 12px 14px; border-radius: 12px;
-      border: 1px solid var(--border-strong); background: #070B12; color: #FFF; font-size: 13.5px; outline: none;
-    }
-    .input:focus { border-color: var(--accent); }
     .admin-section { display: none; margin-top: 20px; }
     .admin-section.visible { display: block; }
     .client-section.hidden { display: none; }
@@ -170,40 +169,37 @@
     }
     .dock {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-      padding: 13px 16px; background: rgba(7, 11, 18, 0.94); backdrop-filter: blur(18px);
+      padding: 13px 16px; background: rgba(6, 9, 17, 0.95); backdrop-filter: blur(18px);
       border-top: 1px solid var(--border-strong);
     }
-    .dock-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .dock-inner { max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
     .dock-total small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; }
-    .dock-total strong { font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .dock-total strong { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
     .btn-cta {
       padding: 13px 22px; border-radius: 14px; border: none; cursor: pointer;
       background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #FFF;
       font-weight: 800; font-size: 14px; box-shadow: 0 10px 28px color-mix(in srgb, var(--accent) 34%, transparent);
     }
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 80; background: rgba(2, 6, 23, 0.8); backdrop-filter: blur(10px);
+      position: fixed; inset: 0; z-index: 80; background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(10px);
       display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      width: 100%; max-width: 520px; border-radius: 24px; padding: 24px;
+      width: 100%; max-width: 540px; border-radius: 24px; padding: 24px;
       background: #0F172A; border: 1px solid var(--border-strong); box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
     }
     .modal h3 { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
     .summary-pre {
       white-space: pre-wrap; font-family: inherit; font-size: 13px; line-height: 1.55;
-      background: #070B12; border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+      background: #060911; border: 1px solid var(--border); border-radius: 14px; padding: 14px;
       max-height: 220px; overflow-y: auto; color: #E2E8F0;
     }
     .pix-box {
       margin-top: 14px; padding: 12px; border-radius: 14px;
       background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.28);
     }
-    .pix-code {
-      font-family: monospace; font-size: 11px; word-break: break-all; color: #A7F3D0;
-      margin: 6px 0 8px; display: block;
-    }
+    .pix-code { font-family: monospace; font-size: 11px; word-break: break-all; color: #A7F3D0; margin: 6px 0 8px; display: block; }
     .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
     .btn-wa-primary {
       flex: 1; text-align: center; padding: 13px 18px; border-radius: 13px;
@@ -239,38 +235,54 @@
           <span class="rating-pill">4.9 ★ · 520+ pedidos avaliados em Uberlândia</span>
         </div>
         <h2>Cardápio Suprema Pizzaria</h2>
-        <p>Pizzas premium e atendimento rápido em Uberlândia-MG. Peça direto pelo WhatsApp, sem taxas de entrega de aplicativos.</p>
+        <p>Pizzas artesanais e atendimento delivery em Uberlândia-MG, com ingredientes selecionados e entrega rápida no Setor Leste e região.</p>
         <div class="trust-grid">
           <div class="trust-card"><strong>15 segundos</strong><span>Orçamento e envio rápido</span></div>
-          <div class="trust-card"><strong>Pix Direto</strong><span>Zero taxas extras de app</span></div>
-          <div class="trust-card"><strong>Garantia Real</strong><span>Atendimento em Uberl�ndia - MG</span></div>
+          <div class="trust-card"><strong>Pix ou Presencial</strong><span>Sem taxas extras de app</span></div>
+          <div class="trust-card"><strong>Atendimento Local</strong><span>Uberl�ndia - MG</span></div>
         </div>
         <div class="info-strip">
-          <span>📍 Delivery Rápido &amp; Balcão · Uberl�ndia - MG</span>
+          <span>📍 Suprema Pizzaria,  Avenida Europa,  Setor Leste,  Uberlândia</span>
           <span>🕒 Ter–Dom · 18h00 às 23h30</span>
-          <span>📱 WhatsApp Direto Integrado</span>
+          <span>📱 WhatsApp Real Integrado</span>
         </div>
       </section>
 
+      <section class="panel-box">
+              <h3>🔍 Busca rápida no catálogo</h3>
+              <input id="serviceSearchInput" class="input" placeholder="Digite para filtrar itens ou serviços..." />
+            </section>
+
       <div class="section-head">
-        <h3>🍕 Monte seu pedido interativo</h3>
-        <span style="font-size:12px;color:var(--muted)">Clique para adicionar e calcular na hora</span>
+        <h3>🍕 Cardápio Interativo Completo</h3>
+        <span style="font-size:12px;color:var(--muted)">Clique em quantos itens quiser — o total soma na hora</span>
       </div>
       <div id="cats" class="cats"></div>
       <div id="grid" class="grid"></div>
 
-      <section class="form-panel">
-        <h3>🛵 Entrega ou retirada + seus dados</h3>
+      <!-- BUSCA & ORÇAMENTO INTELIGENTE ("NÃO ACHOU O SERVIÇO / PEÇA?") -->
+      <section class="panel-box" style="border-color: rgba(245, 158, 11, 0.36);">
+        <h3>🧠 Não achou o serviço, peça ou pedido específico?</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.5;">Quer um sabor meio a meio ou pedido personalizado? Digite abaixo que adicionamos automaticamente no pedido!</p>
+        <div class="custom-row">
+          <input id="customPartInput" class="input" style="flex:1;min-width:220px;" placeholder="Ex: Pizza meio a meio Calabresa + Bacon sem cebola, borda vulcão..." />
+          <button type="button" id="addCustomPartBtn" class="btn-add" style="padding:11px 18px;">+ Adicionar ao Orçamento</button>
+        </div>
+        <div id="customChips" class="custom-chips"></div>
+      </section>
+
+      <section class="panel-box">
+        <h3>🛵 Entrega / Retirada & Dados do Pedido</h3>
         <div class="slots" id="slots">
           <button type="button" class="slot active" data-slot="Entrega Delivery (30–45 min)">🛵 Entrega Delivery</button>
                  <button type="button" class="slot" data-slot="Retirada no Balcão (20 min)">🏃 Retirada no Balcão</button>
-                 <button type="button" class="slot" data-slot="Pagamento via Pix">⚡ Pix na Entrega</button>
-                 <button type="button" class="slot" data-slot="Cartão na Entrega">💳 Cartão</button>
+                 <button type="button" class="slot" data-slot="Borda Recheada Catupiry">🧀 Borda Catupiry</button>
+                 <button type="button" class="slot" data-slot="Pagamento via Pix">⚡ Pix Direto</button>
         </div>
-        <div class="inputs">
+        <div class="vehicle-grid">
           <input id="clientName" class="input" placeholder="Seu nome completo" />
-          <input id="vehicleModel" class="input" placeholder="Bairro / endereço para entrega (ou Retirada)" />
-          <input id="clientNote" class="input" style="grid-column: 1 / -1;" placeholder="Observações (ex: sem cebola, troco para R$ 100)" />
+          <input id="vehicleModel" class="input" placeholder="Endereço / Bairro para entrega" />
+          <input id="clientNote" class="input" placeholder="Observações (ex: sem cebola, troco)" />
         </div>
       </section>
     </div>
@@ -278,15 +290,15 @@
     <div id="adminView" class="admin-section">
       <div class="admin-banner">
         <span class="badge" style="margin-bottom:10px;">⚡ PAINEL DO GESTOR · AUTOMAÇÃO DE RETORNO</span>
-        <h2 style="font-size:22px;font-weight:800;margin-bottom:6px;">Fidelize clientes da semana com 1 clique no WhatsApp (sem pagar comissão a apps)</h2>
+        <h2 style="font-size:22px;font-weight:800;margin-bottom:6px;">Fidelize clientes da semana com 1 clique no WhatsApp (zero comissão de aplicativo)</h2>
         <p style="font-size:13.5px;color:#CBD5E1;line-height:1.5;">
-          Veja na prática como a equipe da <strong>Suprema Pizzaria</strong> acompanha clientes recorrentes e dispara lembretes personalizados no WhatsApp com apenas 1 clique — trazendo faturamento recorrente toda semana.
+          Veja como a equipe da <strong>Suprema Pizzaria</strong> acompanha clientes recorrentes e dispara lembretes personalizados no WhatsApp com 1 clique.
         </p>
       </div>
       <div id="adminRemindersList"></div>
     </div>
 
-    <p class="footer-note">Aplicação interativa sob medida criada para <strong>Suprema Pizzaria</strong> · @mac.automacao29 · Tecnologia ApexCorp OS</p>
+    <p class="footer-note">Aplicação interativa sob medida para <strong>Suprema Pizzaria</strong> · @mac.automacao29 · Tecnologia ApexCorp OS</p>
   </div>
 
   <div class="dock">
@@ -302,18 +314,18 @@
   <div id="checkoutModal" class="modal-backdrop">
     <div class="modal">
       <h3>✅ Resumo Pronto para WhatsApp</h3>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Confira o orçamento montado abaixo e clique para abrir diretamente no WhatsApp da <strong>Suprema Pizzaria</strong>:</p>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Confira o orçamento completo abaixo e clique para enviar direto no WhatsApp da <strong>Suprema Pizzaria</strong>:</p>
       <pre id="modalSummaryText" class="summary-pre"></pre>
       <div class="pix-box">
         <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:#34D399;">
-          <span>⚡ Pix Copia e Cola (EMVCo/BACEN)</span>
+          <span>⚡ Pix Copia e Cola (Reserva/Sinal EMVCo)</span>
           <span>Chave: 03039213237</span>
         </div>
         <code id="pixCopyCode" class="pix-code">00020126530014br.gov.bcb.pix0111030392132370216SUPREMA PIZZARIA520400005303986540542.905802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOSUPREMAP6304E6FB</code>
         <button type="button" id="copyPixBtn" class="btn-secondary" style="padding:7px 12px;font-size:12px;">Copiar Código Pix</button>
       </div>
       <div class="modal-actions">
-        <a id="waDirectLink" href="https://wa.me/553432270617" target="_blank" rel="noopener noreferrer" class="btn-wa-primary">Abrir no WhatsApp Agora →</a>
+        <a id="waDirectLink" href="https://wa.me/553432270617" target="_blank" rel="noopener noreferrer" class="btn-wa-primary">Abrir no WhatsApp da Empresa →</a>
         <button type="button" id="closeModalBtn" class="btn-secondary">Voltar</button>
       </div>
     </div>
@@ -322,13 +334,15 @@
   <script>
     (function() {
       var NL = String.fromCharCode(10);
-      var ITEMS = [{"name":"Margherita Suprema","desc":"Molho de tomate, mussarela de búfala, manjericão fresco e azeite extra virgem.","price":42.9,"duration":"20 min","category":"Pizzas","tag":"Vegetariana"},{"name":"Calabresa Artesanal","desc":"Linguiça calabresa especial, cebola roxa, mussarela e orégano.","price":46.5,"duration":"20 min","category":"Pizzas","tag":"Mais Vendida"},{"name":"Quatro Queijos Gourmet","desc":"Mussarela, gorgonzola, parmesão e catupiry com toque de azeite de trufas.","price":54,"duration":"25 min","category":"Pizzas","tag":"Vegetariana"},{"name":"Frango com Catupiry","desc":"Frango desfiado temperado, catupiry cremoso, milho e ervilha.","price":48.9,"duration":"25 min","category":"Pizzas"},{"name":"Portuguesa Premium","desc":"Presunto, ovos, cebola, ervilha, mussarela e molho de tomate.","price":51,"duration":"25 min","category":"Pizzas"},{"name":"Brigadeiro Gourmet","desc":"Pizza doce com brigadeiro cremoso, granulado e morangos frescos.","price":39.9,"duration":"20 min","category":"Doces","tag":"Sobremesa"},{"name":"Refrigerante Lata 350ml","desc":"Coca-Cola, Guaraná Antarctica ou Sprite.","price":9,"duration":"5 min","category":"Bebidas"},{"name":"Água com Gás 500ml","desc":"Água mineral com gás gelada.","price":9,"duration":"5 min","category":"Bebidas"}];
-      var REMINDERS = [{"client":"Fernanda Costa · Cliente VIP (6 pedidos)","detail":"Costuma pedir sexta à noite · Borda Catupiry","phone":"5534991029433","due":"Cupom 10% Pix","message":"Oi Fernanda! Aqui é da Suprema Pizzaria 🍕 Hoje liberamos entrega grátis + 10% no Pix pedindo direto pelo nosso cardápio digital. Quer que eu já separe a sua favorita?"},{"client":"Marcos Henrique · Santa Mônica","detail":"Último pedido há 12 dias · Combo Família","phone":"5534991029433","due":"Recompra ativa","message":"Fala Marcos! Bateu vontade hoje? Aqui na Suprema Pizzaria o forno já está aceso e o Combo Família tá saindo com refrigerante 2L incluso pedindo direto por aqui!"}];
+      var ITEMS = [{"name":"Pizza Margherita","desc":"Molho de tomate, mussarela, manjericão fresco e azeite extra virgem.","price":42.9,"duration":"30-45 min","category":"Pizzas","tag":"Vegetariana"},{"name":"Pizza Calabresa","desc":"Molho de tomate, mussarela, calabresa fatiada, cebola e orégano.","price":46.5,"duration":"30-45 min","category":"Pizzas","tag":"Mais pedida"},{"name":"Pizza Quatro Queijos","desc":"Mussarela, gorgonzola, parmesão e catupiry com molho de tomate.","price":54.9,"duration":"30-45 min","category":"Pizzas","tag":"Vegetariana"},{"name":"Pizza Portuguesa","desc":"Molho de tomate, mussarela, presunto, ovos, ervilhas, cebola e azeitonas.","price":52.9,"duration":"30-45 min","category":"Pizzas"},{"name":"Pizza Frango com Catupiry","desc":"Molho de tomate, mussarela, frango desfiado e catupiry cremoso.","price":51.9,"duration":"30-45 min","category":"Pizzas"},{"name":"Pizza Bacon e Cheddar","desc":"Molho de tomate, mussarela, bacon crocante e molho cheddar.","price":55.9,"duration":"30-45 min","category":"Pizzas"},{"name":"Refrigerante Lata 350ml","desc":"Coca-Cola, Guaraná Antarctica ou Sprite gelados.","price":9,"duration":"Entrega junto","category":"Bebidas"},{"name":"Água Mineral 500ml","desc":"Garrafa de água mineral sem gás.","price":9,"duration":"Entrega junto","category":"Bebidas"}];
+      var REMINDERS = [{"client":"Fernanda Costa · Cliente VIP (6 pedidos)","detail":"Costuma pedir sexta à noite · Borda Catupiry","due":"Cupom 10% Pix","message":"Oi Fernanda! Aqui é da Suprema Pizzaria 🍕 Hoje liberamos entrega grátis + 10% no Pix pedindo direto pelo nosso cardápio digital. Quer que eu já separe a sua favorita?"},{"client":"Marcos Henrique · Santa Mônica","detail":"Último pedido há 12 dias · Combo Família","due":"Recompra ativa","message":"Fala Marcos! Bateu vontade hoje? Aqui na Suprema Pizzaria o forno já está aceso e o Combo Família tá saindo com refrigerante 2L incluso pedindo direto por aqui!"}];
       var WA_DIGITS = "553432270617";
       var COMPANY = "Suprema Pizzaria";
       var MODE = "cardapio";
       var cart = {};
+      var customRequests = [];
       var activeCat = 'Todos';
+      var searchTerm = '';
       var selectedSlot = "Entrega Delivery (30–45 min)";
 
       function brl(v) {
@@ -344,18 +358,19 @@
             cats.push(ITEMS[i].category);
           }
         }
-        var el = document.getElementById('cats');
-        el.innerHTML = cats.map(function(c) {
+        document.getElementById('cats').innerHTML = cats.map(function(c) {
           return '<button type="button" class="cat-btn ' + (c === activeCat ? 'active' : '') + '" data-cat="' + c.replace(/"/g, '&quot;') + '">' + c + '</button>';
         }).join('');
       }
 
       function renderGrid() {
         var el = document.getElementById('grid');
+        var q = (searchTerm || '').toLowerCase().trim();
         var html = [];
         for (var i = 0; i < ITEMS.length; i++) {
           var item = ITEMS[i];
           if (activeCat !== 'Todos' && item.category !== activeCat) continue;
+          if (q && (item.name + ' ' + item.desc + ' ' + item.category).toLowerCase().indexOf(q) === -1) continue;
           var qty = cart[i] || 0;
           var actionHtml = qty > 0
             ? '<div class="qty-box">' +
@@ -369,7 +384,7 @@
               '<div>' +
                 '<div class="card-top"><h4>' + item.name + '</h4>' + (item.tag ? '<span class="tag">' + item.tag + '</span>' : '') + '</div>' +
                 '<p>' + item.desc + '</p>' +
-                '<div class="meta-line">⏱ Tempo estimado: ' + item.duration + ' · ' + item.category + '</div>' +
+                '<div class="meta-line">⏱ ' + item.duration + ' · ' + item.category + '</div>' +
               '</div>' +
               '<div class="card-foot">' +
                 '<span class="price">' + brl(item.price) + '</span>' +
@@ -378,7 +393,18 @@
             '</div>'
           );
         }
+        if (html.length === 0) {
+          html.push('<div class="card" style="grid-column:1/-1;"><p>Nenhum item fixo com "' + q.replace(/</g, '') + '". Use o campo <strong>Não achou o serviço/peça?</strong> logo abaixo para adicionar como Orçamento Técnico Sob Consulta!</p></div>');
+        }
         el.innerHTML = html.join('');
+        updateDock();
+      }
+
+      function renderCustomChips() {
+        var el = document.getElementById('customChips');
+        el.innerHTML = customRequests.map(function(c, idx) {
+          return '<span class="custom-chip">🛠️ ' + c.replace(/</g, '') + ' (Sob Consulta) <button type="button" data-rm-custom="' + idx + '">×</button></span>';
+        }).join('');
         updateDock();
       }
 
@@ -402,35 +428,55 @@
           total += it.price * q;
           lines.push('• ' + q + 'x ' + it.name + ' (' + brl(it.price * q) + ')');
         });
-        return { count: count, total: total, lines: lines };
+        for (var j = 0; j < customRequests.length; j++) {
+          count += 1;
+          lines.push('• [ORÇAMENTO TÉCNICO SOB CONSULTA] ' + customRequests[j]);
+        }
+        return { count: count, total: total, lines: lines, hasCustom: customRequests.length > 0 };
       }
 
       function updateDock() {
         var s = computeCartSummary();
-        document.getElementById('countLabel').textContent = s.count + ' item(ns) selecionado(s)';
-        document.getElementById('totalLabel').textContent = brl(s.total);
+        document.getElementById('countLabel').textContent = s.count + ' item(ns) selecionado(s)' + (s.hasCustom ? ' · inclui Sob Consulta' : '');
+        document.getElementById('totalLabel').textContent = brl(s.total) + (s.hasCustom ? ' + Sob Consulta' : '');
+      }
+
+      function val(id) {
+        var el = document.getElementById(id);
+        return el ? String(el.value || '').trim() : '';
       }
 
       function buildWhatsappPayload() {
         var s = computeCartSummary();
-        var name = (document.getElementById('clientName').value || '').trim() || 'Cliente';
-        var detail = (document.getElementById('vehicleModel').value || '').trim();
-        var note = (document.getElementById('clientNote').value || '').trim();
+        var name = val('clientName') || 'Cliente';
+        var brand = val('vehicleBrand');
+        var model = val('vehicleModel');
+        var year = val('vehicleYear');
+        var plate = val('vehiclePlate');
+        var km = val('vehicleKm');
+        var pay = val('paymentChoice');
+        var note = val('clientNote');
 
+        var vehicleLine = [brand, model, year ? '(' + year + ')' : '', plate ? 'Placa ' + plate : '', km ? 'KM ' + km : ''].filter(Boolean).join(' ');
         var header = MODE === 'oficina'
-          ? 'Olá equipe da ' + COMPANY + '! Montei este orçamento pelo site interativo:'
+          ? 'Olá equipe da ' + COMPANY + '! Montei este orçamento pelo sistema interativo:'
           : MODE === 'cardapio'
             ? 'Olá ' + COMPANY + '! Gostaria de fazer este pedido pelo Cardápio Digital:'
-            : 'Olá ' + COMPANY + '! Quero confirmar este agendamento/orçamento pelo link digital:';
+            : 'Olá ' + COMPANY + '! Quero confirmar este agendamento/orçamento:';
+
+        var rangeText = s.total > 0
+          ? brl(s.total) + ' (faixa estimada ' + brl(s.total * 0.95) + ' a ' + brl(s.total * 1.1) + ')' + (s.hasCustom ? ' + itens Sob Consulta' : '')
+          : 'Orçamento Técnico Sob Consulta';
 
         var parts = [
           header,
           '👤 Cliente: ' + name,
-          detail ? (MODE === 'oficina' ? '🚗 Veículo/Placa: ' : MODE === 'cardapio' ? '📍 Endereço: ' : '✨ Preferência: ') + detail : '',
+          vehicleLine ? (MODE === 'oficina' ? '🚗 Veículo: ' : MODE === 'cardapio' ? '📍 Endereço: ' : '✨ Preferência: ') + vehicleLine : '',
           '🕒 Opção/Horário: ' + selectedSlot,
+          pay ? '💳 Pagamento: ' + pay : '',
           s.lines.length > 0
-            ? NL + '📋 Itens escolhidos:' + NL + s.lines.join(NL) + NL + '💰 Total estimado: ' + brl(s.total)
-            : NL + '💬 Gostaria de consultar disponibilidade e orçamento personalizado.',
+            ? NL + '📋 Itens & Peças:' + NL + s.lines.join(NL) + NL + '💰 Estimativa: ' + rangeText
+            : NL + '💬 Gostaria de consultar disponibilidade e orçamento técnico.',
           note ? '📝 Observação: ' + note : ''
         ].filter(Boolean);
 
@@ -440,8 +486,7 @@
       }
 
       function renderAdminReminders() {
-        var el = document.getElementById('adminRemindersList');
-        el.innerHTML = REMINDERS.map(function(r) {
+        document.getElementById('adminRemindersList').innerHTML = REMINDERS.map(function(r) {
           var waUrl = 'https://wa.me/' + WA_DIGITS + '?text=' + encodeURIComponent(r.message);
           return '<div class="admin-card">' +
             '<div>' +
@@ -461,6 +506,14 @@
         renderGrid();
       });
 
+      var searchEl = document.getElementById('serviceSearchInput');
+      if (searchEl) {
+        searchEl.addEventListener('input', function() {
+          searchTerm = this.value || '';
+          renderGrid();
+        });
+      }
+
       document.getElementById('grid').addEventListener('click', function(ev) {
         var add = ev.target.closest('[data-qa="add-item-btn"]');
         if (add) { changeQty(Number(add.getAttribute('data-idx')), 1); return; }
@@ -468,6 +521,22 @@
         if (inc) { changeQty(Number(inc.getAttribute('data-idx')), 1); return; }
         var dec = ev.target.closest('[data-qa="dec-item-btn"]');
         if (dec) { changeQty(Number(dec.getAttribute('data-idx')), -1); return; }
+      });
+
+      document.getElementById('addCustomPartBtn').addEventListener('click', function() {
+        var inp = document.getElementById('customPartInput');
+        var txt = (inp.value || '').trim();
+        if (!txt) return;
+        customRequests.push(txt);
+        inp.value = '';
+        renderCustomChips();
+      });
+
+      document.getElementById('customChips').addEventListener('click', function(ev) {
+        var rm = ev.target.closest('[data-rm-custom]');
+        if (!rm) return;
+        customRequests.splice(Number(rm.getAttribute('data-rm-custom')), 1);
+        renderCustomChips();
       });
 
       document.getElementById('slots').addEventListener('click', function(ev) {
