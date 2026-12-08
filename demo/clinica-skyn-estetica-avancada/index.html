@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Skyn Estética Avançada — AGENDAPIX PRO · CONFIRMAÇÃO INSTANTÂNEA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B1120;
+      --surface: #131C31;
+      --surface-2: #1B2742;
+      --border: #243352;
+      --border-strong: #32466F;
+      --text: #F8FAFC;
+      --muted: #A3B3CE;
+      --accent: #10B981;
+      --accent-2: #06B6D4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 132px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 16px; }
+    .topbar {
+      position: sticky; top: 12px; z-index: 40;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 13px 18px; border-radius: 18px;
+      background: #111A2E;
+      border: 1px solid var(--border-strong); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; font-weight: 800; font-size: 18px; color: #FFF;
+      box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 36%, transparent);
+    }
+    .brand h1 { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand small { display: block; font-size: 12px; color: var(--muted); }
+    .mode-switch {
+      display: inline-flex; padding: 4px; border-radius: 12px;
+      background: rgba(6, 9, 17, 0.9); border: 1px solid var(--border);
+    }
+    .mode-btn {
+      padding: 7px 13px; border-radius: 9px; border: none; background: transparent;
+      color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s;
+    }
+    .mode-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #FFF;
+      box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 32%, transparent);
+    }
+    .hero {
+      margin-top: 20px; padding: 28px 24px; border-radius: 24px;
+      background: #131C31;
+      border: 1px solid var(--border-strong); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
+    }
+    .hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
+      background: color-mix(in srgb, var(--accent) 16%, transparent); color: #E0F2FE;
+      border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+    }
+    .rating-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; background: rgba(16, 185, 129, 0.14); color: #34D399;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+    .hero h2 { font-size: clamp(24px, 4.4vw, 36px); font-weight: 800; line-height: 1.12; letter-spacing: -0.03em; max-width: 740px; }
+    .hero p { margin-top: 12px; color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 680px; }
+    .info-strip {
+      display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 18px; padding-top: 16px;
+      border-top: 1px solid var(--border); font-size: 12.5px; color: #CBD5E1;
+    }
+    .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+    .trust-card { padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); }
+    .trust-card strong { display: block; font-size: 15px; font-weight: 800; color: #FFF; }
+    .trust-card span { font-size: 11.5px; color: var(--muted); }
+    .panel-box {
+      margin-top: 20px; padding: 20px; border-radius: 22px;
+      background: var(--surface); border: 1px solid var(--border-strong);
+    }
+    .panel-box h3 { font-size: 16px; font-weight: 800; margin-bottom: 10px; }
+    .vehicle-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) { .vehicle-grid { grid-template-columns: repeat(3, 1fr); } }
+    .input, .select {
+      width: 100%; padding: 11px 13px; border-radius: 12px;
+      border: 1px solid var(--border-strong); background: #060911; color: #FFF; font-size: 13.5px; outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--accent); }
+    .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 24px; }
+    .section-head h3 { font-size: 17px; font-weight: 800; }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 6px; scrollbar-width: none; }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .cat-btn.active { background: var(--accent); color: #FFF; border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 10px; }
+    @media (min-width: 680px) { .grid { grid-template-columns: 1fr 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 14px 34px rgba(0, 0, 0, 0.35);
+    }
+    .card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .card h4 { font-size: 15.5px; font-weight: 800; line-height: 1.25; }
+    .tag {
+      font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+      background: color-mix(in srgb, var(--accent) 18%, transparent); color: #BAE6FD;
+    }
+    .card p { font-size: 13px; color: var(--muted); line-height: 1.5; margin-top: 6px; }
+    .meta-line { margin-top: 8px; font-size: 11.5px; color: #94A3B8; font-weight: 600; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .price { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; color: #FFF; }
+    .btn-add {
+      padding: 9px 15px; border-radius: 12px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #FFF; font-weight: 800; font-size: 12.5px;
+    }
+    .qty-box { display: inline-flex; align-items: center; gap: 9px; }
+    .btn-qty {
+      width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--border-strong);
+      background: var(--surface-2); color: #FFF; font-weight: 800; font-size: 15px; cursor: pointer;
+    }
+    .custom-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .custom-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .custom-chip {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.36); color: #FDE68A; font-size: 12px; font-weight: 700;
+    }
+    .custom-chip button { background: none; border: none; color: #FCA5A5; cursor: pointer; font-weight: 800; }
+    .slots { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .slot {
+      padding: 8px 13px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: #E2E8F0; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .slot.active { background: var(--accent); color: #FFF; border-color: var(--accent); }
+    .admin-section { display: none; margin-top: 20px; }
+    .admin-section.visible { display: block; }
+    .client-section.hidden { display: none; }
+    .admin-banner {
+      padding: 22px; border-radius: 22px;
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.14), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(16, 185, 129, 0.34); margin-bottom: 16px;
+    }
+    .admin-card {
+      padding: 16px 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 12px;
+    }
+    .btn-wa-mini {
+      display: inline-flex; align-items: center; gap: 7px; padding: 10px 15px; border-radius: 12px;
+      background: #10B981; color: #052E16; font-weight: 800; font-size: 12.5px; text-decoration: none;
+    }
+    .dock {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      padding: 13px 16px; background: rgba(6, 9, 17, 0.95); backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border-strong);
+    }
+    .dock-inner { max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .dock-total small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .dock-total strong { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .btn-cta {
+      padding: 13px 22px; border-radius: 14px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #FFF;
+      font-weight: 800; font-size: 14px; box-shadow: 0 10px 28px color-mix(in srgb, var(--accent) 34%, transparent);
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80; background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 540px; border-radius: 24px; padding: 24px;
+      background: #0F172A; border: 1px solid var(--border-strong); box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+    }
+    .modal h3 { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+    .summary-pre {
+      white-space: pre-wrap; font-family: inherit; font-size: 13px; line-height: 1.55;
+      background: #060911; border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+      max-height: 220px; overflow-y: auto; color: #E2E8F0;
+    }
+    .pix-box {
+      margin-top: 14px; padding: 12px; border-radius: 14px;
+      background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+    .pix-code { font-family: monospace; font-size: 11px; word-break: break-all; color: #A7F3D0; margin: 6px 0 8px; display: block; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn-wa-primary {
+      flex: 1; text-align: center; padding: 13px 18px; border-radius: 13px;
+      background: #10B981; color: #052E16; font-weight: 800; font-size: 14px; text-decoration: none;
+    }
+    .btn-secondary {
+      padding: 12px 16px; border-radius: 13px; border: 1px solid var(--border-strong);
+      background: var(--surface-2); color: #FFF; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .footer-note { margin-top: 28px; text-align: center; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">C</div>
+        <div>
+          <h1>Clínica Skyn Estética Avançada</h1>
+          <small>Estetica · Uberlândia</small>
+        </div>
+      </div>
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" data-qa="tab-client" id="tabClientBtn">Visão do Cliente</button>
+        <button type="button" class="mode-btn" data-qa="tab-admin" id="tabAdminBtn">Painel da Agenda · Retornos 1-Clique</button>
+      </div>
+    </header>
+
+    <div id="clientView" class="client-section">
+      <section class="hero">
+        <div class="hero-top">
+          <span class="badge">AGENDAPIX PRO · CONFIRMAÇÃO INSTANTÂNEA</span>
+          <span class="rating-pill">5.0 ★ · 310+ clientes atendidos</span>
+        </div>
+        <h2>Skyn Estética Avançada</h2>
+        <p>Cuidados especializados para a sua pele e bem-estar em Uberlândia-MG. Agende seu horário na Rua Bernardo Cupertino, 57, Martins.</p>
+        <div class="trust-grid">
+          <div class="trust-card"><strong>15 segundos</strong><span>Orçamento e envio rápido</span></div>
+          <div class="trust-card"><strong>Pix ou Presencial</strong><span>Sem taxas extras de app</span></div>
+          <div class="trust-card"><strong>Atendimento Local</strong><span>Uberlândia</span></div>
+        </div>
+        <div class="info-strip">
+          <span>📍 Clínica Skyn Estética Avançada,  57,  Rua Bernardo Cupertino,  Martins</span>
+          <span>🕒 Mo-Fr 08:00-19:00; Sa 08:00-14:00</span>
+          <span>📱 WhatsApp Real Integrado</span>
+        </div>
+      </section>
+
+      <section class="panel-box">
+              <h3>🔍 Busca rápida no catálogo</h3>
+              <input id="serviceSearchInput" class="input" placeholder="Digite para filtrar itens ou serviços..." />
+            </section>
+
+      <div class="section-head">
+        <h3>✨ Serviços & Procedimentos</h3>
+        <span style="font-size:12px;color:var(--muted)">Clique em quantos itens quiser — o total soma na hora</span>
+      </div>
+      <div id="cats" class="cats"></div>
+      <div id="grid" class="grid"></div>
+
+      <!-- BUSCA & ORÇAMENTO INTELIGENTE ("OUTRO SERVIÇO OU PEÇA ESPECÍFICA") -->
+      <section class="panel-box" style="border-color: #D97706;">
+        <h3>🧠 Outro Serviço ou Peça Específica (Orçamento Técnico Sob Consulta)</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.5;">Precisa de algo fora da lista? Digite abaixo que enviamos como Orçamento Sob Consulta no WhatsApp!</p>
+        <div class="custom-row">
+          <input id="customPartInput" class="input" style="flex:1;min-width:220px;" placeholder="Ex: Pacote personalizado, avaliação específica ou dúvida..." />
+          <button type="button" id="addCustomPartBtn" class="btn-add" style="padding:11px 18px;">+ Adicionar ao Orçamento</button>
+        </div>
+        <div id="customChips" class="custom-chips"></div>
+      </section>
+
+      <section class="panel-box">
+        <h3>📅 Escolha o Horário, Profissional e seus dados</h3>
+        <div class="slots" id="slots">
+          <button type="button" class="slot active" data-slot="Hoje · 15:00">Hoje · 15:00</button>
+                 <button type="button" class="slot" data-slot="Hoje · 16:30">Hoje · 16:30</button>
+                 <button type="button" class="slot" data-slot="Amanhã · 08:30">Amanhã · 08:30</button>
+                 <button type="button" class="slot" data-slot="Amanhã · 10:30">Amanhã · 10:30</button>
+                 <button type="button" class="slot" data-slot="Amanhã · 14:30">Amanhã · 14:30</button>
+        </div>
+        <div class="vehicle-grid">
+          <input id="clientName" class="input" placeholder="Seu nome completo" />
+          <input id="vehicleModel" class="input" placeholder="Preferência de profissional (opcional)" />
+          <input id="clientNote" class="input" placeholder="Observação opcional" />
+        </div>
+      </section>
+    </div>
+
+    <div id="adminView" class="admin-section">
+      <div class="admin-banner">
+        <span class="badge" style="margin-bottom:10px;">⚡ PAINEL DO GESTOR · AUTOMAÇÃO DE RETORNO</span>
+        <h2 style="font-size:22px;font-weight:800;margin-bottom:6px;">Reduza faltas e traga clientes de volta com lembretes no WhatsApp em 1 clique</h2>
+        <p style="font-size:13.5px;color:#CBD5E1;line-height:1.5;">
+          Veja como a equipe da <strong>Clínica Skyn Estética Avançada</strong> acompanha clientes recorrentes e dispara lembretes personalizados no WhatsApp com 1 clique.
+        </p>
+      </div>
+      <div id="adminRemindersList"></div>
+    </div>
+
+    <p class="footer-note">Aplicação interativa sob medida para <strong>Clínica Skyn Estética Avançada</strong> · @mac.automacao29 · Tecnologia ApexCorp OS</p>
+  </div>
+
+  <div class="dock">
+    <div class="dock-inner">
+      <div class="dock-total">
+        <small id="countLabel">0 item(ns) selecionado(s)</small>
+        <strong id="totalLabel">R$ 0,00</strong>
+      </div>
+      <button type="button" id="sendBtn" class="btn-cta">Confirmar Agendamento no WhatsApp →</button>
+    </div>
+  </div>
+
+  <div id="checkoutModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>✅ Resumo Pronto para WhatsApp</h3>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Confira o orçamento completo abaixo e clique para enviar direto no WhatsApp da <strong>Clínica Skyn Estética Avançada</strong>:</p>
+      <pre id="modalSummaryText" class="summary-pre"></pre>
+      <div class="pix-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:#34D399;">
+          <span>⚡ Pix Copia e Cola (Reserva/Sinal EMVCo)</span>
+          <span>Chave: 03039213237</span>
+        </div>
+        <code id="pixCopyCode" class="pix-code">00020126650014br.gov.bcb.pix0111030392132370228CLINICA SKYN ESTETICA AVANCA5204000053039865406180.005802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOCLINICAS630437FA</code>
+        <button type="button" id="copyPixBtn" class="btn-secondary" style="padding:7px 12px;font-size:12px;">Copiar Código Pix</button>
+      </div>
+      <div class="modal-actions">
+        <a id="waDirectLink" href="https://wa.me/553432139138" target="_blank" rel="noopener noreferrer" class="btn-wa-primary">Abrir no WhatsApp da Empresa →</a>
+        <button type="button" id="closeModalBtn" class="btn-secondary">Voltar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var NL = String.fromCharCode(10);
+      var ITEMS = [{"name":"Limpeza de Pele Profunda","desc":"Protocolo completo de higienização, esfoliação, extração de cravos e hidratação para revitalizar a pele do rosto.","price":180,"duration":"60 min","category":"Rosto","tag":"Mais procurado"},{"name":"Drenagem Linfática Facial","desc":"Massagem manual que reduz inchaços, melhora a circulação e promove um efeito lifting natural e imediato.","price":150,"duration":"50 min","category":"Rosto"},{"name":"Drenagem Linfática Corporal","desc":"Técnica terapêutica para eliminação de toxinas, redução de edemas e modelagem da silhueta corporal.","price":220,"duration":"60 min","category":"Corpo"},{"name":"Massagem Modeladora","desc":"Massagem intensa focada na redução de medidas e combate à celulite, associada a manobras específicas de modelagem.","price":200,"duration":"50 min","category":"Corpo"},{"name":"Microagulhamento Facial","desc":"Tratamento de indução de colágeno para suavizar cicatrizes de acne, linhas de expressão e melhorar a textura da pele.","price":350,"duration":"70 min","category":"Rosto","tag":"Avançado"},{"name":"Peeling Químico","desc":"Renovação celular profunda para tratamento de manchas, melasma e rejuvenescimento cutâneo.","price":280,"duration":"60 min","category":"Rosto"},{"name":"Radiofrequência Facial","desc":"Tecnologia de aquecimento profundo que estimula a produção de colágeno e elastina para flacidez facial.","price":320,"duration":"60 min","category":"Rosto","tag":"Tecnologia"},{"name":"Radiofrequência Corporal","desc":"Tratamento não invasivo para redução de flacidez corporal e melhoria do contorno corporal.","price":350,"duration":"60 min","category":"Corpo","tag":"Tecnologia"}];
+      var REMINDERS = [{"client":"Juliana Alves · Retorno 30 dias","detail":"Último atendimento concluído há 28 dias","due":"Janela de retorno","message":"Oi Juliana! Aqui é da Clínica Skyn Estética Avançada ✨ Já completou quase 1 mês do seu último atendimento — separei horários especiais essa semana pra você!"},{"client":"Pedro Lucas · Confirmação Amanhã","detail":"Lembrete automático 24h antes","due":"Confirmar presença","message":"Olá Pedro! Passando pra confirmar seu horário na Clínica Skyn Estética Avançada amanhã às 10h00. Tudo certinho?"}];
+      var WA_DIGITS = "553432139138";
+      var COMPANY = "Clínica Skyn Estética Avançada";
+      var MODE = "agendamento";
+      var cart = {};
+      var customRequests = [];
+      var activeCat = 'Todos';
+      var searchTerm = '';
+      var selectedSlot = "Hoje · 15:00";
+
+      function brl(v) {
+        return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      }
+
+      function renderCats() {
+        var seen = {};
+        var cats = ['Todos'];
+        for (var i = 0; i < ITEMS.length; i++) {
+          if (!seen[ITEMS[i].category]) {
+            seen[ITEMS[i].category] = true;
+            cats.push(ITEMS[i].category);
+          }
+        }
+        document.getElementById('cats').innerHTML = cats.map(function(c) {
+          return '<button type="button" class="cat-btn ' + (c === activeCat ? 'active' : '') + '" data-cat="' + c.replace(/"/g, '&quot;') + '">' + c + '</button>';
+        }).join('');
+      }
+
+      function renderGrid() {
+        var el = document.getElementById('grid');
+        var q = (searchTerm || '').toLowerCase().trim();
+        var html = [];
+        for (var i = 0; i < ITEMS.length; i++) {
+          var item = ITEMS[i];
+          if (activeCat !== 'Todos' && item.category !== activeCat) continue;
+          if (q && (item.name + ' ' + item.desc + ' ' + item.category).toLowerCase().indexOf(q) === -1) continue;
+          var qty = cart[i] || 0;
+          var actionHtml = qty > 0
+            ? '<div class="qty-box">' +
+                '<button type="button" class="btn-qty" data-qa="dec-item-btn" data-idx="' + i + '">−</button>' +
+                '<strong>' + qty + '</strong>' +
+                '<button type="button" class="btn-qty" data-qa="inc-item-btn" data-idx="' + i + '">+</button>' +
+              '</div>'
+            : '<button type="button" class="btn-add" data-qa="add-item-btn" data-idx="' + i + '" data-item-name="' + item.name.replace(/"/g, '&quot;') + '">+ Adicionar</button>';
+          html.push(
+            '<div class="card ' + (qty > 0 ? 'selected' : '') + '" data-qa="service-card">' +
+              '<div>' +
+                '<div class="card-top"><h4>' + item.name + '</h4>' + (item.tag ? '<span class="tag">' + item.tag + '</span>' : '') + '</div>' +
+                '<p>' + item.desc + '</p>' +
+                '<div class="meta-line">⏱ ' + item.duration + ' · ' + item.category + '</div>' +
+              '</div>' +
+              '<div class="card-foot">' +
+                '<span class="price">' + brl(item.price) + '</span>' +
+                actionHtml +
+              '</div>' +
+            '</div>'
+          );
+        }
+        if (html.length === 0) {
+          html.push('<div class="card" style="grid-column:1/-1;"><p>Nenhum item fixo com "' + q.replace(/</g, '') + '". Use o campo <strong>Não achou o serviço/peça?</strong> logo abaixo para adicionar como Orçamento Técnico Sob Consulta!</p></div>');
+        }
+        el.innerHTML = html.join('');
+        updateDock();
+      }
+
+      function renderCustomChips() {
+        var el = document.getElementById('customChips');
+        el.innerHTML = customRequests.map(function(c, idx) {
+          return '<span class="custom-chip">🛠️ ' + c.replace(/</g, '') + ' (Sob Consulta) <button type="button" data-rm-custom="' + idx + '">×</button></span>';
+        }).join('');
+        updateDock();
+      }
+
+      function changeQty(idx, delta) {
+        var next = Math.max(0, (cart[idx] || 0) + delta);
+        if (next === 0) delete cart[idx];
+        else cart[idx] = next;
+        renderGrid();
+      }
+
+      function computeCartSummary() {
+        var count = 0;
+        var total = 0;
+        var lines = [];
+        Object.keys(cart).forEach(function(k) {
+          var idx = Number(k);
+          var q = cart[k];
+          var it = ITEMS[idx];
+          if (!it || !q) return;
+          count += q;
+          total += it.price * q;
+          lines.push('• ' + q + 'x ' + it.name + ' (' + brl(it.price * q) + ')');
+        });
+        for (var j = 0; j < customRequests.length; j++) {
+          count += 1;
+          lines.push('• [ORÇAMENTO TÉCNICO SOB CONSULTA] ' + customRequests[j]);
+        }
+        return { count: count, total: total, lines: lines, hasCustom: customRequests.length > 0 };
+      }
+
+      function updateDock() {
+        var s = computeCartSummary();
+        document.getElementById('countLabel').textContent = s.count + ' item(ns) selecionado(s)' + (s.hasCustom ? ' · inclui Sob Consulta' : '');
+        document.getElementById('totalLabel').textContent = brl(s.total) + (s.hasCustom ? ' + Sob Consulta' : '');
+      }
+
+      function val(id) {
+        var el = document.getElementById(id);
+        return el ? String(el.value || '').trim() : '';
+      }
+
+      function buildWhatsappPayload() {
+        var s = computeCartSummary();
+        var name = val('clientName') || 'Cliente';
+        var brand = val('vehicleBrand');
+        var model = val('vehicleModel');
+        var year = val('vehicleYear');
+        var plate = val('vehiclePlate');
+        var km = val('vehicleKm');
+        var pay = val('paymentChoice');
+        var note = val('clientNote');
+
+        var vehicleLine = [brand, model, year ? '(' + year + ')' : '', plate ? 'Placa ' + plate : '', km ? 'KM ' + km : ''].filter(Boolean).join(' ');
+        var header = MODE === 'oficina'
+          ? 'Olá equipe da ' + COMPANY + '! Montei este orçamento pelo sistema interativo:'
+          : MODE === 'cardapio'
+            ? 'Olá ' + COMPANY + '! Gostaria de fazer este pedido pelo Cardápio Digital:'
+            : 'Olá ' + COMPANY + '! Quero confirmar este agendamento/orçamento:';
+
+        var rangeText = s.total > 0
+          ? brl(s.total) + ' (faixa estimada ' + brl(s.total * 0.95) + ' a ' + brl(s.total * 1.1) + ')' + (s.hasCustom ? ' + itens Sob Consulta' : '')
+          : 'Orçamento Técnico Sob Consulta';
+
+        var parts = [
+          header,
+          '👤 Cliente: ' + name,
+          vehicleLine ? (MODE === 'oficina' ? '🚗 Veículo: ' : MODE === 'cardapio' ? '📍 Endereço: ' : '✨ Preferência: ') + vehicleLine : '',
+          '🕒 Opção/Horário: ' + selectedSlot,
+          pay ? '💳 Pagamento: ' + pay : '',
+          s.lines.length > 0
+            ? NL + '📋 Itens & Peças:' + NL + s.lines.join(NL) + NL + '💰 Estimativa: ' + rangeText
+            : NL + '💬 Gostaria de consultar disponibilidade e orçamento técnico.',
+          note ? '📝 Observação: ' + note : ''
+        ].filter(Boolean);
+
+        var text = parts.join(NL);
+        var url = 'https://wa.me/' + WA_DIGITS + '?text=' + encodeURIComponent(text);
+        return { text: text, url: url };
+      }
+
+      function renderAdminReminders() {
+        document.getElementById('adminRemindersList').innerHTML = REMINDERS.map(function(r) {
+          var waUrl = 'https://wa.me/' + WA_DIGITS + '?text=' + encodeURIComponent(r.message);
+          return '<div class="admin-card">' +
+            '<div>' +
+              '<div style="font-size:14.5px;font-weight:800;">' + r.client + '</div>' +
+              '<div style="font-size:12.5px;color:#94A3B8;margin-top:3px;">' + r.detail + ' · <strong style="color:#34D399">' + r.due + '</strong></div>' +
+            '</div>' +
+            '<a class="btn-wa-mini" data-qa="admin-remind-btn" href="' + waUrl + '" target="_blank" rel="noopener noreferrer">📲 Disparar Aviso no WhatsApp →</a>' +
+          '</div>';
+        }).join('');
+      }
+
+      document.getElementById('cats').addEventListener('click', function(ev) {
+        var btn = ev.target.closest('[data-cat]');
+        if (!btn) return;
+        activeCat = btn.getAttribute('data-cat') || 'Todos';
+        renderCats();
+        renderGrid();
+      });
+
+      var searchEl = document.getElementById('serviceSearchInput');
+      if (searchEl) {
+        searchEl.addEventListener('input', function() {
+          searchTerm = this.value || '';
+          renderGrid();
+        });
+      }
+
+      document.getElementById('grid').addEventListener('click', function(ev) {
+        var add = ev.target.closest('[data-qa="add-item-btn"]');
+        if (add) { changeQty(Number(add.getAttribute('data-idx')), 1); return; }
+        var inc = ev.target.closest('[data-qa="inc-item-btn"]');
+        if (inc) { changeQty(Number(inc.getAttribute('data-idx')), 1); return; }
+        var dec = ev.target.closest('[data-qa="dec-item-btn"]');
+        if (dec) { changeQty(Number(dec.getAttribute('data-idx')), -1); return; }
+      });
+
+      document.getElementById('addCustomPartBtn').addEventListener('click', function() {
+        var inp = document.getElementById('customPartInput');
+        var txt = (inp.value || '').trim();
+        if (!txt) return;
+        customRequests.push(txt);
+        inp.value = '';
+        renderCustomChips();
+      });
+
+      document.getElementById('customChips').addEventListener('click', function(ev) {
+        var rm = ev.target.closest('[data-rm-custom]');
+        if (!rm) return;
+        customRequests.splice(Number(rm.getAttribute('data-rm-custom')), 1);
+        renderCustomChips();
+      });
+
+      document.getElementById('slots').addEventListener('click', function(ev) {
+        var btn = ev.target.closest('[data-slot]');
+        if (!btn) return;
+        document.querySelectorAll('#slots .slot').forEach(function(x) { x.classList.remove('active'); });
+        btn.classList.add('active');
+        selectedSlot = btn.getAttribute('data-slot') || selectedSlot;
+      });
+
+      document.getElementById('sendBtn').addEventListener('click', function() {
+        var built = buildWhatsappPayload();
+        document.getElementById('modalSummaryText').textContent = built.text;
+        document.getElementById('waDirectLink').setAttribute('href', built.url);
+        document.getElementById('checkoutModal').classList.add('open');
+      });
+
+      document.getElementById('closeModalBtn').addEventListener('click', function() {
+        document.getElementById('checkoutModal').classList.remove('open');
+      });
+
+      document.getElementById('copyPixBtn').addEventListener('click', function() {
+        var code = document.getElementById('pixCopyCode').textContent || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).catch(function() {});
+        }
+        this.textContent = '✅ Código Pix Copiado!';
+      });
+
+      document.getElementById('tabClientBtn').addEventListener('click', function() {
+        this.classList.add('active');
+        document.getElementById('tabAdminBtn').classList.remove('active');
+        document.getElementById('clientView').classList.remove('hidden');
+        document.getElementById('adminView').classList.remove('visible');
+      });
+
+      document.getElementById('tabAdminBtn').addEventListener('click', function() {
+        this.classList.add('active');
+        document.getElementById('tabClientBtn').classList.remove('active');
+        document.getElementById('clientView').classList.add('hidden');
+        document.getElementById('adminView').classList.add('visible');
+      });
+
+      renderCats();
+      renderGrid();
+      renderAdminReminders();
+    })();
+  </script>
+</body>
+</html>
