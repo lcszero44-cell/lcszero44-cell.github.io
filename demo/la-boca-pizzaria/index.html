@@ -237,8 +237,8 @@
           <span class="badge">CARDÁPIO DIGITAL PIX · FORNO ARTESANAL</span>
           <span class="rating-pill">4.9 ★ · 520+ pedidos avaliados em Uberlândia</span>
         </div>
-        <h2>La Boca Pizzaria: Sabor Autêntico de Uberlândia com Entrega Rápida</h2>
-        <p>Peça sua pizza favorita com qualidade premium e agilidade. Pedidos simples via WhatsApp e Pix.</p>
+        <h2>Sabores que Fazem História</h2>
+        <p>A melhor pizza de Uberlândia, entregue na sua casa ou no local do evento.</p>
         <div class="trust-grid">
           <div class="trust-card"><strong>15 segundos</strong><span>Orçamento e envio rápido</span></div>
           <div class="trust-card"><strong>Pix ou Presencial</strong><span>Sem taxas extras de app</span></div>
@@ -324,7 +324,7 @@
           <span>⚡ Pix Copia e Cola (Reserva/Sinal EMVCo)</span>
           <span>Chave: 03039213237</span>
         </div>
-        <code id="pixCopyCode" class="pix-code">00020126530014br.gov.bcb.pix0111030392132370216LA BOCA PIZZARIA520400005303986540548.905802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOLABOCAPI630420A7</code>
+        <code id="pixCopyCode" class="pix-code">00020126530014br.gov.bcb.pix0111030392132370216LA BOCA PIZZARIA520400005303986540545.905802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOLABOCAPI63048C06</code>
         <button type="button" id="copyPixBtn" class="btn-secondary" style="padding:7px 12px;font-size:12px;">Copiar Código Pix</button>
       </div>
       <div class="modal-actions">
@@ -337,7 +337,7 @@
   <script>
     (function() {
       var NL = String.fromCharCode(10);
-      var ITEMS = [{"name":"Pizza Calabresa Tradicional","desc":"Massa crocante, molho de tomate artesanal e calabresa selecionada. Clássico imbatível.","price":48.9,"duration":"35 min","category":"Pizzas","tag":"Mais Vendida"},{"name":"Pizza Mussarela Premium","desc":"Mussarela de alta qualidade derretida sobre base perfeita. Simplicidade no sabor.","price":45.5,"duration":"30 min","category":"Pizzas","tag":"Clássico"},{"name":"Pizza Portuguesa Gourmet","desc":"O sabor tradicional elevado: presunto, ovos, cebola e azeitonas selecionadas.","price":52.9,"duration":"40 min","category":"Pizzas","tag":"Especial"},{"name":"Refrigerante Lata (2L)","desc":"Opções Coca-Cola, Guaraná ou Soda. Refrescância garantida para acompanhar.","price":9,"duration":"10 min","category":"Bebidas","tag":"Acompanhamento"},{"name":"Coxinha de Frango (Unid.)","desc":"Massa crocante recheada com frango temperado. Perfeita para petiscar.","price":12,"duration":"25 min","category":"Salgados","tag":"Petisco"},{"name":"Combo Família (2 Pizzas M + 2 Refri)","desc":"O melhor custo-benefício! Duas pizzas médias e dois refrigerantes. Ideal para compartilhar.","price":135,"duration":"45 min","category":"Combos","tag":"Economia"},{"name":"Pizza Sob Consulta (Tamanho Grande)","desc":"Monte sua pizza dos sonhos! Consulte nosso cardápio completo e solicite orçamento via WhatsApp.","price":75,"duration":"50 min","category":"Personalizados","tag":"Sob Consulta"},{"name":"Entrega Expressa (Taxa Fixa)","desc":"Garantia de agilidade. Taxa fixa para entrega em Uberlândia. Consulte áreas de cobertura.","price":15,"duration":"Variável","category":"Serviços","tag":"Logística"}];
+      var ITEMS = [{"name":"Pizza Margherita Clássica","desc":"Molho de tomate artesanal, muçarela fresca e manjericão italiano.","price":45.9,"duration":"20 min","category":"Pizzas Tradicionais","tag":"Best-seller"},{"name":"Pizza Pepperoni Defumado","desc":"Camadas de pepperoni premium, queijo mozarela e um toque defumado especial.","price":58.9,"duration":"22 min","category":"Pizzas Premium","tag":"Novo"},{"name":"Pizza Vegetariana Colorida","desc":"Abobrinha, pimentão, milho e ervilha sobre leite de coco cremoso.","price":52.9,"duration":"25 min","category":"Pizzas Especiais","tag":"Vegano"},{"name":"Pizza Frango com Catupiry","desc":"Frango desfiado ao molho branco com catupiry derretido e ervas finas.","price":55.9,"duration":"22 min","category":"Pizzas Especiais","tag":"Família"},{"name":"Pizza Chocolate com Morango","desc":"Base de chocolate ao leite, morangos frescos e calda de chocolate branco.","price":48.9,"duration":"18 min","category":"Sobremesas","tag":"Doces"},{"name":"Porção de Pão de Alho","desc":"Pão francês artesanal com alho especial e queijo gratinado.","price":22.9,"duration":"10 min","category":"Aperitivos","tag":"Compartilhar"},{"name":"Refrigerante Lata 600ml","desc":"Escolha entre Coca-Cola, Guaraná ou Sprite.","price":9,"duration":"Imediato","category":"Bebidas","tag":"Refresh"},{"name":"Salada Caesar Premium","desc":"Alface romana, croutons caseiros, parmesão e molho Caesar encorpado.","price":38.9,"duration":"15 min","category":"Saladas","tag":"Leve"}];
       var REMINDERS = [{"client":"Fernanda Costa · Cliente VIP (6 pedidos)","detail":"Costuma pedir sexta à noite · Borda Catupiry","due":"Cupom 10% Pix","message":"Oi Fernanda! Aqui é da La Boca Pizzaria 🍕 Hoje liberamos entrega grátis + 10% no Pix pedindo direto pelo nosso cardápio digital. Quer que eu já separe a sua favorita?"},{"client":"Marcos Henrique · Santa Mônica","detail":"Último pedido há 12 dias · Combo Família","due":"Recompra ativa","message":"Fala Marcos! Bateu vontade hoje? Aqui na La Boca Pizzaria o forno já está aceso e o Combo Família tá saindo com refrigerante 2L incluso pedindo direto por aqui!"}];
       var WA_DIGITS = "5591993045153";
       var COMPANY = "La Boca Pizzaria";
