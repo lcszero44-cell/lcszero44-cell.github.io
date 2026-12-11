@@ -237,8 +237,8 @@
           <span class="badge">CARDÁPIO DIGITAL PIX · FORNO ARTESANAL</span>
           <span class="rating-pill">4.9 ★ · 520+ pedidos avaliados em Uberlândia</span>
         </div>
-        <h2>Koichi Restaurante: Sabor Autêntico de Uberlândia com Tecnologia de Ponta</h2>
-        <p>Peça online, agende sua mesa ou receba em casa. Experiência premium com agilidade e facilidade no seu celular.</p>
+        <h2>Koichi Restaurante</h2>
+        <p>Sabor autêntico e atendimento de excelência no coração de Uberlândia-MG.</p>
         <div class="trust-grid">
           <div class="trust-card"><strong>15 segundos</strong><span>Orçamento e envio rápido</span></div>
           <div class="trust-card"><strong>Pix ou Presencial</strong><span>Sem taxas extras de app</span></div>
@@ -324,7 +324,7 @@
           <span>⚡ Pix Copia e Cola (Reserva/Sinal EMVCo)</span>
           <span>Chave: 03039213237</span>
         </div>
-        <code id="pixCopyCode" class="pix-code">00020126550014br.gov.bcb.pix0111030392132370218KOICHI RESTAURANTE520400005303986540558.905802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOKOICHIRE6304093E</code>
+        <code id="pixCopyCode" class="pix-code">00020126550014br.gov.bcb.pix0111030392132370218KOICHI RESTAURANTE520400005303986540559.905802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOKOICHIRE63042BBE</code>
         <button type="button" id="copyPixBtn" class="btn-secondary" style="padding:7px 12px;font-size:12px;">Copiar Código Pix</button>
       </div>
       <div class="modal-actions">
@@ -337,7 +337,7 @@
   <script>
     (function() {
       var NL = String.fromCharCode(10);
-      var ITEMS = [{"name":"Pizza Clássica Grande (30cm)","desc":"Massa crocante, molho artesanal e seus recheios favoritos. Perfeita para compartilhar.","price":58.9,"duration":"30-45 min","category":"Pizzaria","tag":"Mais Vendida"},{"name":"Prato Executivo do Dia","desc":"Opção completa e balanceada, trocando diariamente. Ideal para almoço rápido e saboroso.","price":34.5,"duration":"20 min","category":"Almoço","tag":"Economia"},{"name":"Sushi Combo (12 peças)","desc":"Seleção premium de sushis frescos, preparados com ingredientes selecionados.","price":79.9,"duration":"40-55 min","category":"Japonesa","tag":"Premium"},{"name":"Combo Família (Pizza + Refri)","desc":"Pacote ideal para a família: 2 pizzas médias + 2 refrigerantes. Preço especial Uberlândia.","price":149.9,"duration":"45-60 min","category":"Promoção","tag":"Família"},{"name":"Mesa para 4 Pessoas (Reserva)","desc":"Agendamento fácil para jantar ou almoço no restaurante. Confirmação via WhatsApp/Pix.","price":49.9,"duration":"15s (Agendamento)","category":"Reservas","tag":"Agendamento Rápido"},{"name":"Sob Consulta (Eventos/Delivery Grande)","desc":"Para pedidos corporativos ou eventos maiores. Orçamento personalizado via link direto.","price":49.9,"duration":"Sob Consulta","category":"Eventos","tag":"Orçamento Personal"},{"name":"Bebidas Variadas (Refrigerante/Suco)","desc":"Refresque sua refeição com nossas opções geladas. Entrega rápida.","price":12.9,"duration":"30 min","category":"Bebidas","tag":"Complemento"},{"name":"Sobremesa Especial do Dia","desc":"Finalize com um toque doce. Consulte o cardápio diário no app/site.","price":24.9,"duration":"35 min","category":"Sobremesa","tag":"Doce"}];
+      var ITEMS = [{"name":"Rodízio de Pizzas","desc":"Mais de 40 sabores de pizzas assadas no forno a lenha, com rodízio completo de massas tradicionais e especiais.","price":59.9,"duration":"120 min","category":"Rodízio","tag":"Mais Pedido"},{"name":"Prato Executivo","desc":"Almoço completo com arroz, feijão, farofa, salada, proteína à escolha e sobremesa.","price":34.9,"duration":"45 min","category":"Almoço","tag":"Executivo"},{"name":"Sob Consulta - Eventos","desc":"Buffet e cardápio personalizado para aniversários, casamentos e eventos corporativos em Uberlândia.","price":49.9,"duration":"Sob consulta","category":"Eventos","tag":"Sob Consulta"},{"name":"Delivery Uberlândia","desc":"Entrega rápida de pizzas e pratos prontos para toda a cidade com embalagem térmica.","price":49.9,"duration":"40 min","category":"Delivery","tag":"Grátis acima de R$"},{"name":"Combo Família","desc":"2 pizzas médias, 2 refrigerantes 2L e 1 sobremesa para compartilhar em casa.","price":89.9,"duration":"45 min","category":"Combo","tag":"Economia"},{"name":"Happy Hour","desc":"Porções especiais e drinks com preço promocional de segunda a sexta, das 17h às 20h.","price":24.9,"duration":"180 min","category":"Bebidas","tag":"Promoção"},{"name":"Sobremesa da Casa","desc":"Torta de chocolate, pudim de leite ou petit gateau com sorvete.","price":18.9,"duration":"15 min","category":"Sobremesa","tag":"Caseira"},{"name":"Reserva de Mesa","desc":"Garanta seu lugar no Koichi Restaurante com atendimento prioritário e mesa preparada.","price":49.9,"duration":"10 min","category":"Reserva","tag":"Grátis"}];
       var REMINDERS = [{"client":"Fernanda Costa · Cliente VIP (6 pedidos)","detail":"Costuma pedir sexta à noite · Borda Catupiry","due":"Cupom 10% Pix","message":"Oi Fernanda! Aqui é da Koichi Restaurante 🍕 Hoje liberamos entrega grátis + 10% no Pix pedindo direto pelo nosso cardápio digital. Quer que eu já separe a sua favorita?"},{"client":"Marcos Henrique · Santa Mônica","detail":"Último pedido há 12 dias · Combo Família","due":"Recompra ativa","message":"Fala Marcos! Bateu vontade hoje? Aqui na Koichi Restaurante o forno já está aceso e o Combo Família tá saindo com refrigerante 2L incluso pedindo direto por aqui!"}];
       var WA_DIGITS = "553432356056";
       var COMPANY = "Koichi Restaurante";
