@@ -237,8 +237,8 @@
           <span class="badge">CARDÁPIO DIGITAL PIX · FORNO ARTESANAL</span>
           <span class="rating-pill">4.9 ★ · 520+ pedidos avaliados em Uberlândia</span>
         </div>
-        <h2>Koichi Restaurante - Sabores Autênticos em Uberlândia</h2>
-        <p>Pizzaria e Restaurante familiar com entrega rápida e cardápio variado para o seu dia a dia.</p>
+        <h2>Koichi Restaurante: Sabor Autêntico de Uberlândia com Tecnologia de Ponta</h2>
+        <p>Peça online, agende sua mesa ou receba em casa. Experiência premium com agilidade e facilidade no seu celular.</p>
         <div class="trust-grid">
           <div class="trust-card"><strong>15 segundos</strong><span>Orçamento e envio rápido</span></div>
           <div class="trust-card"><strong>Pix ou Presencial</strong><span>Sem taxas extras de app</span></div>
@@ -324,7 +324,7 @@
           <span>⚡ Pix Copia e Cola (Reserva/Sinal EMVCo)</span>
           <span>Chave: 03039213237</span>
         </div>
-        <code id="pixCopyCode" class="pix-code">00020126550014br.gov.bcb.pix0111030392132370218KOICHI RESTAURANTE520400005303986540545.905802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOKOICHIRE630421BF</code>
+        <code id="pixCopyCode" class="pix-code">00020126550014br.gov.bcb.pix0111030392132370218KOICHI RESTAURANTE520400005303986540558.905802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOKOICHIRE6304093E</code>
         <button type="button" id="copyPixBtn" class="btn-secondary" style="padding:7px 12px;font-size:12px;">Copiar Código Pix</button>
       </div>
       <div class="modal-actions">
@@ -337,7 +337,7 @@
   <script>
     (function() {
       var NL = String.fromCharCode(10);
-      var ITEMS = [{"name":"Pizza Margherita Clássica","desc":"Mussarela fresca, molho de tomate artesanal e manjericão selecionado em massa fina crocante.","price":45.9,"duration":"25 min","category":"Pizzas","tag":"Best-seller"},{"name":"Pizza Pepperoni Defumada","desc":"Pepperoni premium, queijo mussarela, cebola roxa e um toque especial de defumação líquida.","price":52.9,"duration":"25 min","category":"Pizzas","tag":"Premium"},{"name":"Risoto de Frango ao Molho Branco","desc":"Arroz arbóreo cremoso com pedaços de peito de frango grelhado e finalização com queijo parmesão.","price":48.9,"duration":"35 min","category":"Pratos Quentes","tag":"Chef's Choice"},{"name":"Lasanha à Bolonhesa","desc":"Camadas de massa fresca, molho de tomate encorpado e queijo gratinado no forno.","price":46.9,"duration":"30 min","category":"Pratos Quentes","tag":"Família"},{"name":"Salada Caesar Premium","desc":"Alface romana crocante, croutons caseiros, parmesão shaved e molho Caesar encorpado.","price":38.9,"duration":"15 min","category":"Saladas","tag":"Leve"},{"name":"Espetinho de Picanha","desc":"Picanha em cubos marinada no alho e ervas, grelhada na brasa e servida com arroz e farofa.","price":58.9,"duration":"40 min","category":"Aperitivos","tag":"Gourmet"},{"name":"Porção de Batata Frita Artesanal","desc":"Batata em tiras grossas, duplamente frita para crocância, servida com molhos especiais.","price":28.9,"duration":"10 min","category":"Aperitivos","tag":"Compartilhar"},{"name":"Tiramisú Clássico","desc":"Savoiardi molhados em café expresso, mascarpone cremoso e cacau em pó final.","price":22.9,"duration":"5 min","category":"Sobremesas","tag":"Favorito"}];
+      var ITEMS = [{"name":"Pizza Clássica Grande (30cm)","desc":"Massa crocante, molho artesanal e seus recheios favoritos. Perfeita para compartilhar.","price":58.9,"duration":"30-45 min","category":"Pizzaria","tag":"Mais Vendida"},{"name":"Prato Executivo do Dia","desc":"Opção completa e balanceada, trocando diariamente. Ideal para almoço rápido e saboroso.","price":34.5,"duration":"20 min","category":"Almoço","tag":"Economia"},{"name":"Sushi Combo (12 peças)","desc":"Seleção premium de sushis frescos, preparados com ingredientes selecionados.","price":79.9,"duration":"40-55 min","category":"Japonesa","tag":"Premium"},{"name":"Marmita Caseira Completa","desc":"Refeição completa com proteína, acompanhamento e salada. Sabor caseiro garantido.","price":39.9,"duration":"35 min","category":"Delivery","tag":"Conforto"},{"name":"Agendamento de Mesa (Jantar)","desc":"Reserve sua mesa com antecedência. Fluxo rápido via WhatsApp para garantir seu horário.","price":49.9,"duration":"2 min","category":"Reservas","tag":"Agilidade"},{"name":"Bebidas Artesanais Selecionadas","desc":"Cervejas locais, refrigerantes e sucos naturais para acompanhar seu pedido.","price":18,"duration":"15 min","category":"Bebidas","tag":"Refrescante"},{"name":"Kit Família (Pizza + Bebida)","desc":"Combo especial para compartilhar: 1 Pizza Grande + 2 Bebidas. Melhor custo-benefício.","price":119.9,"duration":"40 min","category":"Combos","tag":"Oferta"},{"name":"Sob Consulta (Eventos/Grandes Pedidos)","desc":"Orçamentos personalizados para festas, eventos corporativos ou pedidos acima de 30 unidades. Fale conosco!","price":49.9,"duration":"Sob Consulta","category":"Eventos","tag":"Personalizado"}];
       var REMINDERS = [{"client":"Fernanda Costa · Cliente VIP (6 pedidos)","detail":"Costuma pedir sexta à noite · Borda Catupiry","due":"Cupom 10% Pix","message":"Oi Fernanda! Aqui é da Koichi Restaurante 🍕 Hoje liberamos entrega grátis + 10% no Pix pedindo direto pelo nosso cardápio digital. Quer que eu já separe a sua favorita?"},{"client":"Marcos Henrique · Santa Mônica","detail":"Último pedido há 12 dias · Combo Família","due":"Recompra ativa","message":"Fala Marcos! Bateu vontade hoje? Aqui na Koichi Restaurante o forno já está aceso e o Combo Família tá saindo com refrigerante 2L incluso pedindo direto por aqui!"}];
       var WA_DIGITS = "553432356056";
       var COMPANY = "Koichi Restaurante";
