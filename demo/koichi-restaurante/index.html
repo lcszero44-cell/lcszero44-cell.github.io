@@ -237,7 +237,7 @@
           <span class="badge">CARDÁPIO DIGITAL PIX · FORNO ARTESANAL</span>
           <span class="rating-pill">4.9 ★ · 520+ pedidos avaliados em Uberlândia</span>
         </div>
-        <h2>Koichi Restaurante e Pizzaria</h2>
+        <h2>Koichi Restaurante</h2>
         <p>Sabores autênticos e atendimento de excelência no coração de Uberlândia-MG.</p>
         <div class="trust-grid">
           <div class="trust-card"><strong>15 segundos</strong><span>Orçamento e envio rápido</span></div>
@@ -324,7 +324,7 @@
           <span>⚡ Pix Copia e Cola (Reserva/Sinal EMVCo)</span>
           <span>Chave: 03039213237</span>
         </div>
-        <code id="pixCopyCode" class="pix-code">00020126550014br.gov.bcb.pix0111030392132370218KOICHI RESTAURANTE520400005303986540542.905802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOKOICHIRE6304CC3F</code>
+        <code id="pixCopyCode" class="pix-code">00020126550014br.gov.bcb.pix0111030392132370218KOICHI RESTAURANTE520400005303986540559.905802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOKOICHIRE63042BBE</code>
         <button type="button" id="copyPixBtn" class="btn-secondary" style="padding:7px 12px;font-size:12px;">Copiar Código Pix</button>
       </div>
       <div class="modal-actions">
@@ -337,7 +337,7 @@
   <script>
     (function() {
       var NL = String.fromCharCode(10);
-      var ITEMS = [{"name":"Pizza Margherita","desc":"Molho de tomate, mussarela de búfala, manjericão fresco e azeite extra virgem.","price":42.9,"duration":"20 min","category":"Pizzas","tag":"Vegetariano"},{"name":"Pizza Pepperoni","desc":"Molho de tomate, mussarela e fatias generosas de pepperoni artesanal.","price":48.5,"duration":"20 min","category":"Pizzas","tag":"Mais Vendido"},{"name":"Prato Executivo","desc":"Arroz, feijão, farofa, salada e escolha de proteína com acompanhamento da casa.","price":34.9,"duration":"15 min","category":"Almoço","tag":"Executivo"},{"name":"Sashimi Misto","desc":"Seleção de peixes frescos cortados na hora, servido com shoyu e gengibre em conserva.","price":68,"duration":"25 min","category":"Japonesa","tag":"Fresco"},{"name":"Combo Família","desc":"Duas pizzas médias, duas porções de batata e refrigerante de 2 litros.","price":89.9,"duration":"30 min","category":"Promoções","tag":"Para Compartilhar"},{"name":"Tiramisu","desc":"Sobremesa italiana clássica com mascarpone, café e cacau em pó.","price":18.9,"duration":"5 min","category":"Sobremesas","tag":"Caseiro"},{"name":"Refrigerante Lata","desc":"Opções de Coca-Cola, Guaraná Antarctica e Sprite.","price":9,"duration":"2 min","category":"Bebidas","tag":"Gelada"},{"name":"Suco Natural","desc":"Laranja, abacaxi ou maracujá, preparado na hora sem adição de açúcar.","price":12,"duration":"5 min","category":"Bebidas","tag":"Natural"}];
+      var ITEMS = [{"name":"Rodízio de Pizzas","desc":"Variedade de pizzas doces e salgadas servidas à vontade, com massa artesanal e ingredientes frescos.","price":59.9,"duration":"Ilimitado","category":"Rodízio","tag":"Mais Pedido"},{"name":"Prato Executivo","desc":"Opção completa com arroz, feijão, farofa, salada e proteína à escolha, ideal para o almoço de trabalho.","price":34.9,"duration":"30 min","category":"Almoço","tag":"Custo-benefício"},{"name":"Sobremesa da Casa","desc":"Tiramisu artesanal com café espresso e cacau belga, servido gelado e em porção individual.","price":18.9,"duration":"10 min","category":"Sobremesa","tag":"Caseiro"},{"name":"Caipirinha Especial","desc":"Drink refrescante preparado com cachaça premium, limão taiti, açúcar e gelo triturado.","price":22.9,"duration":"5 min","category":"Bebidas","tag":"Refrescante"},{"name":"Pizza Brotinho","desc":"Pizza individual de 8 polegadas com borda recheada e coberturas selecionadas.","price":27.9,"duration":"25 min","category":"Pizzas","tag":"Individual"},{"name":"Prato Vegetariano","desc":"Opção balanceada com legumes grelhados, quinoa, grão-de-bico e molho tahine.","price":39.9,"duration":"30 min","category":"Vegetariano","tag":"Saudável"},{"name":"Cerveja Artesanal","desc":"Seleção de cervejas locais e importadas, servidas geladas em taça adequada.","price":14.9,"duration":"5 min","category":"Bebidas","tag":"Gelada"},{"name":"Combo Família","desc":"Duas pizzas médias, uma sobremesa e duas bebidas, perfeito para compartilhar em casa.","price":119.9,"duration":"40 min","category":"Combo","tag":"Para levar"}];
       var REMINDERS = [{"client":"Fernanda Costa · Cliente VIP (6 pedidos)","detail":"Costuma pedir sexta à noite · Borda Catupiry","due":"Cupom 10% Pix","message":"Oi Fernanda! Aqui é da Koichi Restaurante 🍕 Hoje liberamos entrega grátis + 10% no Pix pedindo direto pelo nosso cardápio digital. Quer que eu já separe a sua favorita?"},{"client":"Marcos Henrique · Santa Mônica","detail":"Último pedido há 12 dias · Combo Família","due":"Recompra ativa","message":"Fala Marcos! Bateu vontade hoje? Aqui na Koichi Restaurante o forno já está aceso e o Combo Família tá saindo com refrigerante 2L incluso pedindo direto por aqui!"}];
       var WA_DIGITS = "553432356056";
       var COMPANY = "Koichi Restaurante";
