@@ -237,8 +237,8 @@
           <span class="badge">AGENDAPIX PRO · CONFIRMAÇÃO INSTANTÂNEA</span>
           <span class="rating-pill">5.0 ★ · 310+ clientes atendidos</span>
         </div>
-        <h2>Sorriso Saudável, Sorriso Confiante</h2>
-        <p>Atendimento odontológico especializado em Uberlândia-MG com agendamento rápido e transparência total.</p>
+        <h2>Sistema Completo de Captação e Conversão para Clínicas Odontológicas</h2>
+        <p>Transforme cada mensagem de WhatsApp em um novo paciente agendado e fidelizado</p>
         <div class="trust-grid">
           <div class="trust-card"><strong>15 segundos</strong><span>Orçamento e envio rápido</span></div>
           <div class="trust-card"><strong>Pix ou Presencial</strong><span>Sem taxas extras de app</span></div>
@@ -325,7 +325,7 @@
           <span>⚡ Pix Copia e Cola (Reserva/Sinal EMVCo)</span>
           <span>Chave: 03039213237</span>
         </div>
-        <code id="pixCopyCode" class="pix-code">00020126610014br.gov.bcb.pix0111030392132370224CLINICA DRA IRIS NAVARRO5204000053039865406180.005802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOCLINICAD6304DA98</code>
+        <code id="pixCopyCode" class="pix-code">00020126610014br.gov.bcb.pix0111030392132370224CLINICA DRA IRIS NAVARRO5204000053039865406110.005802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOCLINICAD63043F3C</code>
         <button type="button" id="copyPixBtn" class="btn-secondary" style="padding:7px 12px;font-size:12px;">Copiar Código Pix</button>
       </div>
       <div class="modal-actions">
@@ -338,7 +338,7 @@
   <script>
     (function() {
       var NL = String.fromCharCode(10);
-      var ITEMS = [{"name":"Consulta de Rotina e Avaliação","desc":"Exame completo, limpeza profilática e planejamento de tratamento personalizado.","price":180,"duration":"45 min","category":"Consulta","tag":"Promoção"},{"name":"Clareamento Dental a Laser","desc":"Procedimento rápido e eficaz para dentes até 8 tons mais brancos em sessão única.","price":950,"duration":"60 min","category":"Estética","tag":"Mais Solicitado"},{"name":"Facetas de Porcelana","desc":"Reconstrução estética de dentes com falhas, descoloração ou espaçamento, resultado natural e duradouro.","price":2200,"duration":"2 sessões","category":"Estética","tag":"Premium"},{"name":"Tratamento de Canal","desc":"Limpeza e selamento do dente infectado para preservar a estrutura natural e aliviar a dor.","price":650,"duration":"90 min","category":"Endodontia","tag":"Conforto"},{"name":"Implante Dentário","desc":"Reposição de dente perdido com pino de titânio e coroa protética, funcionalidade total.","price":3800,"duration":"3 sessões","category":"Implantodontia","tag":"Sob Consulta"},{"name":"Ortodontia Invisível","desc":"Alinhadores transparentes removíveis para correção de mordida e sorriso alinhado sem brackets.","price":7200,"duration":"12 meses","category":"Ortodontia","tag":"Invisível"},{"name":"Aparelho Metálico Tradicional","desc":"Tratamento ortodôntico eficaz e custo-benefício para alinhamento dentário completo.","price":5500,"duration":"18 meses","category":"Ortodontia","tag":"Clássico"},{"name":"Remoção de Siso Impactado","desc":"Extração cirúrgica de siso incluso ou infectado com anestesia local e pós-operatório assistido.","price":950,"duration":"60 min","category":"Cirurgia","tag":"Urgência"}];
+      var ITEMS = [{"name":"Atendimento Completo Premium","desc":"Protocolo completo com especialista e acompanhamento personalizado.","price":110,"duration":"50 min","category":"Destaques","tag":"MAIS PEDIDO"},{"name":"Avaliação + Sessão Personalizada","desc":"Diagnóstico detalhado + primeira etapa executada no mesmo dia.","price":160,"duration":"1h","category":"Especialidades","tag":"RECOMENDADO"},{"name":"Manutenção Express","desc":"Atendimento ágil e pontual sem fila de espera.","price":65,"duration":"30 min","category":"Express"},{"name":"Combo Duo / Revitalização","desc":"Dois procedimentos combinados com condição especial.","price":185,"duration":"1h20","category":"Combos","tag":"ECONOMIA"},{"name":"Tratamento Intensivo Especial","desc":"Tecnologia atualizada para resultados rápidos e duradouros.","price":220,"duration":"1h15","category":"Especialidades"},{"name":"Plano Mensal VIP Recorrente","desc":"Prioridade na agenda + sessões garantidas via Pix.","price":290,"duration":"Mensal","category":"Assinatura","tag":"VIP"}];
       var REMINDERS = [{"client":"Juliana Alves · Retorno 30 dias","detail":"Último atendimento concluído há 28 dias","due":"Janela de retorno","message":"Oi Juliana! Aqui é da Clínica Dra. Íris Navarro - Odontologia Especializada ✨ Já completou quase 1 mês do seu último atendimento — separei horários especiais essa semana pra você!"},{"client":"Pedro Lucas · Confirmação Amanhã","detail":"Lembrete automático 24h antes","due":"Confirmar presença","message":"Olá Pedro! Passando pra confirmar seu horário na Clínica Dra. Íris Navarro - Odontologia Especializada amanhã às 10h00. Tudo certinho?"}];
       var WA_DIGITS = "5591983395980";
       var COMPANY = "Clínica Dra. Íris Navarro - Odontologia Especializada";
