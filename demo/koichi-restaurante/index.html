@@ -238,7 +238,7 @@
           <span class="rating-pill">4.9 ★ · 520+ pedidos avaliados em Uberlândia</span>
         </div>
         <h2>Koichi Restaurante</h2>
-        <p>Sabor autêntico e atendimento de excelência no coração de Uberlândia-MG.</p>
+        <p>Sabor autêntico e qualidade japonesa no coração de Uberlândia-MG.</p>
         <div class="trust-grid">
           <div class="trust-card"><strong>15 segundos</strong><span>Orçamento e envio rápido</span></div>
           <div class="trust-card"><strong>Pix ou Presencial</strong><span>Sem taxas extras de app</span></div>
@@ -324,7 +324,7 @@
           <span>⚡ Pix Copia e Cola (Reserva/Sinal EMVCo)</span>
           <span>Chave: 03039213237</span>
         </div>
-        <code id="pixCopyCode" class="pix-code">00020126550014br.gov.bcb.pix0111030392132370218KOICHI RESTAURANTE520400005303986540542.905802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOKOICHIRE6304CC3F</code>
+        <code id="pixCopyCode" class="pix-code">00020126550014br.gov.bcb.pix0111030392132370218KOICHI RESTAURANTE520400005303986540589.905802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOKOICHIRE6304FED8</code>
         <button type="button" id="copyPixBtn" class="btn-secondary" style="padding:7px 12px;font-size:12px;">Copiar Código Pix</button>
       </div>
       <div class="modal-actions">
@@ -337,7 +337,7 @@
   <script>
     (function() {
       var NL = String.fromCharCode(10);
-      var ITEMS = [{"name":"Pizza Margherita","desc":"Molho de tomate, mussarela de búfala, manjericão fresco e azeite extra virgem.","price":42.9,"duration":"20 min","category":"Pizzas","tag":"Vegetariano"},{"name":"Pizza Pepperoni","desc":"Molho de tomate, mussarela, pepperoni artesanal e orégano.","price":48.9,"duration":"20 min","category":"Pizzas","tag":"Mais Vendido"},{"name":"Pizza Quatro Queijos","desc":"Mussarela, gorgonzola, parmesão e catupiry com molho de tomate.","price":46.9,"duration":"20 min","category":"Pizzas","tag":"Vegetariano"},{"name":"Prato Executivo","desc":"Arroz, feijão, farofa, salada e escolha de proteína (frango, carne ou peixe).","price":34.9,"duration":"15 min","category":"Almoço","tag":"Executivo"},{"name":"Feijoada Completa","desc":"Feijão preto com carnes suínas e bovinas, arroz, farofa, couve e laranja.","price":44.9,"duration":"25 min","category":"Almoço","tag":"Sábado"},{"name":"Salada Caesar","desc":"Alface romana, croutons, parmesão e molho caesar com opção de frango grelhado.","price":29.9,"duration":"10 min","category":"Saladas","tag":"Leve"},{"name":"Sobremesa da Casa","desc":"Pudim de leite condensado com calda de caramelo artesanal.","price":14.9,"duration":"5 min","category":"Sobremesas","tag":"Caseiro"},{"name":"Refrigerante Lata","desc":"Coca-Cola, Guaraná Antarctica ou Sprite 350ml gelado.","price":9,"duration":"2 min","category":"Bebidas","tag":"Gelado"}];
+      var ITEMS = [{"name":"Combo Sushi Premium","desc":"Seleção especial de sushis frescos com peixes nobres e arroz temperado, ideal para compartilhar.","price":89.9,"duration":"30 min","category":"Pratos Principais","tag":"Mais Vendido"},{"name":"Pizza Especial Koichi","desc":"Massa artesanal com molho caseiro, queijo mussarela e coberturas selecionadas ao seu gosto.","price":54.5,"duration":"40 min","category":"Pizzas","tag":"Assinatura"},{"name":"Prato Executivo","desc":"Opção completa com proteína, arroz, feijão, salada e acompanhamento para o almoço.","price":32,"duration":"20 min","category":"Almoço","tag":"Executivo"},{"name":"Sashimi Misto","desc":"Fatias finas de peixes frescos selecionados, servidas com molho shoyu e gengibre.","price":72,"duration":"25 min","category":"Frios","tag":"Fresco"},{"name":"Yakisoba Especial","desc":"Macarrão salteado com legumes frescos e escolha de carne, temperado ao estilo oriental.","price":42.9,"duration":"25 min","category":"Pratos Quentes"},{"name":"Tempura de Legumes","desc":"Legumes levemente empanados e fritos, crocantes por fora e macios por dentro.","price":38,"duration":"15 min","category":"Entradas","tag":"Vegetariano"},{"name":"Sobremesa da Casa","desc":"Doce tradicional japonês ou opção ocidental para finalizar sua refeição com sabor.","price":18.9,"duration":"10 min","category":"Sobremesas"},{"name":"Refresco Natural","desc":"Suco natural da fruta ou refrigerante gelado para acompanhar seu pedido.","price":9.5,"duration":"5 min","category":"Bebidas"}];
       var REMINDERS = [{"client":"Fernanda Costa · Cliente VIP (6 pedidos)","detail":"Costuma pedir sexta à noite · Borda Catupiry","due":"Cupom 10% Pix","message":"Oi Fernanda! Aqui é da Koichi Restaurante 🍕 Hoje liberamos entrega grátis + 10% no Pix pedindo direto pelo nosso cardápio digital. Quer que eu já separe a sua favorita?"},{"client":"Marcos Henrique · Santa Mônica","detail":"Último pedido há 12 dias · Combo Família","due":"Recompra ativa","message":"Fala Marcos! Bateu vontade hoje? Aqui na Koichi Restaurante o forno já está aceso e o Combo Família tá saindo com refrigerante 2L incluso pedindo direto por aqui!"}];
       var WA_DIGITS = "553432356056";
       var COMPANY = "Koichi Restaurante";
