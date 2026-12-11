@@ -237,8 +237,8 @@
           <span class="badge">CARDÁPIO DIGITAL PIX · FORNO ARTESANAL</span>
           <span class="rating-pill">4.9 ★ · 520+ pedidos avaliados em Uberlândia</span>
         </div>
-        <h2>Cardápio Koichi Restaurante</h2>
-        <p>Sabores autênticos da culinária japonesa e pizzas especiais em Uberlândia-MG</p>
+        <h2>Sabor e Tradição em Uberlândia</h2>
+        <p>Desfrute das melhores pizzas artesanais e pratos executivos com entrega rápida e atendimento impecável no Koichi Restaurante.</p>
         <div class="trust-grid">
           <div class="trust-card"><strong>15 segundos</strong><span>Orçamento e envio rápido</span></div>
           <div class="trust-card"><strong>Pix ou Presencial</strong><span>Sem taxas extras de app</span></div>
@@ -324,7 +324,7 @@
           <span>⚡ Pix Copia e Cola (Reserva/Sinal EMVCo)</span>
           <span>Chave: 03039213237</span>
         </div>
-        <code id="pixCopyCode" class="pix-code">00020126550014br.gov.bcb.pix0111030392132370218KOICHI RESTAURANTE520400005303986540558.905802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOKOICHIRE6304093E</code>
+        <code id="pixCopyCode" class="pix-code">00020126550014br.gov.bcb.pix0111030392132370218KOICHI RESTAURANTE520400005303986540589.905802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOKOICHIRE6304FED8</code>
         <button type="button" id="copyPixBtn" class="btn-secondary" style="padding:7px 12px;font-size:12px;">Copiar Código Pix</button>
       </div>
       <div class="modal-actions">
@@ -337,7 +337,7 @@
   <script>
     (function() {
       var NL = String.fromCharCode(10);
-      var ITEMS = [{"name":"Sushi Misto (12 peças)","desc":"Seleção variada de nigiris e makis frescos, preparados com peixe do dia e arroz temperado.","price":58.9,"duration":"25 min","category":"Japonesa","tag":"Mais pedido"},{"name":"Pizza Margherita","desc":"Molho de tomate, muçarela de búfala, manjericão fresco e azeite extra virgem.","price":42.5,"duration":"30 min","category":"Pizzaria","tag":"Clássica"},{"name":"Sashimi de Salmão","desc":"Fatias finas de salmão fresco, servidas com shoyu, gengibre e wasabi.","price":64.9,"duration":"20 min","category":"Japonesa"},{"name":"Pizza Quatro Queijos","desc":"Muçarela, provolone, parmesão e gorgonzola com orégano e azeite.","price":48.9,"duration":"30 min","category":"Pizzaria"},{"name":"Hot Roll","desc":"Roll empanado e frito com cream cheese, salmão e molho especial da casa.","price":45,"duration":"25 min","category":"Japonesa"},{"name":"Pizza Calabresa","desc":"Calabresa fatiada, cebola, molho de tomate e muçarela gratinada.","price":44.9,"duration":"30 min","category":"Pizzaria"},{"name":"Combo Executivo","desc":"Sushi misto, sashimi, tempura de legumes e missoshiro para duas pessoas.","price":119.9,"duration":"35 min","category":"Japonesa","tag":"Para compartilhar"},{"name":"Pizza Portuguesa","desc":"Presunto, ovos, ervilhas, cebola, muçarela e molho de tomate.","price":47.5,"duration":"30 min","category":"Pizzaria"}];
+      var ITEMS = [{"name":"Pizza Grande Moda da Casa","desc":"Massa artesanal de fermentação lenta, molho de tomate fresco, mussarela, calabresa fatiada, bacon crocante, champignon e orégano.","price":89.9,"duration":"45 min","category":"Pizzas","tag":"Mais Vendido"},{"name":"Pizza Média Margherita Especial","desc":"Molho de tomate artesanal, mussarela de búfala derretida, rodelas de tomates maduros, folhas de manjericão fresco e azeite extra virgem.","price":69.9,"duration":"40 min","category":"Pizzas","tag":"Vegetariano"},{"name":"Pizza Doce de Chocolate com Morango","desc":"Generosa camada de chocolate nobre derretido coberta com morangos frescos selecionados e toque final de leite condensado.","price":75,"duration":"35 min","category":"Sobremesas","tag":"Favorito"},{"name":"Parmegiana de Frango Executiva","desc":"Filé de frango empanado crocante, coberto com molho sugo caseiro e muito queijo gratinado. Acompanha arroz branco soltinho e batatas fritas.","price":42.9,"duration":"25 min","category":"Pratos Executivos","tag":"Almoço"},{"name":"Parmegiana de Carne Bovina","desc":"Cortado de contrafilé macio empanado, banhado em molho de tomates frescos e queijo muçarela derretido. Acompanha arroz e fritas.","price":49.9,"duration":"30 min","category":"Pratos Executivos","tag":"Destaque"},{"name":"Refrigerant 2 Litros (Cola)","desc":"Garrafa de 2 litros gelada para acompanhar a sua refeição em família ou com os amigos.","price":14,"duration":"10 min","category":"Bebidas","tag":"Gelado"},{"name":"Suco Natural de Laranja 500ml","desc":"Suco 100% natural espremido na hora da fruta fresca, sem adição de conservantes.","price":9.9,"duration":"10 min","category":"Bebidas","tag":"Natural"},{"name":"Porção de Batata Frita com Cheddar e Bacon","desc":"Porção generosa de batatas fritas sequinhas e crocantes, cobertas com creme de cheddar cremoso e cubos de bacon tostado.","price":38,"duration":"20 min","category":"Porções","tag":"Petisco"}];
       var REMINDERS = [{"client":"Fernanda Costa · Cliente VIP (6 pedidos)","detail":"Costuma pedir sexta à noite · Borda Catupiry","due":"Cupom 10% Pix","message":"Oi Fernanda! Aqui é da Koichi Restaurante 🍕 Hoje liberamos entrega grátis + 10% no Pix pedindo direto pelo nosso cardápio digital. Quer que eu já separe a sua favorita?"},{"client":"Marcos Henrique · Santa Mônica","detail":"Último pedido há 12 dias · Combo Família","due":"Recompra ativa","message":"Fala Marcos! Bateu vontade hoje? Aqui na Koichi Restaurante o forno já está aceso e o Combo Família tá saindo com refrigerante 2L incluso pedindo direto por aqui!"}];
       var WA_DIGITS = "553432356056";
       var COMPANY = "Koichi Restaurante";
