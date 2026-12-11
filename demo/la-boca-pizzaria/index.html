@@ -237,8 +237,8 @@
           <span class="badge">CARDÁPIO DIGITAL PIX · FORNO ARTESANAL</span>
           <span class="rating-pill">4.9 ★ · 520+ pedidos avaliados em Uberlândia</span>
         </div>
-        <h2>Sabores que Fazem História em Uberlândia</h2>
-        <p>A La Boca Pizzaria traz a tradição da massa artesanal e ingredientes selecionados para a sua mesa. Cardápio completo com opções para todos os gostos.</p>
+        <h2>Sabores que Fazem História</h2>
+        <p>A melhor pizza de Uberlândia, entregue na sua casa ou no local do seu evento.</p>
         <div class="trust-grid">
           <div class="trust-card"><strong>15 segundos</strong><span>Orçamento e envio rápido</span></div>
           <div class="trust-card"><strong>Pix ou Presencial</strong><span>Sem taxas extras de app</span></div>
@@ -324,7 +324,7 @@
           <span>⚡ Pix Copia e Cola (Reserva/Sinal EMVCo)</span>
           <span>Chave: 03039213237</span>
         </div>
-        <code id="pixCopyCode" class="pix-code">00020126530014br.gov.bcb.pix0111030392132370216LA BOCA PIZZARIA520400005303986540545.905802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOLABOCAPI63048C06</code>
+        <code id="pixCopyCode" class="pix-code">00020126530014br.gov.bcb.pix0111030392132370216LA BOCA PIZZARIA52040000530398654074590.005802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOLABOCAPI63048C34</code>
         <button type="button" id="copyPixBtn" class="btn-secondary" style="padding:7px 12px;font-size:12px;">Copiar Código Pix</button>
       </div>
       <div class="modal-actions">
@@ -337,7 +337,7 @@
   <script>
     (function() {
       var NL = String.fromCharCode(10);
-      var ITEMS = [{"name":"Pizza Margherita Clássica","desc":"Molho de tomate italiano, muçarela fresca e manjericão fresco. A escolha perfeita para quem busca o sabor autêntico.","price":45.9,"duration":"20 min","category":"Pizzas","tag":"Clássica"},{"name":"Pizza Pepperoni Defumado","desc":"Muçarela, pepperoni fatiado e um toque de defumado especial. Um best-seller da casa.","price":52.5,"duration":"20 min","category":"Pizzas","tag":"Especial"},{"name":"Pizza Quatro Queijos","desc":"Muçarela, provolone, gorgonzola e parmesão. Uma explosão de sabores cremosos para os amantes de queijo.","price":55,"duration":"20 min","category":"Pizzas","tag":"Premium"},{"name":"Pizza Frango com Catupiry","desc":"Muçarela, frango desfiado e creme de leite Catupiry. Conforto e sabor em cada fatia.","price":48.9,"duration":"20 min","category":"Pizzas","tag":"Saborosa"},{"name":"Pizza Portuguesa Completa","desc":"Muçarela, presunto, ovos, bacon, ervilha e cebola. O equilíbrio perfeito entre salgado e tradicional.","price":58,"duration":"25 min","category":"Pizzas","tag":"Completa"},{"name":"Pizza Vegetariana Colorida","desc":"Muçarela, pimentão, abobrinha, cenoura e milho. Opção leve e cheia de vegetais frescos.","price":50,"duration":"20 min","category":"Pizzas","tag":"Vegetariana"},{"name":"Pizza Calabresa Defumada","desc":"Muçarela, calabresa fatiada e cebola roxa. Sabor forte e marcante, clássico brasileiro.","price":51.5,"duration":"20 min","category":"Pizzas","tag":"Tradicional"},{"name":"Pizza Doce de Leite com Banana","desc":"Massa especial com calda de doce de leite, fatias de banana e canela. A sobremesa perfeita para fechar com chave de ouro.","price":32,"duration":"15 min","category":"Doces","tag":"Sobremesa"}];
+      var ITEMS = [{"name":"Pizza Margherita Clássica","desc":"Molho de tomate artesanal, muçarela fresca e manjericão italiano. Clássico atemporal.","price":4590,"duration":"20 min","category":"Pizzas Tradicionais","tag":"Best-seller"},{"name":"Pizza Pepperoni Defumado","desc":"Muçarela, pepperoni fatiado e molho especial defumado. Para os amantes de carne.","price":5290,"duration":"20 min","category":"Pizzas Tradicionais","tag":"Novo"},{"name":"Pizza Quatro Queijos","desc":"Muçarela, gorgonzola, parmesão e provolone. Uma explosão de cremosidade.","price":5790,"duration":"20 min","category":"Pizzas Especiais","tag":"Premium"},{"name":"Pizza Frango com Catupiry","desc":"Frango desfiado, catupiry derretido e um toque de ervas finas. Sabor único.","price":5490,"duration":"20 min","category":"Pizzas Especiais","tag":"Família"},{"name":"Pizza Vegetariana Colorida","desc":"Pimentão, cebola, tomate, azeitona e milho. Opção leve e saudável.","price":5190,"duration":"20 min","category":"Pizzas Especiais","tag":"Vegetariano"},{"name":"Pizza Calabresa Crocante","desc":"Calabresa assada, cebola roxa e queijo extra. Sabor intenso e marcante.","price":5090,"duration":"20 min","category":"Pizzas Tradicionais","tag":"Clássico"},{"name":"Pizza Doces Nutella","desc":"Muçarela substituída por Nutella, banana e morango. Sobremesa irresistível.","price":4890,"duration":"20 min","category":"Pizzas Doces","tag":"Sobremesa"},{"name":"Pizza Portobello Gourmet","desc":"Portobello grelhado, rúcula fresca e queijo brie. Experiência sofisticada.","price":6290,"duration":"25 min","category":"Pizzas Gourmet","tag":"Gourmet"}];
       var REMINDERS = [{"client":"Fernanda Costa · Cliente VIP (6 pedidos)","detail":"Costuma pedir sexta à noite · Borda Catupiry","due":"Cupom 10% Pix","message":"Oi Fernanda! Aqui é da La Boca Pizzaria 🍕 Hoje liberamos entrega grátis + 10% no Pix pedindo direto pelo nosso cardápio digital. Quer que eu já separe a sua favorita?"},{"client":"Marcos Henrique · Santa Mônica","detail":"Último pedido há 12 dias · Combo Família","due":"Recompra ativa","message":"Fala Marcos! Bateu vontade hoje? Aqui na La Boca Pizzaria o forno já está aceso e o Combo Família tá saindo com refrigerante 2L incluso pedindo direto por aqui!"}];
       var WA_DIGITS = "5591993045153";
       var COMPANY = "La Boca Pizzaria";
