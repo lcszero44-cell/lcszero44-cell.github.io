@@ -237,8 +237,8 @@
           <span class="badge">AGENDAPIX PRO · CONFIRMAÇÃO INSTANTÂNEA</span>
           <span class="rating-pill">5.0 ★ · 310+ clientes atendidos</span>
         </div>
-        <h2>ApexPets: Cuidado Premium para Seu Pet em Uberlândia</h2>
-        <p>Agendamento rápido, alta qualidade e transparência total. Seu pet feliz em até 3 toques pelo WhatsApp.</p>
+        <h2>Cuidado Premium para o Seu Pet em Uberlândia</h2>
+        <p>Banho, tosa, veterinário e produtos especiais. Tudo com agendamento rápido e preço justo.</p>
         <div class="trust-grid">
           <div class="trust-card"><strong>15 segundos</strong><span>Orçamento e envio rápido</span></div>
           <div class="trust-card"><strong>Pix ou Presencial</strong><span>Sem taxas extras de app</span></div>
@@ -325,7 +325,7 @@
           <span>⚡ Pix Copia e Cola (Reserva/Sinal EMVCo)</span>
           <span>Chave: 03039213237</span>
         </div>
-        <code id="pixCopyCode" class="pix-code">00020126640014br.gov.bcb.pix0111030392132370227PETSBR BANHO TOSA E PET SHO520400005303986540545.005802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOPETSBRBA630466D0</code>
+        <code id="pixCopyCode" class="pix-code">00020126640014br.gov.bcb.pix0111030392132370227PETSBR BANHO TOSA E PET SHO520400005303986540585.005802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOPETSBRBA63043796</code>
         <button type="button" id="copyPixBtn" class="btn-secondary" style="padding:7px 12px;font-size:12px;">Copiar Código Pix</button>
       </div>
       <div class="modal-actions">
@@ -338,7 +338,7 @@
   <script>
     (function() {
       var NL = String.fromCharCode(10);
-      var ITEMS = [{"name":"Banho Completo Premium","desc":"Tosa higiênica, shampoo hipoalergênico e secagem profissional. Conforto garantido.","price":45,"duration":"1h00min","category":"Higiene","tag":"Mais Vendido"},{"name":"Tosa Higiênica Express","desc":"Ideal para manutenção rápida, focando em áreas essenciais. Perfeito para rotina.","price":35,"duration":"0h45min","category":"Tosa","tag":"Rápido"},{"name":"Tosa Completa (Raça Média)","desc":"Tosa estilizada conforme o padrão da raça, com acabamento impecável.","price":75,"duration":"1h30min","category":"Tosa","tag":"Personalizado"},{"name":"Banho + Tosa Completa","desc":"Pacote completo de beleza e higiene para um pet radiante. Economia garantida.","price":110,"duration":"2h00min","category":"Pacote","tag":"Melhor Custo"},{"name":"Consulta Nutricional Pet","desc":"Avaliação de dieta e sugestões de rações adequadas à saúde e fase de vida do seu pet.","price":80,"duration":"0h40min","category":"Saúde","tag":"Consultoria"},{"name":"Vacinação e Desparasitação","desc":"Aplicação de vacinas essenciais e controle de parasitas, seguindo protocolo veterinário.","price":120,"duration":"0h30min","category":"Saúde","tag":"Preventivo"},{"name":"Acessórios e Produtos Pet Shop","desc":"Ração, brinquedos, camas e itens de higiene selecionados para o bem-estar do seu amigo.","price":49.9,"duration":"N/A","category":"Varejo","tag":"Loja Física"},{"name":"Serviço Sob Consulta (Ex: Hidratação Especial)","desc":"Serviços personalizados não listados. Orçamento imediato via WhatsApp. Agende seu horário.","price":49.9,"duration":"Sob Consulta","category":"Outros","tag":"Orçamento Rápido"}];
+      var ITEMS = [{"name":"Banho e Tosa Completa","desc":"Banho com shampoos especiais, secagem e tosa higiênica ou estética conforme sua preferência.","price":85,"duration":"2h","category":"Banho e Tosa","tag":"Mais Vendido"},{"name":"Escovação e Higienização","desc":"Escovação profunda para remover pelos soltos e higienização das patas e orelhas.","price":45,"duration":"1h","category":"Banho e Tosa","tag":"Promoção"},{"name":"Tosa Higiênica","desc":"Tosa focada em conforto e limpeza, ideal para raças de pelo longo ou que exigem cuidados especiais.","price":65,"duration":"1h30","category":"Banho e Tosa","tag":"Novo"},{"name":"Venda de Ração e Acessórios","desc":"Ração premium, ração veterinária, brinquedos, coleiras e tudo que seu pet precisa para uma vida saudável.","price":30,"duration":"15min","category":"Pet Shop","tag":"Estoque"},{"name":"Banho com Hidratação","desc":"Banho com tratamento de hidratação capilar para deixar o pelo macio, brilhante e saudável.","price":100,"duration":"2h30","category":"Banho e Tosa","tag":"Premium"},{"name":"Corte de Unhas e Limpeza de Orelhas","desc":"Procedimento rápido e seguro para manter a saúde e o bem-estar do seu pet entre os banhos.","price":35,"duration":"30min","category":"Banho e Tosa","tag":"Essencial"},{"name":"Veterinário Sob Consulta","desc":"Avaliação clínica, vacinas e pequenos procedimentos com agendamento direto pelo WhatsApp.","price":120,"duration":"45min","category":"Veterinário","tag":"Sob Consulta"},{"name":"Pet Hotel Diário","desc":"Acolhimento temporário com áreas de lazer, alimentação supervisionada e cuidados básicos.","price":70,"duration":"Dia Inteiro","category":"Hospedagem","tag":"Disponível"}];
       var REMINDERS = [{"client":"Juliana Alves · Retorno 30 dias","detail":"Último atendimento concluído há 28 dias","due":"Janela de retorno","message":"Oi Juliana! Aqui é da Petsbr Banho, Tosa e Pet Shop ✨ Já completou quase 1 mês do seu último atendimento — separei horários especiais essa semana pra você!"},{"client":"Pedro Lucas · Confirmação Amanhã","detail":"Lembrete automático 24h antes","due":"Confirmar presença","message":"Olá Pedro! Passando pra confirmar seu horário na Petsbr Banho, Tosa e Pet Shop amanhã às 10h00. Tudo certinho?"}];
       var WA_DIGITS = "5534999506006";
       var COMPANY = "Petsbr Banho, Tosa e Pet Shop";
