@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cynthia Charone — SaaS de Cobranças Automáticas & Gestão Financeira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B1120;
+      --surface: #131C31;
+      --surface-2: #1B2742;
+      --border: #243352;
+      --border-strong: #32466F;
+      --text: #F8FAFC;
+      --muted: #A3B3CE;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --rose: #F43F5E;
+      --blue: #3B82F6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 18px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 16px 20px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border-strong);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 44px; height: 44px; border-radius: 14px;
+      background: linear-gradient(135deg, #10B981, #2563EB);
+      display: grid; place-items: center; font-weight: 800; font-size: 19px; color: #FFF;
+    }
+    .brand h1 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand small { display: block; font-size: 12px; color: var(--muted); }
+    .pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 800; background: rgba(16, 185, 129, 0.16); color: #34D399;
+      border: 1px solid rgba(16, 185, 129, 0.34);
+    }
+    .hero {
+      margin-top: 18px; padding: 22px 24px; border-radius: 22px; background: var(--surface);
+      border: 1px solid var(--border-strong); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .hero h2 { font-size: clamp(21px, 3.2vw, 28px); font-weight: 800; letter-spacing: -0.02em; }
+    .hero p { color: var(--muted); font-size: 13.5px; margin-top: 6px; max-width: 660px; line-height: 1.55; }
+    .bento {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 18px;
+    }
+    .kpi {
+      padding: 18px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .kpi:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .kpi label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi strong { display: block; font-size: 24px; font-weight: 800; margin-top: 8px; font-variant-numeric: tabular-nums; }
+    .kpi span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+    .grid-main { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 18px; }
+    @media (min-width: 900px) { .grid-main { grid-template-columns: 1.55fr 1fr; } }
+    .panel {
+      padding: 20px; border-radius: 22px; background: var(--surface); border: 1px solid var(--border-strong);
+    }
+    .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .panel-head h3 { font-size: 15.5px; font-weight: 800; }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fbtn {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--muted); font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .fbtn.active { background: var(--blue); color: #FFF; border-color: var(--blue); }
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .row {
+      padding: 14px 16px; border-radius: 16px; background: #0D1527; border: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .row-info strong { font-size: 14px; font-weight: 800; display: block; }
+    .row-info small { font-size: 12px; color: var(--muted); display: block; margin-top: 2px; }
+    .badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 800; margin-top: 6px;
+    }
+    .b-atrasado { background: rgba(244, 63, 94, 0.18); color: #FDA4AF; border: 1px solid rgba(244, 63, 94, 0.36); }
+    .b-hoje { background: rgba(245, 158, 11, 0.18); color: #FDE68A; border: 1px solid rgba(245, 158, 11, 0.36); }
+    .b-pendente { background: rgba(59, 130, 246, 0.18); color: #93C5FD; border: 1px solid rgba(59, 130, 246, 0.36); }
+    .b-pago { background: rgba(16, 185, 129, 0.18); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.36); }
+    .row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .amt { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; margin-right: 4px; }
+    .btn {
+      padding: 8px 13px; border-radius: 11px; border: none; font-size: 12px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    }
+    .btn-wa { background: #10B981; color: #052E16; }
+    .btn-wa:hover { background: #34D399; }
+    .btn-paid { background: var(--surface-2); color: #E2E8F0; border: 1px solid var(--border-strong); }
+    .btn-paid:hover { border-color: #10B981; color: #6EE7B7; }
+    .btn-primary { background: linear-gradient(135deg, #2563EB, #10B981); color: #FFF; padding: 11px 16px; width: 100%; justify-content: center; }
+    .form-col { display: flex; flex-direction: column; gap: 10px; }
+    .input {
+      width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border-strong);
+      background: #080E1C; color: #FFF; font-size: 13px; outline: none;
+    }
+    .input:focus { border-color: #10B981; }
+    .pix-card {
+      margin-top: 14px; padding: 14px; border-radius: 16px;
+      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.34);
+    }
+    .pix-code { font-family: monospace; font-size: 11px; word-break: break-all; color: #A7F3D0; margin: 8px 0; display: block; }
+    .bar-track { height: 10px; border-radius: 999px; background: #080E1C; overflow: hidden; margin-top: 10px; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #10B981, #3B82F6); transition: width 0.35s ease; }
+    .footer { margin-top: 24px; text-align: center; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">R$</div>
+        <div>
+          <h1>Cynthia Charone</h1>
+          <small>SaaS de Cobranças Automáticas & Gestão Financeira · Belém - PA</small>
+        </div>
+      </div>
+      <span class="pill">⚡ Pix Copia e Cola + Lembretes WhatsApp Automáticos</span>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h2>Controle de Caixa, Contas a Receber e Cobrança Amigável no WhatsApp em 1 Clique</h2>
+        <p>Chega de perder dinheiro com inadimplência ou planilhas bagunçadas: acompanhe entradas, saídas e dispare cobranças automáticas com Pix Copia e Cola direto no WhatsApp dos clientes.</p>
+      </div>
+      <a id="ctaHireWa" href="https://wa.me/559140098500?text=Ol%C3%A1%20Lucas!%20Testei%20a%20demonstra%C3%A7%C3%A3o%20do%20SaaS%20de%20Cobran%C3%A7as%20Autom%C3%A1ticas%20%26%20Gest%C3%A3o%20Financeira%20e%20quero%20uma%20vers%C3%A3o%20personalizada%20para%20minha%20empresa." target="_blank" rel="noopener noreferrer" class="btn btn-wa" style="padding:12px 18px;font-size:13px;">
+        📲 Quero esse Sistema na Minha Empresa →
+      </a>
+    </section>
+
+    <section class="bento">
+      <div class="kpi">
+        <label>💰 Entradas Confirmadas</label>
+        <strong id="kpiReceived" style="color:#34D399;">R$ 0,00</strong>
+        <span>Pagamentos recebidos via Pix/Caixa</span>
+      </div>
+      <div class="kpi">
+        <label>⏳ Contas a Receber</label>
+        <strong id="kpiPending" style="color:#60A5FA;">R$ 0,00</strong>
+        <span id="kpiPendingCount">0 faturas em aberto</span>
+      </div>
+      <div class="kpi">
+        <label>🚨 Inadimplentes / Atrasados</label>
+        <strong id="kpiOverdue" style="color:#FDA4AF;">R$ 0,00</strong>
+        <span id="kpiOverdueCount">Prontos p/ cobrança amigável Pix</span>
+      </div>
+      <div class="kpi">
+        <label>📊 Saldo Líquido (Fluxo)</label>
+        <strong id="kpiNet" style="color:#F8FAFC;">R$ 0,00</strong>
+        <span id="kpiExpensesLabel">Saídas lançadas: R$ 1.610,00</span>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <section class="panel">
+        <div class="panel-head">
+          <h3>📋 Clientes a Cobrar & Lembretes de Vencimento</h3>
+          <div class="filters" id="filterBar">
+            <button type="button" class="fbtn active" data-filter="todos">Todos</button>
+            <button type="button" class="fbtn" data-filter="atrasado">Atrasados</button>
+            <button type="button" class="fbtn" data-filter="vence_hoje">Vence Hoje</button>
+            <button type="button" class="fbtn" data-filter="pago">Pagos</button>
+          </div>
+        </div>
+        <div id="receivablesList" class="list"></div>
+      </section>
+
+      <aside class="panel">
+        <div class="panel-head">
+          <h3>➕ Lançar Nova Cobrança Pix</h3>
+        </div>
+        <div class="form-col">
+          <input id="newClient" class="input" placeholder="Nome do cliente ou empresa" />
+          <input id="newDesc" class="input" placeholder="Descrição (ex: Mensalidade Dezembro)" />
+          <input id="newAmount" type="number" step="0.01" class="input" placeholder="Valor em R$ (ex: 350.00)" />
+          <select id="newStatus" class="input">
+            <option value="vence_hoje">Vence Hoje</option>
+            <option value="atrasado">Atrasado (Enviar Cobrança)</option>
+            <option value="pendente">A Vencer</option>
+          </select>
+          <button type="button" id="addChargeBtn" class="btn btn-primary">+ Adicionar Cobrança no Painel</button>
+        </div>
+
+        <div class="pix-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;color:#6EE7B7;">
+            <span>⚡ Pix Copia e Cola Automático (EMVCo)</span>
+            <span>Chave: 03039213237</span>
+          </div>
+          <code id="pixSample" class="pix-code">00020126520014br.gov.bcb.pix0111030392132370215CYNTHIA CHARONE5204000053039865406110.005802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOCYNTHIAC630425B4</code>
+          <button type="button" id="copyPixBtn" class="btn btn-paid" style="width:100%;justify-content:center;">Copiar Código Pix da Cobrança</button>
+        </div>
+
+        <div style="margin-top:16px;padding:14px;border-radius:16px;background:#0D1527;border:1px solid var(--border);">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+            <span>Taxa de Recebimento do Mês</span>
+            <span id="recoveryPct" style="color:#34D399;">0%</span>
+          </div>
+          <div class="bar-track"><div id="recoveryBar" class="bar-fill" style="width:0%"></div></div>
+          <p style="font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.45;">
+            Clique em <strong>"📲 Cobrar no WhatsApp"</strong> em qualquer cliente para testar a mensagem amigável com Pix já formatada, ou clique em <strong>"Marcar Pago"</strong> para ver o caixa recalcular na hora.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <p class="footer">Protótipo demonstrativo interativo · <strong>SaaS de Cobranças & Gestão Financeira Empresarial</strong> · Tecnologia ApexCorp OS (Belém - PA)</p>
+  </div>
+
+  <script>
+    (function() {
+      var NL = String.fromCharCode(10);
+      var WA_OWNER = "559140098500";
+      var PIX_CODE = "00020126520014br.gov.bcb.pix0111030392132370215CYNTHIA CHARONE5204000053039865406110.005802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOCYNTHIAC630425B4";
+      var PIX_KEY = "03039213237";
+      var COMPANY = "Cynthia Charone";
+      var receivables = [{"id":1,"client":"Auto Peças Triângulo Ltda","phone":"5534991029433","desc":"Mensalidade Plano Empresarial · Ref. Dez/2026","amount":480,"due":"Atrasado 4 dias","status":"atrasado","category":"Mensalidade"},{"id":2,"client":"Clínica Odonto Sorriso","phone":"5534991029433","desc":"Fatura Fornecimento & Manutenção","amount":890,"due":"Vence Hoje","status":"vence_hoje","category":"Serviços"},{"id":3,"client":"Distribuidora Cerrado Sul","phone":"5534991029433","desc":"Parcela 2/3 — Pedido #4821","amount":1250,"due":"Atrasado 2 dias","status":"atrasado","category":"Vendas B2B"},{"id":4,"client":"Studio Bela Forma","phone":"5534991029433","desc":"Recorrência Mensal Dezembro","amount":320,"due":"Vence em 2 dias","status":"pendente","category":"Mensalidade"},{"id":5,"client":"Academia Força Total","phone":"5534991029433","desc":"Contrato Mensal de Suporte","amount":650,"due":"Pago via Pix · Hoje 09h14","status":"pago","category":"Mensalidade"},{"id":6,"client":"Mercado Central Martins","phone":"5534991029433","desc":"Reposição Semanal NF #902","amount":1840,"due":"Pago via Pix · Ontem","status":"pago","category":"Vendas B2B"}];
+      var expenses = [{"id":101,"desc":"Fornecedor Estoque Principal","amount":1120,"date":"08/12/2026","cat":"Fornecedores"},{"id":102,"desc":"Energia, Internet & Operacional","amount":490,"date":"05/12/2026","cat":"Fixas"}];
+      var activeFilter = 'todos';
+
+      function brl(v) {
+        return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      }
+
+      function buildChargeWaUrl(r) {
+        var msg = [
+          'Olá ' + r.client + ', tudo bem? 😊',
+          'Passando de forma amigável pelo financeiro da *' + COMPANY + '* referente a:',
+          '• ' + r.desc + ' (' + r.due + ')',
+          '• Valor: *' + brl(r.amount) + '*',
+          '',
+          'Para facilitar, segue o *Pix Copia e Cola*:',
+          PIX_CODE,
+          'Chave Pix: ' + PIX_KEY,
+          '',
+          'Assim que realizar o pagamento, pode enviar o comprovante por aqui. Muito obrigado!'
+        ].join(NL);
+        return 'https://wa.me/' + (r.phone || WA_OWNER) + '?text=' + encodeURIComponent(msg);
+      }
+
+      function render() {
+        var received = 0, pending = 0, pendingCount = 0, overdue = 0, overdueCount = 0, totalOut = 0;
+        for (var e = 0; e < expenses.length; e++) totalOut += expenses[e].amount;
+        for (var i = 0; i < receivables.length; i++) {
+          var r = receivables[i];
+          if (r.status === 'pago') received += r.amount;
+          else {
+            pending += r.amount;
+            pendingCount++;
+            if (r.status === 'atrasado') { overdue += r.amount; overdueCount++; }
+          }
+        }
+        var totalExpected = received + pending;
+        var pct = totalExpected > 0 ? Math.round((received / totalExpected) * 100) : 0;
+
+        document.getElementById('kpiReceived').textContent = brl(received);
+        document.getElementById('kpiPending').textContent = brl(pending);
+        document.getElementById('kpiPendingCount').textContent = pendingCount + ' fatura(s) em aberto';
+        document.getElementById('kpiOverdue').textContent = brl(overdue);
+        document.getElementById('kpiOverdueCount').textContent = overdueCount + ' cliente(s) para cobrar agora';
+        document.getElementById('kpiNet').textContent = brl(received - totalOut);
+        document.getElementById('kpiExpensesLabel').textContent = 'Saídas lançadas: ' + brl(totalOut);
+        document.getElementById('recoveryPct').textContent = pct + '%';
+        document.getElementById('recoveryBar').style.width = pct + '%';
+
+        var listEl = document.getElementById('receivablesList');
+        var items = receivables.filter(function(r) {
+          return activeFilter === 'todos' || r.status === activeFilter;
+        });
+
+        listEl.innerHTML = items.map(function(r) {
+          var badgeClass = r.status === 'atrasado' ? 'b-atrasado' : r.status === 'vence_hoje' ? 'b-hoje' : r.status === 'pago' ? 'b-pago' : 'b-pendente';
+          var badgeTxt = r.status === 'atrasado' ? 'ATRASADO' : r.status === 'vence_hoje' ? 'VENCE HOJE' : r.status === 'pago' ? 'PAGO VIA PIX' : 'A VENCER';
+          var waUrl = buildChargeWaUrl(r);
+          return '<div class="row">' +
+            '<div class="row-info">' +
+              '<strong>' + r.client + '</strong>' +
+              '<small>' + r.desc + ' · ' + r.due + '</small>' +
+              '<span class="badge ' + badgeClass + '">' + badgeTxt + '</span>' +
+            '</div>' +
+            '<div class="row-actions">' +
+              '<span class="amt">' + brl(r.amount) + '</span>' +
+              (r.status !== 'pago'
+                ? '<a class="btn btn-wa" href="' + waUrl + '" target="_blank" rel="noopener noreferrer">📲 Cobrar no WhatsApp</a>' +
+                  '<button type="button" class="btn btn-paid" data-mark-paid="' + r.id + '">✓ Marcar Pago</button>'
+                : '<span style="font-size:12px;color:#34D399;font-weight:700;">✅ Quitado</span>') +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      document.getElementById('filterBar').addEventListener('click', function(ev) {
+        var b = ev.target.closest('[data-filter]');
+        if (!b) return;
+        activeFilter = b.getAttribute('data-filter') || 'todos';
+        document.querySelectorAll('#filterBar .fbtn').forEach(function(x) { x.classList.remove('active'); });
+        b.classList.add('active');
+        render();
+      });
+
+      document.getElementById('receivablesList').addEventListener('click', function(ev) {
+        var btn = ev.target.closest('[data-mark-paid]');
+        if (!btn) return;
+        var id = Number(btn.getAttribute('data-mark-paid'));
+        for (var i = 0; i < receivables.length; i++) {
+          if (receivables[i].id === id) {
+            receivables[i].status = 'pago';
+            receivables[i].due = 'Pago via Pix · Agora';
+            break;
+          }
+        }
+        render();
+      });
+
+      document.getElementById('addChargeBtn').addEventListener('click', function() {
+        var c = (document.getElementById('newClient').value || '').trim();
+        var d = (document.getElementById('newDesc').value || '').trim() || 'Mensalidade / Fatura Empresarial';
+        var a = Number(document.getElementById('newAmount').value || 0);
+        var s = document.getElementById('newStatus').value || 'vence_hoje';
+        if (!c || a <= 0) return;
+        receivables.unshift({
+          id: Date.now(),
+          client: c,
+          phone: WA_OWNER,
+          desc: d,
+          amount: a,
+          due: s === 'atrasado' ? 'Atrasado · Cobrar Hoje' : s === 'vence_hoje' ? 'Vence Hoje' : 'A Vencer',
+          status: s,
+          category: 'Cobrança'
+        });
+        document.getElementById('newClient').value = '';
+        document.getElementById('newDesc').value = '';
+        document.getElementById('newAmount').value = '';
+        render();
+      });
+
+      document.getElementById('copyPixBtn').addEventListener('click', function() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(PIX_CODE).catch(function() {});
+        }
+        this.textContent = '✅ Código Pix Copiado!';
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
