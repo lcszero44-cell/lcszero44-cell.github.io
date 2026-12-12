@@ -237,8 +237,8 @@
           <span class="badge">AGENDAPIX PRO · CONFIRMAÇÃO INSTANTÂNEA</span>
           <span class="rating-pill">5.0 ★ · 310+ clientes atendidos</span>
         </div>
-        <h2>Fonoreability - Cuidado Especializado em Uberlândia</h2>
-        <p>Agende sua consulta particular com especialistas certificados. Conforto, tecnologia e resultados reais.</p>
+        <h2>Fonoreability — Clínica Especializada em Audiologia e Fonoaudiologia</h2>
+        <p>Cuidado completo da sua audição e comunicação em Uberlândia-MG. Agende sua consulta com profissionais especializados e tecnologia de ponta.</p>
         <div class="trust-grid">
           <div class="trust-card"><strong>15 segundos</strong><span>Orçamento e envio rápido</span></div>
           <div class="trust-card"><strong>Pix ou Presencial</strong><span>Sem taxas extras de app</span></div>
@@ -246,7 +246,7 @@
         </div>
         <div class="info-strip">
           <span>📍 Uberlândia — Uberlândia</span>
-          <span>🕒 Seg–Sex 09h00–19h00 · Sáb 09h00–14h00</span>
+          <span>🕒 Mo-Fr 07:00-18:00</span>
           <span>📱 WhatsApp Real Integrado</span>
         </div>
       </section>
@@ -325,7 +325,7 @@
           <span>⚡ Pix Copia e Cola (Reserva/Sinal EMVCo)</span>
           <span>Chave: 03039213237</span>
         </div>
-        <code id="pixCopyCode" class="pix-code">00020126500014br.gov.bcb.pix0111030392132370213FONOREABILITY5204000053039865406180.005802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOFONOREAB6304A825</code>
+        <code id="pixCopyCode" class="pix-code">00020126500014br.gov.bcb.pix0111030392132370213FONOREABILITY5204000053039865406220.005802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOFONOREAB6304D2F5</code>
         <button type="button" id="copyPixBtn" class="btn-secondary" style="padding:7px 12px;font-size:12px;">Copiar Código Pix</button>
       </div>
       <div class="modal-actions">
@@ -338,7 +338,7 @@
   <script>
     (function() {
       var NL = String.fromCharCode(10);
-      var ITEMS = [{"name":"Consulta Geral","desc":"Avaliação completa e encaminhamento para especialistas quando necessário.","price":180,"duration":"30 min","category":"Consulta","tag":"Popular"},{"name":"Psicologia","desc":"Terapia individual para adultos, adolescentes e grupos. Abordagem humanista e Cognitivo-Comportamental.","price":220,"duration":"50 min","category":"Saúde Mental","tag":"Sob Consulta"},{"name":"Nutrição","desc":"Plano alimentar personalizado com acompanhamento mensal e ajuste de hábitos.","price":250,"duration":"45 min","category":"Saúde e Bem-estar","tag":"Sob Consulta"},{"name":"Fisioterapia","desc":"Tratamento de lesões, reabilitação ortopédica e sessões de dor crônica.","price":200,"duration":"40 min","category":"Reabilitação","tag":"Sob Consulta"},{"name":"Fonoaudiologia","desc":"Tratamento de linguagem, voz, deglutição e audição. Especialistas credenciados.","price":210,"duration":"45 min","category":"Saúde da Comunicação","tag":"Sob Consulta"},{"name":"Exames Laboratoriais","desc":"Coleta e análise de sangue, urina e outros exames diagnósticos rápidos.","price":150,"duration":"15 min","category":"Exames","tag":"Popular"},{"name":"Odontologia","desc":"Limpeza, restaurações e procedimentos estéticos dentais com tecnologia digital.","price":300,"duration":"60 min","category":"Odontologia","tag":"Sob Consulta"},{"name":"Plano de Saúde Corporativo","desc":"Benefícios médicos para empresas com coparticipação reduzida e rede credenciada ampla.","price":500,"duration":"1h","category":"Corporativo","tag":"Sob Consulta"}];
+      var ITEMS = [{"name":"Consulta Inicial com Fonoaudiólogo","desc":"Avaliação completa da comunicação, linguagem, fala e deglutição com plano terapêutico personalizado.","price":220,"duration":"60 min","category":"Consulta","tag":"Primeira consulta"},{"name":"Audiometria Tonal e Vocal","desc":"Exame detalhado da percepção auditiva por frequências e compreensão de fala para diagnóstico preciso de perda auditiva.","price":180,"duration":"45 min","category":"Exame","tag":"Diagnóstico"},{"name":"Adaptação de Aparelho Auditivo","desc":"Avaliação, seleção e ajuste personalizado de aparelhos auditivos digitais com acompanhamento de adaptação.","price":450,"duration":"90 min","category":"Aparelho Auditivo","tag":"Tecnologia"},{"name":"Terapia Fonoaudiológica Infantil","desc":"Estimulação da fala, linguagem e comunicação para crianças com atraso de desenvolvimento ou dificuldades de fala.","price":160,"duration":"50 min","category":"Terapia","tag":"Infantil"},{"name":"Reabilitação Auditiva do Adulto","desc":"Treinamento auditivo e de comunicação para adultos com perda auditiva, incluindo uso de aparelhos e estratégias de escuta.","price":170,"duration":"50 min","category":"Reabilitação","tag":"Adulto"},{"name":"Avaliação de Deglutição (Disfagia)","desc":"Exame clínico da deglutição com identificação de riscos e orientações de segurança alimentar para adultos e idosos.","price":200,"duration":"50 min","category":"Avaliação","tag":"Saúde"},{"name":"Terapia da Voz para Profissionais","desc":"Cuidado e reabilitação vocal para professores, cantores, locutores e profissionais que usam a voz como ferramenta de trabalho.","price":180,"duration":"50 min","category":"Terapia","tag":"Voz"},{"name":"Acompanhamento e Manutenção de Aparelho","desc":"Revisão, limpeza, ajustes e manutenção preventiva de aparelhos auditivos para garantir desempenho e durabilidade.","price":120,"duration":"40 min","category":"Manutenção","tag":"Suporte"}];
       var REMINDERS = [{"client":"Juliana Alves · Retorno 30 dias","detail":"Último atendimento concluído há 28 dias","due":"Janela de retorno","message":"Oi Juliana! Aqui é da Fonoreability ✨ Já completou quase 1 mês do seu último atendimento — separei horários especiais essa semana pra você!"},{"client":"Pedro Lucas · Confirmação Amanhã","detail":"Lembrete automático 24h antes","due":"Confirmar presença","message":"Olá Pedro! Passando pra confirmar seu horário na Fonoreability amanhã às 10h00. Tudo certinho?"}];
       var WA_DIGITS = "5534992791417";
       var COMPANY = "Fonoreability";
