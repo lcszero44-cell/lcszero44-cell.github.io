@@ -237,8 +237,8 @@
           <span class="badge">CARDÁPIO DIGITAL PIX · FORNO ARTESANAL</span>
           <span class="rating-pill">4.9 ★ · 520+ pedidos avaliados em Uberlândia</span>
         </div>
-        <h2>Happy Pizza - Sabores que Fazem História</h2>
-        <p>Pizzaria tradicional em Uberlândia-MG, entregando qualidade e sabor para sua mesa há mais de 10 anos.</p>
+        <h2>Happy Pizza Santa Mônica</h2>
+        <p>A verdadeira pizza artesanal de Uberlândia com entrega rápida e ingredientes selecionados.</p>
         <div class="trust-grid">
           <div class="trust-card"><strong>15 segundos</strong><span>Orçamento e envio rápido</span></div>
           <div class="trust-card"><strong>Pix ou Presencial</strong><span>Sem taxas extras de app</span></div>
@@ -324,7 +324,7 @@
           <span>⚡ Pix Copia e Cola (Reserva/Sinal EMVCo)</span>
           <span>Chave: 03039213237</span>
         </div>
-        <code id="pixCopyCode" class="pix-code">00020126610014br.gov.bcb.pix0111030392132370224HAPPY PIZZA SANTA MONICA520400005303986540538.905802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOHAPPYPIZ63047976</code>
+        <code id="pixCopyCode" class="pix-code">00020126610014br.gov.bcb.pix0111030392132370224HAPPY PIZZA SANTA MONICA520400005303986540554.905802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOHAPPYPIZ6304DFF4</code>
         <button type="button" id="copyPixBtn" class="btn-secondary" style="padding:7px 12px;font-size:12px;">Copiar Código Pix</button>
       </div>
       <div class="modal-actions">
@@ -337,7 +337,7 @@
   <script>
     (function() {
       var NL = String.fromCharCode(10);
-      var ITEMS = [{"name":"Pizza Margherita Clássica","desc":"Molho de tomate artesanal, muçarela fresca e manjericão selecionado em massa fina e crocante.","price":38.9,"duration":"25 min","category":"Pizzas","tag":"Clássica"},{"name":"Pizza Pepperoni Defumada","desc":"Muçarela, pepperoni fatiado e queijo parmesão defumado com um toque especial de ervas.","price":45.9,"duration":"25 min","category":"Pizzas","tag":"Premium"},{"name":"Pizza Calabresa Completa","desc":"Molho branco, calabresa artesanal, cebola roxa e azeitonas pretas sobre massa especial.","price":42.9,"duration":"25 min","category":"Pizzas","tag":"Tradicional"},{"name":"Pizza Quatro Queijos","desc":"Muçarela, provolone, gorgonzola e parmesão derretidos em uma combinação cremosa e irresistível.","price":47.9,"duration":"25 min","category":"Pizzas","tag":"Premium"},{"name":"Pizza Frango com Catupiry","desc":"Muçarela, frango desfiado temperado e catupiry cremoso, finalizado com milho verde.","price":44.9,"duration":"25 min","category":"Pizzas","tag":"Sabor"},{"name":"Pizza Portuguesa Clássica","desc":"Muçarela, presunto, ovos, ervilha, cenoura e pimentão verde. A favorita dos brasileiros.","price":46.9,"duration":"25 min","category":"Pizzas","tag":"Clássica"},{"name":"Pizza Doce de Leite com Banana","desc":"Massa com calda de doce de leite, banana fatiada e canela polvilhada. Sobremesa perfeita.","price":28.9,"duration":"20 min","category":"Doces","tag":"Sobremesa"},{"name":"Refrigerante Lata Gelada","desc":"Refrigerante de sua escolha (Coca-Cola, Guaraná ou Laranja) gelado para acompanhar sua pizza.","price":9,"duration":"Imediato","category":"Bebidas","tag":"Acompanhamento"}];
+      var ITEMS = [{"name":"Pizza Grande Mussarela","desc":"Molho de tomate artesanal, mussarela de alta qualidade e orégano fresco.","price":54.9,"duration":"35 min","category":"Pizzas Tradicionais","tag":"Mais Vendida"},{"name":"Pizza Grande Calabresa","desc":"Fatias selecionadas de calabresa defumada, cebolas roxas finamente cortadas e azeitonas.","price":58.9,"duration":"35 min","category":"Pizzas Tradicionais","tag":"Clássica"},{"name":"Pizza Grande Margherita","desc":"Mussarela, rodelas de tomate fresco, folhas de manjericão orgânico e fio de azeite extra virgem.","price":62,"duration":"35 min","category":"Pizzas Especiais","tag":"Favorita"},{"name":"Pizza Grande Frango com Catupiry","desc":"Frango desfiado temperado ao estilo da casa e cobertura generosa de requeijão Catupiry original.","price":69.9,"duration":"40 min","category":"Pizzas Especiais","tag":"Imperdível"},{"name":"Pizza Grande Portuguesa","desc":"Mussarela, presunto cozido, ovos cozidos, ervilhas frescas, cebola e palmito.","price":72,"duration":"40 min","category":"Pizzas Especiais","tag":"Completa"},{"name":"Pizza Grande Quatro Queijos","desc":"Blend exclusivo de mussarela, provolone, gorgonzola cremoso e parmesão gratinado.","price":76.9,"duration":"40 min","category":"Pizzas Premium","tag":"Para Queijeiros"},{"name":"Pizza Doce de Chocolate com Morango","desc":"Ganache de chocolate nobre ao leite com cobertura de morangos frescos picados.","price":65,"duration":"30 min","category":"Pizzas Doces","tag":"Sobremesa"},{"name":"Refrigerante Coca-Cola 2 Litros","desc":"Gelada, perfeita para acompanhar a sua pizza favorita.","price":14,"duration":"10 min","category":"Bebidas","tag":"Gelada"}];
       var REMINDERS = [{"client":"Fernanda Costa · Cliente VIP (6 pedidos)","detail":"Costuma pedir sexta à noite · Borda Catupiry","due":"Cupom 10% Pix","message":"Oi Fernanda! Aqui é da Happy Pizza (Santa Mônica) 🍕 Hoje liberamos entrega grátis + 10% no Pix pedindo direto pelo nosso cardápio digital. Quer que eu já separe a sua favorita?"},{"client":"Marcos Henrique · Santa Mônica","detail":"Último pedido há 12 dias · Combo Família","due":"Recompra ativa","message":"Fala Marcos! Bateu vontade hoje? Aqui na Happy Pizza (Santa Mônica) o forno já está aceso e o Combo Família tá saindo com refrigerante 2L incluso pedindo direto por aqui!"}];
       var WA_DIGITS = "5534998780050";
       var COMPANY = "Happy Pizza (Santa Mônica)";
