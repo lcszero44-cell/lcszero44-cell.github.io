@@ -237,8 +237,8 @@
           <span class="badge">CARDÁPIO DIGITAL PIX · FORNO ARTESANAL</span>
           <span class="rating-pill">4.9 ★ · 520+ pedidos avaliados em Uberlândia</span>
         </div>
-        <h2>Happy Pizza: O Sabor Autêntico de Uberlândia na Sua Mesa</h2>
-        <p>Peça agora com entrega rápida e pagamento simplificado via WhatsApp e Pix. Qualidade e tradição em Santa Mônica.</p>
+        <h2>Happy Pizza: O Sabor Autêntico de Uberlândia na Sua Porta</h2>
+        <p>Pizzas frescas, ingredientes selecionados e entrega rápida em Santa Mônica e região. Peça agora pelo WhatsApp!</p>
         <div class="trust-grid">
           <div class="trust-card"><strong>15 segundos</strong><span>Orçamento e envio rápido</span></div>
           <div class="trust-card"><strong>Pix ou Presencial</strong><span>Sem taxas extras de app</span></div>
@@ -324,7 +324,7 @@
           <span>⚡ Pix Copia e Cola (Reserva/Sinal EMVCo)</span>
           <span>Chave: 03039213237</span>
         </div>
-        <code id="pixCopyCode" class="pix-code">00020126610014br.gov.bcb.pix0111030392132370224HAPPY PIZZA SANTA MONICA520400005303986540545.905802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOHAPPYPIZ63047954</code>
+        <code id="pixCopyCode" class="pix-code">00020126610014br.gov.bcb.pix0111030392132370224HAPPY PIZZA SANTA MONICA520400005303986540538.905802BR5920LUCAS ROCHA APEXCORP6010UBERLANDIA62160512DEMOHAPPYPIZ63047976</code>
         <button type="button" id="copyPixBtn" class="btn-secondary" style="padding:7px 12px;font-size:12px;">Copiar Código Pix</button>
       </div>
       <div class="modal-actions">
@@ -337,7 +337,7 @@
   <script>
     (function() {
       var NL = String.fromCharCode(10);
-      var ITEMS = [{"name":"Pizza Calabresa Tradicional","desc":"Massa crocante com calabresa curada, cebola e azeitonas. Clássico imbatível.","price":45.9,"duration":"30 min","category":"Pizzas","tag":"Mais Vendida"},{"name":"Pizza Mussarela Premium","desc":"Mussarela de alta qualidade sobre massa artesanal. Simplesmente perfeita.","price":42.5,"duration":"30 min","category":"Pizzas","tag":"Clássico"},{"name":"Pizza Frango com Catupiry","desc":"Frango desfiado cremoso com Catupiry original. Conforto garantido.","price":51.9,"duration":"35 min","category":"Pizzas","tag":"Recomendada"},{"name":"Borda Recheada Especial","desc":"Escolha seu recheio (queijo/catupiry) para a borda da sua pizza.","price":12,"duration":"25 min","category":"Adicionais","tag":"Upgrade"},{"name":"Refrigerante Lata (2L)","desc":"Coca-Cola, Guaraná ou Soda. Refrescância ideal para acompanhar.","price":10.5,"duration":"10 min","category":"Bebidas","tag":"Rápido"},{"name":"Kit Família (2 Pizzas Médias + 2 Refri)","desc":"Combo completo para compartilhar. Economia e sabor garantidos em Uberlândia.","price":135,"duration":"40 min","category":"Combos","tag":"Melhor Custo"},{"name":"Pizza Grande Personalizada","desc":"Monte sua obra-prima! Escolha massa, borda e até 4 coberturas.","price":78.9,"duration":"45 min","category":"Pizzas","tag":"Customizável"},{"name":"Entrega Expressa (Taxa Fixa)","desc":"Taxa fixa para agilizar seu pedido em Santa Mônica e região.","price":15,"duration":"Variável","category":"Serviços","tag":"Logística"}];
+      var ITEMS = [{"name":"Média Clássica (Média)","desc":"Nossa pizza tradicional com molho de tomate artesanal e mussarela premium. Perfeita para o dia a dia.","price":38.9,"duration":"30 min","category":"Pizzas","tag":"Mais Vendida"},{"name":"Grande Especial (Grande)","desc":"Recheio completo: calabresa, mussarela, cebola e azeitonas. Ideal para compartilhar.","price":54.9,"duration":"35 min","category":"Pizzas","tag":"Família"},{"name":"Pizza Vegana Delícia","desc":"Cobertura de vegetais frescos (brócolis, tomate, pimentão) com queijo vegano. Opção saudável.","price":49.9,"duration":"35 min","category":"Pizzas","tag":"Vegana"},{"name":"Borda Recheada Gourmet","desc":"Borda crocante recheada com cream cheese e queijo prato. Acompanhamento irresistível.","price":18.5,"duration":"25 min","category":"Acompanhamentos","tag":"Diferencial"},{"name":"Refrigerante Lata (350ml)","desc":"Coca-Cola, Guaraná ou Soda. Refrescância garantida para acompanhar sua pizza.","price":9,"duration":"10 min","category":"Bebidas","tag":"Rápido"},{"name":"Kit Pizzaria Completo","desc":"1 Média Clássica + 1 Refrigerante + 1 Borda Recheada. Preço especial para combos.","price":62.9,"duration":"35 min","category":"Combos","tag":"Economia"},{"name":"Pizza Sob Consulta (Eventos)","desc":"Orçamentos personalizados para festas, eventos ou pedidos grandes. Consulte nossos atendentes.","price":49.9,"duration":"Sob Consulta","category":"Serviços","tag":"Grande Pedido"},{"name":"Entrega Expressa (Taxa)","desc":"Taxa fixa para entrega prioritária em Santa Mônica. Pagamento via Pix/WhatsApp.","price":9,"duration":"Variável","category":"Serviços","tag":"Logística"}];
       var REMINDERS = [{"client":"Fernanda Costa · Cliente VIP (6 pedidos)","detail":"Costuma pedir sexta à noite · Borda Catupiry","due":"Cupom 10% Pix","message":"Oi Fernanda! Aqui é da Happy Pizza (Santa Mônica) 🍕 Hoje liberamos entrega grátis + 10% no Pix pedindo direto pelo nosso cardápio digital. Quer que eu já separe a sua favorita?"},{"client":"Marcos Henrique · Santa Mônica","detail":"Último pedido há 12 dias · Combo Família","due":"Recompra ativa","message":"Fala Marcos! Bateu vontade hoje? Aqui na Happy Pizza (Santa Mônica) o forno já está aceso e o Combo Família tá saindo com refrigerante 2L incluso pedindo direto por aqui!"}];
       var WA_DIGITS = "5534998780050";
       var COMPANY = "Happy Pizza (Santa Mônica)";
